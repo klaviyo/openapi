@@ -107,7 +107,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConversationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ConversationResponseDataListWrapper"
                 }
               }
             }
@@ -332,6 +332,26 @@
       }
     },
     "schemas": {
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
       "ConversationResponse": {
         "type": "object",
         "properties": {
@@ -479,14 +499,17 @@
           "links"
         ]
       },
-      "ConversationResponseDataWrapper": {
+      "ConversationResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ConversationResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [

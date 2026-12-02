@@ -125,7 +125,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LiveEventResponseDataWrapper"
+                  "$ref": "#/components/schemas/LiveEventResponseDataListWrapper"
                 }
               }
             }
@@ -595,7 +595,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -830,7 +830,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseDataListWrapper"
                 }
               }
             }
@@ -960,7 +960,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationResponseDataWrapper"
+                  "$ref": "#/components/schemas/LocationResponseDataListWrapper"
                 }
               }
             }
@@ -1597,7 +1597,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -1832,7 +1832,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseDataListWrapper"
                 }
               }
             }
@@ -2057,6 +2057,26 @@
       }
     },
     "schemas": {
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
       "IncludedSegmentResponseData": {
         "type": "object",
         "properties": {
@@ -2435,6 +2455,23 @@
           "id",
           "attributes",
           "links"
+        ]
+      },
+      "LiveEventResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveEventResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
         ]
       },
       "LiveEventResponseDataWrapper": {
@@ -3080,6 +3117,23 @@
           "links"
         ]
       },
+      "LocationResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocationResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "LocationResponseDataWrapper": {
         "type": "object",
         "properties": {
@@ -3525,14 +3579,17 @@
           "links"
         ]
       },
-      "SegmentResponseDataWrapper": {
+      "SegmentResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/SegmentResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SegmentResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -3560,14 +3617,17 @@
           "links"
         ]
       },
-      "SegmentResponseIdOnlyDataWrapper": {
+      "SegmentResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/SegmentResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SegmentResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [

@@ -131,7 +131,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationResponseDataListWrapper"
                 }
               }
             }
@@ -768,14 +768,17 @@
           "links"
         ]
       },
-      "ApplicationResponseDataWrapper": {
+      "ApplicationResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ApplicationResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           },
           "included": {
             "type": "array",
@@ -827,6 +830,26 @@
           "type",
           "title",
           "link"
+        ]
+      },
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
         ]
       },
       "GalleryItem": {
