@@ -99,7 +99,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSkillResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentSkillResponseDataListWrapper"
                 }
               }
             }
@@ -403,14 +403,17 @@
           "links"
         ]
       },
-      "AgentSkillResponseDataWrapper": {
+      "AgentSkillResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentSkillResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSkillResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -421,6 +424,26 @@
         "type": "string",
         "enum": [
           "agent-tool"
+        ]
+      },
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
         ]
       },
       "ObjectLinks": {

@@ -79,7 +79,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -219,6 +219,26 @@
       }
     },
     "schemas": {
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
       "ObjectLinks": {
         "type": "object",
         "properties": {
@@ -258,14 +278,17 @@
           "links"
         ]
       },
-      "ServiceMessageResponseIdOnlyDataWrapper": {
+      "ServiceMessageResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [

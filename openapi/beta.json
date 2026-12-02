@@ -5980,6 +5980,107 @@
         "x-klaviyo-subtag": "Events"
       }
     },
+    "/api/ksql-ask": {
+      "post": {
+        "operationId": "ask_analytics_question_beta",
+        "summary": "Ask Analytics Question",
+        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nAsk a question about your account data in plain language and get a plain-language answer.\n\nK-SQL turns your question into read-only queries over your account's data, runs them, and summarizes the results. The result sets behind the answer are included so you can see how it was reached.\n\nIf the question is too ambiguous to answer, `status` is `clarification` and `answer` contains a question for you. Ask again with more detail.\n\nAn answer can only draw on data that your API key or OAuth token has scopes for. Each request uses Composer AI Credits. This API is available to accounts that have been enabled for it.\n\nAnswers can take several seconds, so allow for this in your client's request timeout.<br><br>*Rate limits*:<br>Burst: `1/s`<br>Steady: `15/m`\n\n**Optional Scopes:**\n`agents:read`\n`campaigns:read`\n`catalogs:read`\n`events:read`\n`lists:read`\n`metrics:read`\n`profiles:read`\n`segments:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/ask_analytics_question_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[ksql-ask]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "answer",
+                  "id",
+                  "result_sets",
+                  "status",
+                  "warnings"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "A natural-language question about your account data.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/KsqlAskRequestRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KsqlAskResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-operation-aliases": [
+          "create_ksql_ask"
+        ],
+        "x-klaviyo-optional-scopes": [
+          "agents:read",
+          "campaigns:read",
+          "catalogs:read",
+          "events:read",
+          "lists:read",
+          "metrics:read",
+          "profiles:read",
+          "segments:read"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "1/s",
+          "steady": "15/m"
+        },
+        "x-klaviyo-scopes": [
+          "agents:read",
+          "campaigns:read",
+          "catalogs:read",
+          "events:read",
+          "lists:read",
+          "metrics:read",
+          "profiles:read",
+          "segments:read"
+        ],
+        "x-klaviyo-subtag": "Reporting"
+      }
+    },
     "/api/location-live-events": {
       "get": {
         "operationId": "get_location_live_events_beta",
@@ -6078,7 +6179,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LiveEventResponseDataWrapper"
+                  "$ref": "#/components/schemas/LiveEventResponseDataListWrapper"
                 }
               }
             }
@@ -6548,7 +6649,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -6783,7 +6884,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseDataListWrapper"
                 }
               }
             }
@@ -6913,7 +7014,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationResponseDataWrapper"
+                  "$ref": "#/components/schemas/LocationResponseDataListWrapper"
                 }
               }
             }
@@ -7713,7 +7814,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -7948,7 +8049,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentResponseDataWrapper"
+                  "$ref": "#/components/schemas/SegmentResponseDataListWrapper"
                 }
               }
             }
@@ -8064,107 +8165,6 @@
         "x-klaviyo-subtag": "Location Hub"
       }
     },
-    "/api/ksql-ask": {
-      "post": {
-        "operationId": "ask_analytics_question_beta",
-        "summary": "Ask Analytics Question",
-        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nAsk a question about your account data in plain language and get a plain-language answer.\n\nK-SQL turns your question into read-only queries over your account's data, runs them, and summarizes the results. The result sets behind the answer are included so you can see how it was reached.\n\nIf the question is too ambiguous to answer, `status` is `clarification` and `answer` contains a question for you. Ask again with more detail.\n\nAn answer can only draw on data that your API key or OAuth token has scopes for. Each request uses Composer AI Credits. This API is available to accounts that have been enabled for it.\n\nAnswers can take several seconds, so allow for this in your client's request timeout.<br><br>*Rate limits*:<br>Burst: `1/s`<br>Steady: `15/m`\n\n**Optional Scopes:**\n`agents:read`\n`campaigns:read`\n`catalogs:read`\n`events:read`\n`lists:read`\n`metrics:read`\n`profiles:read`\n`segments:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/ask_analytics_question_beta.json)",
-        "parameters": [
-          {
-            "name": "fields[ksql-ask]",
-            "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "answer",
-                  "id",
-                  "result_sets",
-                  "status",
-                  "warnings"
-                ]
-              }
-            },
-            "explode": false
-          },
-          {
-            "name": "revision",
-            "in": "header",
-            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "2026-10-15.pre"
-            }
-          }
-        ],
-        "requestBody": {
-          "description": "A natural-language question about your account data.",
-          "required": true,
-          "content": {
-            "application/vnd.api+json": {
-              "schema": {
-                "$ref": "#/components/schemas/KsqlAskRequestRequestDataWrapper"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/vnd.api+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/KsqlAskResponseDataWrapper"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "$ref": "#/components/responses/ClientError"
-          },
-          "5XX": {
-            "$ref": "#/components/responses/ServerError"
-          }
-        },
-        "tags": [
-          "Beta APIs"
-        ],
-        "x-klaviyo-beta-revision": "2026-10-15.pre",
-        "x-klaviyo-operation-aliases": [
-          "create_ksql_ask"
-        ],
-        "x-klaviyo-optional-scopes": [
-          "agents:read",
-          "campaigns:read",
-          "catalogs:read",
-          "events:read",
-          "lists:read",
-          "metrics:read",
-          "profiles:read",
-          "segments:read"
-        ],
-        "x-klaviyo-pre-release": "BETA",
-        "x-klaviyo-ratelimit": {
-          "burst": "1/s",
-          "steady": "15/m"
-        },
-        "x-klaviyo-scopes": [
-          "agents:read",
-          "campaigns:read",
-          "catalogs:read",
-          "events:read",
-          "lists:read",
-          "metrics:read",
-          "profiles:read",
-          "segments:read"
-        ],
-        "x-klaviyo-subtag": "Reporting"
-      }
-    },
     "/client/applications": {
       "get": {
         "operationId": "get_client_applications_beta",
@@ -8269,7 +8269,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationResponseDataListWrapper"
                 }
               }
             }
@@ -9035,7 +9035,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationInstallResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationInstallResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -9193,7 +9193,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationInstallResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationInstallResponseDataListWrapper"
                 }
               }
             }
@@ -9353,7 +9353,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationResponseDataListWrapper"
                 }
               }
             }
@@ -10018,28 +10018,50 @@
         "x-klaviyo-subtag": "Applications"
       }
     },
-    "/api/social-series-reports": {
-      "post": {
-        "operationId": "query_social_series_beta",
-        "summary": "Query Social Series",
-        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nTime-bucketed series for one or more statistics.\n\n``social_subscribers`` requires ``filter.channel``. The funnel statistics (``funnel_started``, ``funnel_submitted_identifier``, ``funnel_ended``) require ``filter.automation_id`` and can't be combined with ``social_subscribers`` in one request. A statistic that is not yet available returns ``422`` with code ``statistic_not_yet_available``.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`social:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/query_social_series_beta.json)",
+    "/api/object-records/{id}/relationships/profiles": {
+      "get": {
+        "operationId": "get_profile_ids_for_object_record_beta",
+        "summary": "Get Profile IDs for Object Record",
+        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet the IDs of profiles related to an object record.\n\nA filter on `object_type_relationship_id` is required when the record's object type has more than one profile relationship.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`custom-objects:read`\n`profiles:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_profile_ids_for_object_record_beta.json)",
         "parameters": [
           {
-            "name": "fields[social-series-report]",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
             "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`object_type_relationship_id`: `equals` (string)",
             "required": false,
             "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "id",
-                  "results"
-                ]
-              }
-            },
-            "explode": false
+              "type": "string",
+              "example": "equals(object_type_relationship_id,'example')"
+            }
+          },
+          {
+            "name": "page[cursor]",
+            "in": "query",
+            "description": "Page cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Default: 100. Min: 1. Max: 1000.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "maximum": 1000,
+              "minimum": 1
+            }
           },
           {
             "name": "revision",
@@ -10052,24 +10074,13 @@
             }
           }
         ],
-        "requestBody": {
-          "description": "Request body for the social-series-report endpoint.",
-          "required": true,
-          "content": {
-            "application/vnd.api+json": {
-              "schema": {
-                "$ref": "#/components/schemas/SocialSeriesReportQueryRequestDataWrapper"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "Success",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SocialSeriesReportResponseDataWrapper"
+                  "$ref": "#/components/schemas/ProfileResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -10085,89 +10096,21 @@
           "Beta APIs"
         ],
         "x-klaviyo-beta-revision": "2026-10-15.pre",
-        "x-klaviyo-operation-aliases": [
-          "create_social_series_report"
-        ],
-        "x-klaviyo-pre-release": "BETA",
-        "x-klaviyo-ratelimit": {
-          "burst": "3/s",
-          "steady": "60/m"
-        },
-        "x-klaviyo-scopes": [
-          "social:read"
-        ],
-        "x-klaviyo-subtag": "Reporting"
-      }
-    },
-    "/api/social-values-reports": {
-      "post": {
-        "operationId": "query_social_values_beta",
-        "summary": "Query Social Values",
-        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nPoint-in-time aggregate statistics, optionally broken down by dimension.\n\nOmit ``dimension`` for a single account-level row, or set it to ``content``, ``creator``, or ``auto_reply`` for one row per item. The revenue statistics (``social_revenue``, ``auto_reply_revenue``, ``engagement_revenue``) can't be combined with a dimension. An invalid statistic / dimension combination returns ``422`` with code ``invalid_statistic``; a combination that is not yet available returns ``422`` with code ``statistic_not_yet_available``.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`social:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/query_social_values_beta.json)",
-        "parameters": [
-          {
-            "name": "fields[social-values-report]",
-            "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "id",
-                  "results"
-                ]
-              }
+        "x-klaviyo-beta-subtag": "Object Records",
+        "x-klaviyo-filters": {
+          "object_type_relationship_id": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
             },
-            "explode": false
-          },
-          {
-            "name": "revision",
-            "in": "header",
-            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "2026-10-15.pre"
-            }
-          }
-        ],
-        "requestBody": {
-          "description": "Request body for the social-values-report endpoint.",
-          "required": true,
-          "content": {
-            "application/vnd.api+json": {
-              "schema": {
-                "$ref": "#/components/schemas/SocialValuesReportQueryRequestDataWrapper"
-              }
+            "value": {
+              "type": "string"
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/vnd.api+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SocialValuesReportResponseDataWrapper"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "$ref": "#/components/responses/ClientError"
-          },
-          "5XX": {
-            "$ref": "#/components/responses/ServerError"
-          }
-        },
-        "tags": [
-          "Beta APIs"
-        ],
-        "x-klaviyo-beta-revision": "2026-10-15.pre",
         "x-klaviyo-operation-aliases": [
-          "create_social_values_report"
+          "get_object_record_relationships_profiles"
         ],
         "x-klaviyo-pre-release": "BETA",
         "x-klaviyo-ratelimit": {
@@ -10175,9 +10118,10 @@
           "steady": "60/m"
         },
         "x-klaviyo-scopes": [
-          "social:read"
+          "custom-objects:read",
+          "profiles:read"
         ],
-        "x-klaviyo-subtag": "Reporting"
+        "x-klaviyo-subtag": "Custom Objects"
       }
     },
     "/api/agent-knowledge": {
@@ -10282,7 +10226,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentKnowledgeResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentKnowledgeResponseDataListWrapper"
                 }
               }
             }
@@ -10971,7 +10915,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConversationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ConversationResponseDataListWrapper"
                 }
               }
             }
@@ -11321,7 +11265,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MessageResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/MessageResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -11425,7 +11369,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MessageResponseDataWrapper"
+                  "$ref": "#/components/schemas/MessageResponseDataListWrapper"
                 }
               }
             }
@@ -11588,7 +11532,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConversationContextCreateResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/ConversationContextCreateResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -11689,7 +11633,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConversationContextCreateResponseDataWrapper"
+                  "$ref": "#/components/schemas/ConversationContextCreateResponseDataListWrapper"
                 }
               }
             }
@@ -12939,7 +12883,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSecretResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentSecretResponseDataListWrapper"
                 }
               }
             }
@@ -13316,7 +13260,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentToolResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/AgentToolResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -13428,7 +13372,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentToolResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentToolResponseDataListWrapper"
                 }
               }
             }
@@ -13710,7 +13654,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSkillResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentSkillResponseDataListWrapper"
                 }
               }
             }
@@ -14205,7 +14149,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceTeamResponseDataWrapper"
+                  "$ref": "#/components/schemas/ServiceTeamResponseDataListWrapper"
                 }
               }
             }
@@ -14364,7 +14308,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceTicketResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/ServiceTicketResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -14523,7 +14467,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceTicketResponseDataWrapper"
+                  "$ref": "#/components/schemas/ServiceTicketResponseDataListWrapper"
                 }
               }
             }
@@ -14628,7 +14572,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceTicketResponseDataWrapper"
+                  "$ref": "#/components/schemas/ServiceTicketResponseDataListWrapper"
                 }
               }
             }
@@ -15444,7 +15388,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -15547,7 +15491,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceMessageResponseDataWrapper"
+                  "$ref": "#/components/schemas/ServiceMessageResponseDataListWrapper"
                 }
               }
             }
@@ -15630,7 +15574,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceNoteResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/ServiceNoteResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -15731,7 +15675,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ServiceNoteResponseDataWrapper"
+                  "$ref": "#/components/schemas/ServiceNoteResponseDataListWrapper"
                 }
               }
             }
@@ -15934,7 +15878,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentToolResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentToolResponseDataListWrapper"
                 }
               }
             }
@@ -16301,7 +16245,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSkillResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/AgentSkillResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -16412,7 +16356,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSkillResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentSkillResponseDataListWrapper"
                 }
               }
             }
@@ -16495,7 +16439,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSecretResponseIdOnlyDataWrapper"
+                  "$ref": "#/components/schemas/AgentSecretResponseIdOnlyDataListWrapper"
                 }
               }
             }
@@ -16598,7 +16542,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AgentSecretResponseDataWrapper"
+                  "$ref": "#/components/schemas/AgentSecretResponseDataListWrapper"
                 }
               }
             }
@@ -16791,6 +16735,168 @@
           "agents:read"
         ],
         "x-klaviyo-subtag": "Customer Agent"
+      }
+    },
+    "/api/social-series-reports": {
+      "post": {
+        "operationId": "query_social_series_beta",
+        "summary": "Query Social Series",
+        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nTime-bucketed series for one or more statistics.\n\n``social_subscribers`` requires ``filter.channel``. The funnel statistics (``funnel_started``, ``funnel_submitted_identifier``, ``funnel_ended``) require ``filter.automation_id`` and can't be combined with ``social_subscribers`` in one request. A statistic that is not yet available returns ``422`` with code ``statistic_not_yet_available``.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`social:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/query_social_series_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[social-series-report]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "results"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request body for the social-series-report endpoint.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialSeriesReportQueryRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialSeriesReportResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-operation-aliases": [
+          "create_social_series_report"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "60/m"
+        },
+        "x-klaviyo-scopes": [
+          "social:read"
+        ],
+        "x-klaviyo-subtag": "Reporting"
+      }
+    },
+    "/api/social-values-reports": {
+      "post": {
+        "operationId": "query_social_values_beta",
+        "summary": "Query Social Values",
+        "description": "\n            > 🚧 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nPoint-in-time aggregate statistics, optionally broken down by dimension.\n\nOmit ``dimension`` for a single account-level row, or set it to ``content``, ``creator``, or ``auto_reply`` for one row per item. The revenue statistics (``social_revenue``, ``auto_reply_revenue``, ``engagement_revenue``) can't be combined with a dimension. An invalid statistic / dimension combination returns ``422`` with code ``invalid_statistic``; a combination that is not yet available returns ``422`` with code ``statistic_not_yet_available``.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`social:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/query_social_values_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[social-values-report]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "results"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request body for the social-values-report endpoint.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialValuesReportQueryRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialValuesReportResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-operation-aliases": [
+          "create_social_values_report"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "60/m"
+        },
+        "x-klaviyo-scopes": [
+          "social:read"
+        ],
+        "x-klaviyo-subtag": "Reporting"
       }
     }
   },
@@ -32986,6 +33092,254 @@
           }
         }
       },
+      "KsqlAskRequestRequest": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "description": "The natural-language question to ask. 1-2000 characters.",
+            "type": "string",
+            "example": "How many orders were placed last week?"
+          },
+          "max_rows": {
+            "description": "Cap on rows per result set. 1-1000.",
+            "type": "integer",
+            "example": 100,
+            "default": 100
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "KsqlAskRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/KsqlAskResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/KsqlAskRequestRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "KsqlAskRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/KsqlAskRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "KsqlAskResourceName": {
+        "type": "string",
+        "enum": [
+          "ksql-ask"
+        ]
+      },
+      "KsqlAskResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Whether this ask was answered or needs more input.",
+            "type": "string",
+            "enum": [
+              "success",
+              "clarification"
+            ]
+          },
+          "answer": {
+            "description": "Plain-language answer when `status` is `success`, or the clarifying question back to the caller when `status` is `clarification`.",
+            "type": "string"
+          },
+          "result_sets": {
+            "description": "The executed queries' typed result sets supporting `answer`. Always empty when `status` is `clarification`; may also be empty on `success` when the answer required no query execution.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KsqlResultSet"
+            },
+            "default": []
+          },
+          "warnings": {
+            "description": "Caveats that change how `answer` and `result_sets` should be read -- a sampled result set, row data elided by a cap, a table withheld from this ask. Several conditions are reported nowhere else, so surface these alongside the answer rather than discarding them.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Showing the first 100 of 4,182 matching orders."
+            ],
+            "default": []
+          }
+        },
+        "required": [
+          "status",
+          "answer"
+        ]
+      },
+      "KsqlAskResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/KsqlAskResourceName"
+          },
+          "id": {
+            "description": "Identifier for this ask, for joining logs across services.",
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/KsqlAskResponse"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "KsqlAskResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/KsqlAskResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "KsqlResultSet": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "description": "The result set's columns, in the order their values appear in each row.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KsqlColumnSchema"
+            }
+          },
+          "rows": {
+            "description": "The result rows. Each row is a list of values in the same order as `columns`. A value is a boolean for `boolean` columns, a number for `long` and `double` columns, and a string for every other type. A missing value is `null`.",
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "nullable": true
+              }
+            },
+            "example": [
+              [
+                42,
+                19.99
+              ]
+            ]
+          },
+          "row_count": {
+            "description": "The number of rows in the query's result.",
+            "type": "integer",
+            "example": 42
+          },
+          "rows_returned": {
+            "description": "The number of rows included in `rows`. This is lower than `row_count` when row data was left out by a cap.",
+            "type": "integer",
+            "example": 42
+          },
+          "completeness": {
+            "description": "Whether the QUERY's result was complete -- it says nothing about this payload. `sample` means the query's row count equalled its own `LIMIT`, so the underlying result may be larger; `truncated` means it hit K-SQL's own result cap. Compare `rows_returned` to `row_count` for payload elision, which is separate: `complete` with `rows_returned` below `row_count` is a full query result only partially included here.",
+            "type": "string",
+            "example": "complete",
+            "enum": [
+              "complete",
+              "sample",
+              "truncated"
+            ]
+          },
+          "description": {
+            "description": "A short plain-language description of what this result set contains.",
+            "type": "string",
+            "example": "Order count and average price for last week.",
+            "nullable": true
+          },
+          "sql": {
+            "description": "The K-SQL query that produced this result set, so you can see how the numbers were derived. Read-only and for explanation only: it is not a stable interface while K-SQL is in alpha -- do not parse it or store it. To run a K-SQL query yourself, see `POST /api/ksql-query`.",
+            "type": "string",
+            "example": "SELECT count(*) FROM orders WHERE placed_at >= '2026-09-01'",
+            "nullable": true
+          },
+          "caveats": {
+            "description": "Caveats about this result set, in plain language and safe to show an end user as sent. The same sentences also appear in the response-level `warnings`; read them here when you need to know which result set a caveat applies to.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Showing the first 100 of 4,182 matching orders."
+            ],
+            "default": []
+          }
+        },
+        "required": [
+          "columns",
+          "rows",
+          "row_count",
+          "rows_returned",
+          "completeness"
+        ]
+      },
+      "KsqlColumnSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The column's name.",
+            "type": "string",
+            "example": "order_count"
+          },
+          "type": {
+            "description": "The column's data type. It determines how the column's values appear in `rows`.",
+            "type": "string",
+            "example": "long",
+            "enum": [
+              "boolean",
+              "long",
+              "double",
+              "string",
+              "timestamptz",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ]
+      },
       "LiveEventResponse": {
         "type": "object",
         "properties": {
@@ -33191,36 +33545,33 @@
           "links"
         ]
       },
-      "LiveEventResponseDataWrapper": {
+      "LiveEventResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/LiveEventResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          },
-          "included": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+              "$ref": "#/components/schemas/LiveEventResponseData"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
           "data"
         ]
       },
-      "SegmentResourceName": {
-        "type": "string",
-        "enum": [
-          "segment"
-        ]
-      },
       "LocationResourceName": {
         "type": "string",
         "enum": [
           "location"
+        ]
+      },
+      "SegmentResourceName": {
+        "type": "string",
+        "enum": [
+          "segment"
         ]
       },
       "LocationLiveEventResourceName": {
@@ -33377,6 +33728,26 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/LiveEventCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LiveEventResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LiveEventResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+            }
           }
         },
         "required": [
@@ -33583,14 +33954,17 @@
           "links"
         ]
       },
-      "SegmentResponseIdOnlyDataWrapper": {
+      "SegmentResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/SegmentResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SegmentResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -33692,14 +34066,17 @@
           "links"
         ]
       },
-      "SegmentResponseDataWrapper": {
+      "SegmentResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/SegmentResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SegmentResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -33911,20 +34288,17 @@
           "links"
         ]
       },
-      "LocationResponseDataWrapper": {
+      "LocationResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/LocationResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          },
-          "included": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+              "$ref": "#/components/schemas/LocationResponseData"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -34072,6 +34446,26 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/LocationCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+            }
           }
         },
         "required": [
@@ -34897,254 +35291,6 @@
           "data"
         ]
       },
-      "KsqlAskRequestRequest": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "description": "The natural-language question to ask. 1-2000 characters.",
-            "type": "string",
-            "example": "How many orders were placed last week?"
-          },
-          "max_rows": {
-            "description": "Cap on rows per result set. 1-1000.",
-            "type": "integer",
-            "example": 100,
-            "default": 100
-          }
-        },
-        "required": [
-          "question"
-        ]
-      },
-      "KsqlAskRequestRequestData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/KsqlAskResourceName"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/KsqlAskRequestRequest"
-          }
-        },
-        "required": [
-          "type",
-          "attributes"
-        ]
-      },
-      "KsqlAskRequestRequestDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/KsqlAskRequestRequestData"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "KsqlAskResourceName": {
-        "type": "string",
-        "enum": [
-          "ksql-ask"
-        ]
-      },
-      "KsqlAskResponse": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "description": "Whether this ask was answered or needs more input.",
-            "type": "string",
-            "enum": [
-              "success",
-              "clarification"
-            ]
-          },
-          "answer": {
-            "description": "Plain-language answer when `status` is `success`, or the clarifying question back to the caller when `status` is `clarification`.",
-            "type": "string"
-          },
-          "result_sets": {
-            "description": "The executed queries' typed result sets supporting `answer`. Always empty when `status` is `clarification`; may also be empty on `success` when the answer required no query execution.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KsqlResultSet"
-            },
-            "default": []
-          },
-          "warnings": {
-            "description": "Caveats that change how `answer` and `result_sets` should be read -- a sampled result set, row data elided by a cap, a table withheld from this ask. Several conditions are reported nowhere else, so surface these alongside the answer rather than discarding them.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "Showing the first 100 of 4,182 matching orders."
-            ],
-            "default": []
-          }
-        },
-        "required": [
-          "status",
-          "answer"
-        ]
-      },
-      "KsqlAskResponseData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/KsqlAskResourceName"
-          },
-          "id": {
-            "description": "Identifier for this ask, for joining logs across services.",
-            "type": "string"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/KsqlAskResponse"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "attributes",
-          "links"
-        ]
-      },
-      "KsqlAskResponseDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/KsqlAskResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "KsqlResultSet": {
-        "type": "object",
-        "properties": {
-          "columns": {
-            "description": "The result set's columns, in the order their values appear in each row.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KsqlColumnSchema"
-            }
-          },
-          "rows": {
-            "description": "The result rows. Each row is a list of values in the same order as `columns`. A value is a boolean for `boolean` columns, a number for `long` and `double` columns, and a string for every other type. A missing value is `null`.",
-            "type": "array",
-            "items": {
-              "type": "array",
-              "items": {
-                "oneOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "boolean"
-                  }
-                ],
-                "nullable": true
-              }
-            },
-            "example": [
-              [
-                42,
-                19.99
-              ]
-            ]
-          },
-          "row_count": {
-            "description": "The number of rows in the query's result.",
-            "type": "integer",
-            "example": 42
-          },
-          "rows_returned": {
-            "description": "The number of rows included in `rows`. This is lower than `row_count` when row data was left out by a cap.",
-            "type": "integer",
-            "example": 42
-          },
-          "completeness": {
-            "description": "Whether the QUERY's result was complete -- it says nothing about this payload. `sample` means the query's row count equalled its own `LIMIT`, so the underlying result may be larger; `truncated` means it hit K-SQL's own result cap. Compare `rows_returned` to `row_count` for payload elision, which is separate: `complete` with `rows_returned` below `row_count` is a full query result only partially included here.",
-            "type": "string",
-            "example": "complete",
-            "enum": [
-              "complete",
-              "sample",
-              "truncated"
-            ]
-          },
-          "description": {
-            "description": "A short plain-language description of what this result set contains.",
-            "type": "string",
-            "example": "Order count and average price for last week.",
-            "nullable": true
-          },
-          "sql": {
-            "description": "The K-SQL query that produced this result set, so you can see how the numbers were derived. Read-only and for explanation only: it is not a stable interface while K-SQL is in alpha -- do not parse it or store it. To run a K-SQL query yourself, see `POST /api/ksql-query`.",
-            "type": "string",
-            "example": "SELECT count(*) FROM orders WHERE placed_at >= '2026-09-01'",
-            "nullable": true
-          },
-          "caveats": {
-            "description": "Caveats about this result set, in plain language and safe to show an end user as sent. The same sentences also appear in the response-level `warnings`; read them here when you need to know which result set a caveat applies to.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "Showing the first 100 of 4,182 matching orders."
-            ],
-            "default": []
-          }
-        },
-        "required": [
-          "columns",
-          "rows",
-          "row_count",
-          "rows_returned",
-          "completeness"
-        ]
-      },
-      "KsqlColumnSchema": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "description": "The column's name.",
-            "type": "string",
-            "example": "order_count"
-          },
-          "type": {
-            "description": "The column's data type. It determines how the column's values appear in `rows`.",
-            "type": "string",
-            "example": "long",
-            "enum": [
-              "boolean",
-              "long",
-              "double",
-              "string",
-              "timestamptz",
-              "unknown"
-            ]
-          }
-        },
-        "required": [
-          "name",
-          "type"
-        ]
-      },
       "ApplicationResponse": {
         "type": "object",
         "properties": {
@@ -35414,14 +35560,17 @@
           "links"
         ]
       },
-      "ApplicationResponseDataWrapper": {
+      "ApplicationResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ApplicationResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           },
           "included": {
             "type": "array",
@@ -35434,6 +35583,12 @@
           "data"
         ]
       },
+      "ApplicationResourceName": {
+        "type": "string",
+        "enum": [
+          "application"
+        ]
+      },
       "AccountResourceName": {
         "type": "string",
         "enum": [
@@ -35444,12 +35599,6 @@
         "type": "string",
         "enum": [
           "application-install"
-        ]
-      },
-      "ApplicationResourceName": {
-        "type": "string",
-        "enum": [
-          "application"
         ]
       },
       "ApplicationStatus": {
@@ -35581,6 +35730,26 @@
         },
         "required": [
           "video_id"
+        ]
+      },
+      "ApplicationResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApplicationResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationInstallResponseData"
+            }
+          }
+        },
+        "required": [
+          "data"
         ]
       },
       "ApplicationInstallResponse": {
@@ -35751,6 +35920,23 @@
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ApplicationInstallResponseIdOnlyDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationInstallResponseIdOnlyData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -36010,178 +36196,14 @@
           "data"
         ]
       },
-      "SocialSeriesReportQueryRequest": {
-        "type": "object",
-        "properties": {
-          "statistics": {
-            "description": "Statistics to compute per time bucket.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SocialSeriesStatistic"
-            },
-            "example": [
-              "social_subscribers"
-            ]
-          },
-          "timeframe": {
-            "description": "Time window for the report.",
-            "example": {
-              "key": "last_90_days"
-            },
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SocialReportTimeframeRequest"
-              }
-            ]
-          },
-          "interval": {
-            "description": "Bucket granularity: day or week.",
-            "type": "string",
-            "example": "day",
-            "enum": [
-              "day",
-              "week"
-            ]
-          },
-          "filter": {
-            "description": "Statistic-appropriate filters.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SocialSeriesFilterRequest"
-              }
-            ],
-            "nullable": true
-          }
-        },
-        "required": [
-          "statistics",
-          "timeframe",
-          "interval"
-        ]
-      },
-      "SocialSeriesReportQueryRequestData": {
+      "ProfileResponseIdOnlyData": {
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/SocialSeriesReportResourceName"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/SocialSeriesReportQueryRequest"
-          }
-        },
-        "required": [
-          "type",
-          "attributes"
-        ]
-      },
-      "SocialSeriesReportQueryRequestDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/SocialSeriesReportQueryRequestData"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "SocialSeriesReportResourceName": {
-        "type": "string",
-        "enum": [
-          "social-series-report"
-        ]
-      },
-      "SocialSeriesStatistic": {
-        "description": "Metrics computable per time bucket.",
-        "type": "string",
-        "enum": [
-          "social_subscribers",
-          "funnel_started",
-          "funnel_submitted_identifier",
-          "funnel_ended"
-        ]
-      },
-      "SocialReportTimeframeRequest": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "description": "Named preset window.",
-            "type": "string",
-            "example": "last_90_days",
-            "enum": [
-              "last_7_days",
-              "last_30_days",
-              "last_90_days",
-              "month_to_date"
-            ],
-            "nullable": true
-          },
-          "start": {
-            "description": "ISO-8601 lower-bound (inclusive) for the report window.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-08-07T00:00:00+00:00",
-            "nullable": true
-          },
-          "end": {
-            "description": "ISO-8601 upper-bound (exclusive) for the report window.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-08-14T00:00:00+00:00",
-            "nullable": true
-          }
-        }
-      },
-      "SocialSeriesFilterRequest": {
-        "type": "object",
-        "properties": {
-          "channel": {
-            "description": "Subscriber-growth channel to scope social_subscribers to. Required when requesting social_subscribers; ignored otherwise.",
-            "type": "string",
-            "example": "email",
-            "enum": [
-              "email",
-              "sms",
-              "whatsapp"
-            ],
-            "nullable": true
-          },
-          "automation_id": {
-            "description": "Scopes funnel_started/funnel_submitted_identifier/funnel_ended to one auto-reply automation. Required for those statistics.",
-            "type": "string",
-            "example": "01KTKY9QMP6R13ZMEX1HMAMB8Q",
-            "nullable": true
-          }
-        }
-      },
-      "SocialSeriesReportResponse": {
-        "type": "object",
-        "properties": {
-          "results": {
-            "description": "Computed series-report buckets.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SocialSeriesData"
-            }
-          }
-        },
-        "required": [
-          "results"
-        ]
-      },
-      "SocialSeriesReportResponseData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SocialSeriesReportResourceName"
+            "$ref": "#/components/schemas/ProfileResourceName"
           },
           "id": {
-            "description": "Opaque identifier for the series report response.",
-            "type": "string",
-            "example": "b13f8dea-895a-4a7c-a349-cc8efd25b1ba"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/SocialSeriesReportResponse"
+            "type": "string"
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
@@ -36190,274 +36212,30 @@
         "required": [
           "type",
           "id",
-          "attributes",
           "links"
         ]
       },
-      "SocialSeriesReportResponseDataWrapper": {
+      "ProfileResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/SocialSeriesReportResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "SocialSeriesData": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "Bucket start date (ISO-8601), unique within the response.",
-            "type": "string",
-            "example": "2026-08-07T00:00:00+00:00"
-          },
-          "interval": {
-            "description": "Echo of the requested granularity.",
-            "type": "string",
-            "enum": [
-              "day",
-              "week"
-            ]
-          },
-          "statistics": {
-            "description": "Map of statistic key -> value for this bucket.",
-            "type": "object",
-            "example": {
-              "social_subscribers": 1
-            }
-          }
-        },
-        "required": [
-          "id",
-          "interval",
-          "statistics"
-        ]
-      },
-      "SocialValuesReportQueryRequest": {
-        "type": "object",
-        "properties": {
-          "statistics": {
-            "description": "Statistics to compute. Combine multiple in one call to receive all of them per row.",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SocialValuesStatistic"
-            },
-            "example": [
-              "likes",
-              "views",
-              "engagement_rate"
-            ]
+              "$ref": "#/components/schemas/ProfileResponseIdOnlyData"
+            }
           },
-          "timeframe": {
-            "description": "Time window for the report.",
-            "example": {
-              "key": "last_90_days"
-            },
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SocialReportTimeframeRequest"
-              }
-            ]
-          },
-          "dimension": {
-            "description": "Optional breakdown dimension. Omit for a single account-level row. Not valid combined with any revenue statistic (engagement_revenue, auto_reply_revenue, social_revenue).",
-            "type": "string",
-            "example": "content",
-            "enum": [
-              "content",
-              "creator",
-              "auto_reply"
-            ],
-            "nullable": true
-          },
-          "filter": {
-            "description": "Statistic-appropriate filters.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SocialValuesFilterRequest"
-              }
-            ],
-            "nullable": true
-          },
-          "sort": {
-            "description": "Sort key when dimension is set; prefix '-' for descending. Ignored otherwise.",
-            "type": "string",
-            "nullable": true
-          },
-          "page_cursor": {
-            "description": "Cursor for the next page of results.",
-            "type": "string",
-            "nullable": true
-          },
-          "page_size": {
-            "description": "Rows per page. Only applies when dimension is set.",
-            "type": "integer",
-            "example": 20,
-            "default": 20
-          }
-        },
-        "required": [
-          "statistics",
-          "timeframe"
-        ]
-      },
-      "SocialValuesReportQueryRequestData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SocialValuesReportResourceName"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/SocialValuesReportQueryRequest"
-          }
-        },
-        "required": [
-          "type",
-          "attributes"
-        ]
-      },
-      "SocialValuesReportQueryRequestDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/SocialValuesReportQueryRequestData"
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
           "data"
         ]
       },
-      "SocialValuesReportResourceName": {
+      "ProfileResourceName": {
         "type": "string",
         "enum": [
-          "social-values-report"
-        ]
-      },
-      "SocialValuesStatistic": {
-        "description": "Metrics computable for each social values-report row.",
-        "type": "string",
-        "enum": [
-          "engagement_revenue",
-          "auto_reply_revenue",
-          "social_revenue",
-          "views",
-          "engagement_rate",
-          "engagements_total",
-          "followers",
-          "follower_growth",
-          "shares",
-          "saves",
-          "posts",
-          "likes",
-          "comments",
-          "engagement_per_post",
-          "tags_used",
-          "funnel_started",
-          "funnel_responded",
-          "funnel_submitted_identifier",
-          "funnel_ended",
-          "completion_rate",
-          "subscribers",
-          "revenue"
-        ]
-      },
-      "SocialValuesFilterRequest": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "description": "Restrict dimension=content rows to owned or user_generated content. Ignored for every other dimension. Omit to rank across both.",
-            "type": "string",
-            "enum": [
-              "owned",
-              "user_generated"
-            ],
-            "nullable": true
-          }
-        }
-      },
-      "SocialValuesReportResponse": {
-        "type": "object",
-        "properties": {
-          "results": {
-            "description": "Computed values-report rows.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SocialValuesData"
-            }
-          }
-        },
-        "required": [
-          "results"
-        ]
-      },
-      "SocialValuesReportResponseData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SocialValuesReportResourceName"
-          },
-          "id": {
-            "description": "Opaque identifier for the values report response.",
-            "type": "string",
-            "example": "a2f90559-e8e7-471a-92f1-7a3c8b62636e"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/SocialValuesReportResponse"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "attributes",
-          "links"
-        ]
-      },
-      "SocialValuesReportResponseDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/SocialValuesReportResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "SocialValuesData": {
-        "type": "object",
-        "properties": {
-          "groupings": {
-            "description": "Bucket-identifying values for this row. Empty when the request omits a dimension for a single account-level row. dimension=content rows also include 'posted_date' (YYYY-MM-DD) when available.",
-            "type": "object",
-            "example": {
-              "content": "a2f90559e8e7471a92f17a3c8b62636e",
-              "posted_date": "2026-08-15"
-            }
-          },
-          "statistics": {
-            "description": "Computed metrics for this row. Only the statistics named in the request appear here. A value is null when the aggregate has no data to report (e.g. no post reported a value) rather than being omitted.",
-            "type": "object",
-            "example": {
-              "likes": 12,
-              "views": 340,
-              "engagement_rate": 0.83333
-            }
-          }
-        },
-        "required": [
-          "groupings",
-          "statistics"
+          "profile"
         ]
       },
       "AgentKnowledgeResponse": {
@@ -36558,14 +36336,17 @@
           "links"
         ]
       },
-      "AgentKnowledgeResponseDataWrapper": {
+      "AgentKnowledgeResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentKnowledgeResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentKnowledgeResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -36945,6 +36726,20 @@
           "title"
         ]
       },
+      "AgentKnowledgeResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentKnowledgeResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "AgentKnowledgeUpdateRequestRequest": {
         "type": "object",
         "properties": {
@@ -37150,12 +36945,6 @@
         "type": "string",
         "enum": [
           "customer-agent-conversation"
-        ]
-      },
-      "ProfileResourceName": {
-        "type": "string",
-        "enum": [
-          "profile"
         ]
       },
       "CustomerRequest": {
@@ -37367,6 +37156,23 @@
           }
         }
       },
+      "ConversationResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "ConversationUpdateRequestRequest": {
         "type": "object",
         "properties": {
@@ -37475,14 +37281,17 @@
           "links"
         ]
       },
-      "MessageResponseIdOnlyDataWrapper": {
+      "MessageResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/MessageResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -37559,14 +37368,17 @@
           "links"
         ]
       },
-      "MessageResponseDataWrapper": {
+      "MessageResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/MessageResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -37821,14 +37633,34 @@
           "links"
         ]
       },
-      "ConversationContextCreateResponseIdOnlyDataWrapper": {
+      "ConversationContextCreateResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ConversationContextCreateResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationContextCreateResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ConversationContextCreateResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationContextCreateResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -38048,12 +37880,6 @@
           "data"
         ]
       },
-      "ServiceTeamResourceName": {
-        "type": "string",
-        "enum": [
-          "service-team"
-        ]
-      },
       "UserResourceName": {
         "type": "string",
         "enum": [
@@ -38064,6 +37890,102 @@
         "type": "string",
         "enum": [
           "service-ticket-csat-response"
+        ]
+      },
+      "ServiceTeamResourceName": {
+        "type": "string",
+        "enum": [
+          "service-team"
+        ]
+      },
+      "ServiceTeamResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Team name. Unique within the account.",
+            "type": "string",
+            "example": "Returns"
+          },
+          "description": {
+            "description": "Optional description of the team.",
+            "type": "string",
+            "example": "Handles returns and exchanges.",
+            "nullable": true
+          },
+          "created_at": {
+            "description": "Date and time when the team was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-01T12:00:00+00:00"
+          },
+          "updated_at": {
+            "description": "Date and time when the team was last updated.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-02T12:00:00+00:00"
+          }
+        },
+        "required": [
+          "name",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ServiceTeamResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ServiceTeamResourceName"
+          },
+          "id": {
+            "description": "Service team identifier.",
+            "type": "string",
+            "example": "01JABCDEFGHJKMNPQRSTVWXYZ0"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ServiceTeamResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "service-tickets": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/ServiceTicketResourceName"
+                        },
+                        "id": {
+                          "description": "Tickets assigned to this team.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
         ]
       },
       "ServiceTicketCSATResponseResponse": {
@@ -38166,96 +38088,6 @@
         },
         "required": [
           "question"
-        ]
-      },
-      "ServiceTeamResponse": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "description": "Team name. Unique within the account.",
-            "type": "string",
-            "example": "Returns"
-          },
-          "description": {
-            "description": "Optional description of the team.",
-            "type": "string",
-            "example": "Handles returns and exchanges.",
-            "nullable": true
-          },
-          "created_at": {
-            "description": "Date and time when the team was created.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-10-01T12:00:00+00:00"
-          },
-          "updated_at": {
-            "description": "Date and time when the team was last updated.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-10-02T12:00:00+00:00"
-          }
-        },
-        "required": [
-          "name",
-          "created_at",
-          "updated_at"
-        ]
-      },
-      "ServiceTeamResponseData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/ServiceTeamResourceName"
-          },
-          "id": {
-            "description": "Service team identifier.",
-            "type": "string",
-            "example": "01JABCDEFGHJKMNPQRSTVWXYZ0"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/ServiceTeamResponse"
-          },
-          "relationships": {
-            "type": "object",
-            "properties": {
-              "service-tickets": {
-                "type": "object",
-                "properties": {
-                  "data": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "type": {
-                          "$ref": "#/components/schemas/ServiceTicketResourceName"
-                        },
-                        "id": {
-                          "description": "Tickets assigned to this team.",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "id"
-                      ]
-                    }
-                  },
-                  "links": {
-                    "$ref": "#/components/schemas/RelationshipLinks"
-                  }
-                }
-              }
-            }
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "attributes",
-          "links"
         ]
       },
       "CustomerAgentResponse": {
@@ -40497,14 +40329,17 @@
           "links"
         ]
       },
-      "AgentSecretResponseDataWrapper": {
+      "AgentSecretResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentSecretResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSecretResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -40562,6 +40397,20 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/AgentSecretCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AgentSecretResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentSecretResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
           }
         },
         "required": [
@@ -40637,14 +40486,17 @@
           "links"
         ]
       },
-      "AgentToolResponseIdOnlyDataWrapper": {
+      "AgentToolResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentToolResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentToolResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -40775,14 +40627,17 @@
           "links"
         ]
       },
-      "AgentToolResponseDataWrapper": {
+      "AgentToolResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentToolResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentToolResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -41499,14 +41354,17 @@
           "links"
         ]
       },
-      "AgentSkillResponseDataWrapper": {
+      "AgentSkillResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentSkillResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSkillResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -41648,6 +41506,20 @@
             "type": "object"
           }
         }
+      },
+      "AgentSkillResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentSkillResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
       },
       "AgentSkillUpdateRequestRequest": {
         "type": "object",
@@ -41960,6 +41832,23 @@
           "statistics"
         ]
       },
+      "ServiceTeamResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTeamResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "ServiceTeamResponseDataWrapper": {
         "type": "object",
         "properties": {
@@ -41968,6 +41857,40 @@
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ServiceTicketResponseIdOnlyDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTicketResponseIdOnlyData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ServiceTicketResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTicketResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -42400,14 +42323,34 @@
           "links"
         ]
       },
-      "ServiceMessageResponseIdOnlyDataWrapper": {
+      "ServiceMessageResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceMessageResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ServiceMessageResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceMessageResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -42435,14 +42378,34 @@
           "links"
         ]
       },
-      "ServiceNoteResponseIdOnlyDataWrapper": {
+      "ServiceNoteResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ServiceNoteResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceNoteResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ServiceNoteResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceNoteResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -42677,6 +42640,20 @@
           "type"
         ]
       },
+      "AgentToolResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentToolResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "AgentToolUpdateRequestRequest": {
         "type": "object",
         "properties": {
@@ -42852,14 +42829,17 @@
           "links"
         ]
       },
-      "AgentSkillResponseIdOnlyDataWrapper": {
+      "AgentSkillResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentSkillResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSkillResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -42887,14 +42867,17 @@
           "links"
         ]
       },
-      "AgentSecretResponseIdOnlyDataWrapper": {
+      "AgentSecretResponseIdOnlyDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/AgentSecretResponseIdOnlyData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentSecretResponseIdOnlyData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -43195,6 +43178,456 @@
         },
         "required": [
           "data"
+        ]
+      },
+      "SocialSeriesReportQueryRequest": {
+        "type": "object",
+        "properties": {
+          "statistics": {
+            "description": "Statistics to compute per time bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SocialSeriesStatistic"
+            },
+            "example": [
+              "social_subscribers"
+            ]
+          },
+          "timeframe": {
+            "description": "Time window for the report.",
+            "example": {
+              "key": "last_90_days"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SocialReportTimeframeRequest"
+              }
+            ]
+          },
+          "interval": {
+            "description": "Bucket granularity: day or week.",
+            "type": "string",
+            "example": "day",
+            "enum": [
+              "day",
+              "week"
+            ]
+          },
+          "filter": {
+            "description": "Statistic-appropriate filters.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SocialSeriesFilterRequest"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "statistics",
+          "timeframe",
+          "interval"
+        ]
+      },
+      "SocialSeriesReportQueryRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SocialSeriesReportResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/SocialSeriesReportQueryRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "SocialSeriesReportQueryRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SocialSeriesReportQueryRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SocialSeriesReportResourceName": {
+        "type": "string",
+        "enum": [
+          "social-series-report"
+        ]
+      },
+      "SocialSeriesStatistic": {
+        "description": "Metrics computable per time bucket.",
+        "type": "string",
+        "enum": [
+          "social_subscribers",
+          "funnel_started",
+          "funnel_submitted_identifier",
+          "funnel_ended"
+        ]
+      },
+      "SocialReportTimeframeRequest": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Named preset window.",
+            "type": "string",
+            "example": "last_90_days",
+            "enum": [
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "month_to_date"
+            ],
+            "nullable": true
+          },
+          "start": {
+            "description": "ISO-8601 lower-bound (inclusive) for the report window.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-07T00:00:00+00:00",
+            "nullable": true
+          },
+          "end": {
+            "description": "ISO-8601 upper-bound (exclusive) for the report window.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-14T00:00:00+00:00",
+            "nullable": true
+          }
+        }
+      },
+      "SocialSeriesFilterRequest": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "description": "Subscriber-growth channel to scope social_subscribers to. Required when requesting social_subscribers; ignored otherwise.",
+            "type": "string",
+            "example": "email",
+            "enum": [
+              "email",
+              "sms",
+              "whatsapp"
+            ],
+            "nullable": true
+          },
+          "automation_id": {
+            "description": "Scopes funnel_started/funnel_submitted_identifier/funnel_ended to one auto-reply automation. Required for those statistics.",
+            "type": "string",
+            "example": "01KTKY9QMP6R13ZMEX1HMAMB8Q",
+            "nullable": true
+          }
+        }
+      },
+      "SocialSeriesReportResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "description": "Computed series-report buckets.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SocialSeriesData"
+            }
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "SocialSeriesReportResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SocialSeriesReportResourceName"
+          },
+          "id": {
+            "description": "Opaque identifier for the series report response.",
+            "type": "string",
+            "example": "b13f8dea-895a-4a7c-a349-cc8efd25b1ba"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/SocialSeriesReportResponse"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "SocialSeriesReportResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SocialSeriesReportResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SocialSeriesData": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Bucket start date (ISO-8601), unique within the response.",
+            "type": "string",
+            "example": "2026-08-07T00:00:00+00:00"
+          },
+          "interval": {
+            "description": "Echo of the requested granularity.",
+            "type": "string",
+            "enum": [
+              "day",
+              "week"
+            ]
+          },
+          "statistics": {
+            "description": "Map of statistic key -> value for this bucket.",
+            "type": "object",
+            "example": {
+              "social_subscribers": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "interval",
+          "statistics"
+        ]
+      },
+      "SocialValuesReportQueryRequest": {
+        "type": "object",
+        "properties": {
+          "statistics": {
+            "description": "Statistics to compute. Combine multiple in one call to receive all of them per row.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SocialValuesStatistic"
+            },
+            "example": [
+              "likes",
+              "views",
+              "engagement_rate"
+            ]
+          },
+          "timeframe": {
+            "description": "Time window for the report.",
+            "example": {
+              "key": "last_90_days"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SocialReportTimeframeRequest"
+              }
+            ]
+          },
+          "dimension": {
+            "description": "Optional breakdown dimension. Omit for a single account-level row. Not valid combined with any revenue statistic (engagement_revenue, auto_reply_revenue, social_revenue).",
+            "type": "string",
+            "example": "content",
+            "enum": [
+              "content",
+              "creator",
+              "auto_reply"
+            ],
+            "nullable": true
+          },
+          "filter": {
+            "description": "Statistic-appropriate filters.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SocialValuesFilterRequest"
+              }
+            ],
+            "nullable": true
+          },
+          "sort": {
+            "description": "Sort key when dimension is set; prefix '-' for descending. Ignored otherwise.",
+            "type": "string",
+            "nullable": true
+          },
+          "page_cursor": {
+            "description": "Cursor for the next page of results.",
+            "type": "string",
+            "nullable": true
+          },
+          "page_size": {
+            "description": "Rows per page. Only applies when dimension is set.",
+            "type": "integer",
+            "example": 20,
+            "default": 20
+          }
+        },
+        "required": [
+          "statistics",
+          "timeframe"
+        ]
+      },
+      "SocialValuesReportQueryRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SocialValuesReportResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/SocialValuesReportQueryRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "SocialValuesReportQueryRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SocialValuesReportQueryRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SocialValuesReportResourceName": {
+        "type": "string",
+        "enum": [
+          "social-values-report"
+        ]
+      },
+      "SocialValuesStatistic": {
+        "description": "Metrics computable for each social values-report row.",
+        "type": "string",
+        "enum": [
+          "engagement_revenue",
+          "auto_reply_revenue",
+          "social_revenue",
+          "views",
+          "engagement_rate",
+          "engagements_total",
+          "followers",
+          "follower_growth",
+          "shares",
+          "saves",
+          "posts",
+          "likes",
+          "comments",
+          "engagement_per_post",
+          "tags_used",
+          "funnel_started",
+          "funnel_responded",
+          "funnel_submitted_identifier",
+          "funnel_ended",
+          "completion_rate",
+          "subscribers",
+          "revenue"
+        ]
+      },
+      "SocialValuesFilterRequest": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "description": "Restrict dimension=content rows to owned or user_generated content. Ignored for every other dimension. Omit to rank across both.",
+            "type": "string",
+            "enum": [
+              "owned",
+              "user_generated"
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "SocialValuesReportResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "description": "Computed values-report rows.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SocialValuesData"
+            }
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "SocialValuesReportResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SocialValuesReportResourceName"
+          },
+          "id": {
+            "description": "Opaque identifier for the values report response.",
+            "type": "string",
+            "example": "a2f90559-e8e7-471a-92f1-7a3c8b62636e"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/SocialValuesReportResponse"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "SocialValuesReportResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SocialValuesReportResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SocialValuesData": {
+        "type": "object",
+        "properties": {
+          "groupings": {
+            "description": "Bucket-identifying values for this row. Empty when the request omits a dimension for a single account-level row. dimension=content rows also include 'posted_date' (YYYY-MM-DD) when available.",
+            "type": "object",
+            "example": {
+              "content": "a2f90559e8e7471a92f17a3c8b62636e",
+              "posted_date": "2026-08-15"
+            }
+          },
+          "statistics": {
+            "description": "Computed metrics for this row. Only the statistics named in the request appear here. A value is null when the aggregate has no data to report (e.g. no post reported a value) rather than being omitted.",
+            "type": "object",
+            "example": {
+              "likes": 12,
+              "views": 340,
+              "engagement_rate": 0.83333
+            }
+          }
+        },
+        "required": [
+          "groupings",
+          "statistics"
         ]
       }
     },

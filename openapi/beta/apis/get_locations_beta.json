@@ -125,7 +125,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationResponseDataWrapper"
+                  "$ref": "#/components/schemas/LocationResponseDataListWrapper"
                 }
               }
             }
@@ -262,25 +262,24 @@
       }
     },
     "schemas": {
-      "IncludedSegmentResponseData": {
+      "CollectionLinks": {
         "type": "object",
         "properties": {
-          "type": {
-            "$ref": "#/components/schemas/SegmentResourceName"
-          },
-          "id": {
-            "description": "Identifier of the segment.",
+          "self": {
             "type": "string",
-            "example": "01HQ8V5X9K2M4N6P8R0T2W4Y6A"
+            "format": "uri"
           },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [
-          "type",
-          "id",
-          "links"
+          "self"
         ]
       },
       "LocationResourceName": {
@@ -494,20 +493,17 @@
           "links"
         ]
       },
-      "LocationResponseDataWrapper": {
+      "LocationResponseDataListWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/LocationResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          },
-          "included": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+              "$ref": "#/components/schemas/LocationResponseData"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
