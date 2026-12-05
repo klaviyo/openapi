@@ -3556,6 +3556,71 @@
             "explode": false
           },
           {
+            "name": "fields[campaign-variation]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "created",
+                  "definition",
+                  "definition.details",
+                  "definition.details.action_buttons",
+                  "definition.details.add_info_link",
+                  "definition.details.add_opt_out_language",
+                  "definition.details.add_org_prefix",
+                  "definition.details.android_deep_link",
+                  "definition.details.badge",
+                  "definition.details.badge_config",
+                  "definition.details.badge_value",
+                  "definition.details.bcc_email",
+                  "definition.details.body",
+                  "definition.details.cc_email",
+                  "definition.details.channel",
+                  "definition.details.content_available",
+                  "definition.details.cost",
+                  "definition.details.dynamic_media_template",
+                  "definition.details.from_email",
+                  "definition.details.from_label",
+                  "definition.details.inbox_ttl_seconds",
+                  "definition.details.include_contact_card",
+                  "definition.details.ios_deep_link",
+                  "definition.details.kv_pairs",
+                  "definition.details.message_hierarchy",
+                  "definition.details.mms_dynamic_image_template",
+                  "definition.details.mms_static_image_asset_id",
+                  "definition.details.mms_static_media_asset_id",
+                  "definition.details.mutable_content",
+                  "definition.details.open_action",
+                  "definition.details.preview_text",
+                  "definition.details.push_platform_target",
+                  "definition.details.push_type",
+                  "definition.details.reply_to_email",
+                  "definition.details.send_to_inbox",
+                  "definition.details.send_to_primary",
+                  "definition.details.shorten_links",
+                  "definition.details.sound",
+                  "definition.details.sound_file_name",
+                  "definition.details.static_asset_id",
+                  "definition.details.static_media_asset_id",
+                  "definition.details.subject",
+                  "definition.details.template_id",
+                  "definition.details.text_message_type",
+                  "definition.details.title",
+                  "definition.details.video_asset_id",
+                  "definition.details.web_url",
+                  "definition.name",
+                  "id",
+                  "updated"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
             "name": "fields[campaign]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15/reference/api-overview#sparse-fieldsets",
@@ -7118,6 +7183,71 @@
             "explode": false
           },
           {
+            "name": "fields[campaign-variation]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "created",
+                  "definition",
+                  "definition.details",
+                  "definition.details.action_buttons",
+                  "definition.details.add_info_link",
+                  "definition.details.add_opt_out_language",
+                  "definition.details.add_org_prefix",
+                  "definition.details.android_deep_link",
+                  "definition.details.badge",
+                  "definition.details.badge_config",
+                  "definition.details.badge_value",
+                  "definition.details.bcc_email",
+                  "definition.details.body",
+                  "definition.details.cc_email",
+                  "definition.details.channel",
+                  "definition.details.content_available",
+                  "definition.details.cost",
+                  "definition.details.dynamic_media_template",
+                  "definition.details.from_email",
+                  "definition.details.from_label",
+                  "definition.details.inbox_ttl_seconds",
+                  "definition.details.include_contact_card",
+                  "definition.details.ios_deep_link",
+                  "definition.details.kv_pairs",
+                  "definition.details.message_hierarchy",
+                  "definition.details.mms_dynamic_image_template",
+                  "definition.details.mms_static_image_asset_id",
+                  "definition.details.mms_static_media_asset_id",
+                  "definition.details.mutable_content",
+                  "definition.details.open_action",
+                  "definition.details.preview_text",
+                  "definition.details.push_platform_target",
+                  "definition.details.push_type",
+                  "definition.details.reply_to_email",
+                  "definition.details.send_to_inbox",
+                  "definition.details.send_to_primary",
+                  "definition.details.shorten_links",
+                  "definition.details.sound",
+                  "definition.details.sound_file_name",
+                  "definition.details.static_asset_id",
+                  "definition.details.static_media_asset_id",
+                  "definition.details.subject",
+                  "definition.details.template_id",
+                  "definition.details.text_message_type",
+                  "definition.details.title",
+                  "definition.details.video_asset_id",
+                  "definition.details.web_url",
+                  "definition.name",
+                  "id",
+                  "updated"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
             "name": "fields[campaign]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15/reference/api-overview#sparse-fieldsets",
@@ -7156,7 +7286,8 @@
               "items": {
                 "type": "string",
                 "enum": [
-                  "campaign"
+                  "campaign",
+                  "campaign-variations"
                 ]
               }
             },
@@ -65681,7 +65812,14 @@
           "included": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/OmniCampaignResponseObjectResource"
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/OmniCampaignResponseObjectResource"
+                },
+                {
+                  "$ref": "#/components/schemas/VariationResponseObjectResource"
+                }
+              ]
             }
           }
         },
@@ -75242,6 +75380,60 @@
           "properties"
         ]
       },
+      "CreateTicketProperties": {
+        "type": "object",
+        "properties": {
+          "after_submit": {
+            "description": "What the form does once the ticket exists.",
+            "type": "string",
+            "example": "next_step",
+            "default": "next_step",
+            "enum": [
+              "close",
+              "next_step",
+              "redirect"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "default": ""
+          },
+          "new_window": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "CreateTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Not allowed on create.",
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "create_ticket"
+            ]
+          },
+          "submit": {
+            "type": "boolean",
+            "default": false,
+            "enum": [
+              false
+            ]
+          },
+          "properties": {
+            "$ref": "#/components/schemas/CreateTicketProperties",
+            "nullable": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "Button": {
         "type": "object",
         "properties": {
@@ -75305,6 +75497,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -76444,6 +76639,100 @@
           "properties"
         ]
       },
+      "TextAreaStyles": {
+        "type": "object",
+        "properties": {
+          "padding": {
+            "$ref": "#/components/schemas/Padding"
+          },
+          "background_color": {
+            "type": "string",
+            "nullable": true
+          },
+          "input_styles": {
+            "$ref": "#/components/schemas/InputStyleOverrides",
+            "nullable": true
+          }
+        }
+      },
+      "TextAreaProperties": {
+        "type": "object",
+        "properties": {
+          "display_device": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "both",
+                "desktop",
+                "mobile"
+              ],
+              "description": "Enumeration for mobile and desktop."
+            }
+          },
+          "classname": {
+            "type": "string",
+            "nullable": true
+          },
+          "block_animation": {
+            "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "property_name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "show_label": {
+            "type": "boolean",
+            "default": false
+          },
+          "placeholder": {
+            "type": "string",
+            "nullable": true
+          },
+          "required": {
+            "type": "boolean",
+            "default": false,
+            "nullable": true
+          },
+          "error_messages": {
+            "$ref": "#/components/schemas/ErrorMessages",
+            "nullable": true
+          }
+        },
+        "required": [
+          "property_name"
+        ]
+      },
+      "TextArea": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Not allowed on create.",
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text_area"
+            ]
+          },
+          "styles": {
+            "$ref": "#/components/schemas/TextAreaStyles"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/TextAreaProperties"
+          }
+        },
+        "required": [
+          "type",
+          "properties"
+        ]
+      },
       "CheckboxesStyles": {
         "type": "object",
         "properties": {
@@ -76989,6 +77278,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -79306,6 +79598,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -79383,6 +79678,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/Text"
+                },
+                {
+                  "$ref": "#/components/schemas/TextArea"
                 },
                 {
                   "$ref": "#/components/schemas/Checkboxes"
@@ -95792,7 +96090,7 @@
                 "nullable": true
               },
               "audiences": {
-                "description": "Audiences to create on this campaign. At least one is required. Each audience has a temporary_id that messages reference through audience_temporary_id.",
+                "description": "Audiences to create on this campaign. Maximum of 10. At least one is required. Audience names must be unique. An audience with no name gets a default name. Messages reference an audience via audience_temporary_id.",
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/AudienceInlineCreate"
