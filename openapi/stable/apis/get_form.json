@@ -1006,6 +1006,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -1996,6 +1999,60 @@
             "example": "#EEEEEE",
             "default": "#EEEEEE",
             "nullable": true
+          }
+        }
+      },
+      "CreateTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Not allowed on create.",
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "create_ticket"
+            ]
+          },
+          "submit": {
+            "type": "boolean",
+            "default": false,
+            "enum": [
+              false
+            ]
+          },
+          "properties": {
+            "$ref": "#/components/schemas/CreateTicketProperties",
+            "nullable": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "CreateTicketProperties": {
+        "type": "object",
+        "properties": {
+          "after_submit": {
+            "description": "What the form does once the ticket exists.",
+            "type": "string",
+            "example": "next_step",
+            "default": "next_step",
+            "enum": [
+              "close",
+              "next_step",
+              "redirect"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "default": ""
+          },
+          "new_window": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -3612,6 +3669,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -5837,6 +5897,9 @@
                   "$ref": "#/components/schemas/Text"
                 },
                 {
+                  "$ref": "#/components/schemas/TextArea"
+                },
+                {
                   "$ref": "#/components/schemas/Checkboxes"
                 },
                 {
@@ -6367,6 +6430,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -7175,6 +7241,100 @@
           "type",
           "properties"
         ]
+      },
+      "TextArea": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Not allowed on create.",
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text_area"
+            ]
+          },
+          "styles": {
+            "$ref": "#/components/schemas/TextAreaStyles"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/TextAreaProperties"
+          }
+        },
+        "required": [
+          "type",
+          "properties"
+        ]
+      },
+      "TextAreaProperties": {
+        "type": "object",
+        "properties": {
+          "display_device": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "both",
+                "desktop",
+                "mobile"
+              ],
+              "description": "Enumeration for mobile and desktop."
+            }
+          },
+          "classname": {
+            "type": "string",
+            "nullable": true
+          },
+          "block_animation": {
+            "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "property_name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "show_label": {
+            "type": "boolean",
+            "default": false
+          },
+          "placeholder": {
+            "type": "string",
+            "nullable": true
+          },
+          "required": {
+            "type": "boolean",
+            "default": false,
+            "nullable": true
+          },
+          "error_messages": {
+            "$ref": "#/components/schemas/ErrorMessages",
+            "nullable": true
+          }
+        },
+        "required": [
+          "property_name"
+        ]
+      },
+      "TextAreaStyles": {
+        "type": "object",
+        "properties": {
+          "padding": {
+            "$ref": "#/components/schemas/Padding"
+          },
+          "background_color": {
+            "type": "string",
+            "nullable": true
+          },
+          "input_styles": {
+            "$ref": "#/components/schemas/InputStyleOverrides",
+            "nullable": true
+          }
+        }
       },
       "TextProperties": {
         "type": "object",
