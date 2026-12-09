@@ -94,11 +94,14 @@
                   "definition.data.main_action.data.message.badge_options.value",
                   "definition.data.main_action.data.message.bcc_email",
                   "definition.data.main_action.data.message.body",
+                  "definition.data.main_action.data.message.carousel_cards",
                   "definition.data.main_action.data.message.cc_email",
                   "definition.data.main_action.data.message.conversion_metric_id",
                   "definition.data.main_action.data.message.custom_tracking_params",
                   "definition.data.main_action.data.message.dynamic_image",
                   "definition.data.main_action.data.message.expiry_hours",
+                  "definition.data.main_action.data.message.fallback_body",
+                  "definition.data.main_action.data.message.fallback_title",
                   "definition.data.main_action.data.message.from_email",
                   "definition.data.main_action.data.message.from_label",
                   "definition.data.main_action.data.message.id",
@@ -146,11 +149,14 @@
                   "definition.data.message.badge_options.value",
                   "definition.data.message.bcc_email",
                   "definition.data.message.body",
+                  "definition.data.message.carousel_cards",
                   "definition.data.message.cc_email",
                   "definition.data.message.conversion_metric_id",
                   "definition.data.message.custom_tracking_params",
                   "definition.data.message.dynamic_image",
                   "definition.data.message.expiry_hours",
+                  "definition.data.message.fallback_body",
+                  "definition.data.message.fallback_title",
                   "definition.data.message.from_email",
                   "definition.data.message.from_label",
                   "definition.data.message.headers",
@@ -996,6 +1002,17 @@
           },
           "code_function_id": {
             "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "description": "Flow action status.",
+            "type": "string",
+            "enum": [
+              "disabled",
+              "draft",
+              "live",
+              "manual"
+            ],
             "nullable": true
           }
         }
@@ -2748,6 +2765,21 @@
             "items": {
               "$ref": "#/components/schemas/PushActionButtonV2"
             },
+            "nullable": true
+          },
+          "carousel_cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushCarouselCard"
+            },
+            "nullable": true
+          },
+          "fallback_title": {
+            "type": "string",
+            "nullable": true
+          },
+          "fallback_body": {
+            "type": "string",
             "nullable": true
           },
           "name": {
@@ -6743,6 +6775,48 @@
         },
         "required": [
           "label",
+          "action_type"
+        ]
+      },
+      "PushCarouselCard": {
+        "type": "object",
+        "properties": {
+          "image_asset_id": {
+            "type": "string"
+          },
+          "action_type": {
+            "description": "The action type for a push notification action button.",
+            "type": "string",
+            "enum": [
+              "deep_link",
+              "dismiss",
+              "open_app",
+              "open_url"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "ios_deep_link": {
+            "type": "string",
+            "nullable": true
+          },
+          "android_deep_link": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "image_asset_id",
           "action_type"
         ]
       },
