@@ -1,0 +1,673 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/location-bulk-create-jobs": {
+      "post": {
+        "operationId": "create_location_bulk_create_job_beta",
+        "summary": "Create Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nCreate locations and proximity segments in the background.\n\nSend 1 to 500 embedded `location` resources. Poll the returned job, then follow its `locations` and `import-errors` relationships for the result.<br><br>*Rate limits*:<br>Burst: `1/s`<br>Steady: `15/m`\n\n**Scopes:**\n`locations:write`\n`segments:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[location-bulk-create-job]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "completed_at",
+                  "completed_count",
+                  "created_at",
+                  "failed_count",
+                  "id",
+                  "started_at",
+                  "status",
+                  "total_count"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request to create locations and their proximity segments in bulk.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationBulkCreateJobCreateRequestRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationBulkCreateJobResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "1/s",
+          "steady": "15/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:write",
+          "segments:write"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ImportErrorResourceName": {
+        "type": "string",
+        "enum": [
+          "import-error"
+        ]
+      },
+      "LocationBulkCreateJobCreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "locations": {
+            "description": "Locations to create, using the same `location` resource as Create Location. Send 1 to 500. Each must include `type_label`, `address1`, `city`, `zip`, and `country`; `latitude`, `longitude`, `features`, and `profile_property_value` are not supported yet.",
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LocationCreateRequestRequestData"
+                }
+              }
+            },
+            "required": [
+              "data"
+            ]
+          },
+          "marketing_channels": {
+            "description": "Channels each created location's proximity segment targets.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketingChannel"
+            },
+            "example": [
+              "email",
+              "sms"
+            ]
+          },
+          "proximity_radius": {
+            "description": "Proximity radius applied to every created location. Must be positive.",
+            "type": "number",
+            "example": 10
+          },
+          "proximity_unit": {
+            "description": "Unit of `proximity_radius`.",
+            "type": "string",
+            "example": "miles",
+            "enum": [
+              "miles",
+              "kilometers"
+            ]
+          }
+        },
+        "required": [
+          "locations",
+          "marketing_channels",
+          "proximity_radius",
+          "proximity_unit"
+        ]
+      },
+      "LocationBulkCreateJobCreateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobCreateRequestRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "LocationBulkCreateJobCreateRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationBulkCreateJobResourceName": {
+        "type": "string",
+        "enum": [
+          "location-bulk-create-job"
+        ]
+      },
+      "LocationBulkCreateJobResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Whether the job is queued, processing, complete, or failed.",
+            "type": "string",
+            "example": "processing",
+            "enum": [
+              "queued",
+              "processing",
+              "complete",
+              "failed"
+            ]
+          },
+          "created_at": {
+            "description": "Date and time the job was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-15T12:00:00+00:00"
+          },
+          "total_count": {
+            "description": "Locations in the request. Null until processing starts.",
+            "type": "integer",
+            "example": 100,
+            "nullable": true
+          },
+          "completed_count": {
+            "description": "Locations whose processing has finished, successfully or not.",
+            "type": "integer",
+            "example": 90,
+            "default": 0
+          },
+          "failed_count": {
+            "description": "Locations that could not be created.",
+            "type": "integer",
+            "example": 2,
+            "default": 0
+          },
+          "started_at": {
+            "description": "Date and time processing started.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-15T12:00:05+00:00",
+            "nullable": true
+          },
+          "completed_at": {
+            "description": "Date and time processing finished.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-15T12:03:00+00:00",
+            "nullable": true
+          }
+        },
+        "required": [
+          "status",
+          "created_at"
+        ]
+      },
+      "LocationBulkCreateJobResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResourceName"
+          },
+          "id": {
+            "description": "Primary key that uniquely identifies this job.",
+            "type": "string",
+            "example": "9d3c2b1a-7e6f-4d5c-8b9a-0e1f2a3b4c5d"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "locations": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/LocationResourceName"
+                        },
+                        "id": {
+                          "description": "Locations created successfully by this job.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              },
+              "import-errors": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/ImportErrorResourceName"
+                        },
+                        "id": {
+                          "description": "Row-level failures from this job.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            },
+            "required": [
+              "locations",
+              "import-errors"
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "relationships",
+          "links"
+        ]
+      },
+      "LocationBulkCreateJobResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationCreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Name of the location as it should appear to your team and in profile properties. Leading and trailing whitespace is stripped; the result must be non-empty. Maximum 255 characters.",
+            "type": "string",
+            "example": "Klaviyo Boston"
+          },
+          "address1": {
+            "description": "First line of the street address.",
+            "type": "string",
+            "example": "125 Summer St",
+            "nullable": true
+          },
+          "address2": {
+            "description": "Second line of the street address, such as a suite or floor.",
+            "type": "string",
+            "example": "Floor 6",
+            "nullable": true
+          },
+          "city": {
+            "description": "City or town.",
+            "type": "string",
+            "example": "Boston",
+            "nullable": true
+          },
+          "region": {
+            "description": "State, province, or other top-level administrative area.",
+            "type": "string",
+            "example": "MA",
+            "nullable": true
+          },
+          "zip": {
+            "description": "Postal code.",
+            "type": "string",
+            "example": "02110",
+            "nullable": true
+          },
+          "country": {
+            "description": "Country name or ISO country code.",
+            "type": "string",
+            "example": "US",
+            "nullable": true
+          },
+          "latitude": {
+            "description": "Latitude of the location. Supply with longitude to place a location that has no resolvable street address.",
+            "type": "number",
+            "example": 42.3505,
+            "nullable": true
+          },
+          "longitude": {
+            "description": "Longitude of the location. Supply with latitude to place a location that has no resolvable street address.",
+            "type": "number",
+            "example": -71.055,
+            "nullable": true
+          },
+          "type_label": {
+            "description": "Your own category for this location, used to group locations in reporting. Maximum 50 characters.",
+            "type": "string",
+            "example": "Flagship store",
+            "nullable": true
+          },
+          "description": {
+            "description": "Free-text description of the location.",
+            "type": "string",
+            "example": "Corner store with in-store pickup.",
+            "nullable": true
+          },
+          "url": {
+            "description": "Web page for this location. Maximum 500 characters.",
+            "type": "string",
+            "example": "https://example.com/stores/boston",
+            "nullable": true
+          },
+          "phone_number": {
+            "description": "Public phone number for this location. Maximum 20 characters.",
+            "type": "string",
+            "example": "+16175551234",
+            "nullable": true
+          },
+          "email": {
+            "description": "Public contact email address for this location. Maximum 255 characters.",
+            "type": "string",
+            "example": "boston@example.com",
+            "nullable": true
+          },
+          "manager_name": {
+            "description": "Name of the person responsible for this location. Maximum 255 characters.",
+            "type": "string",
+            "example": "Alex Chen",
+            "nullable": true
+          },
+          "manager_email": {
+            "description": "Email address of the person responsible for this location. Maximum 255 characters.",
+            "type": "string",
+            "example": "alex.chen@example.com",
+            "nullable": true
+          },
+          "features": {
+            "description": "Amenities or capabilities offered at this location.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "curbside-pickup",
+              "returns"
+            ],
+            "nullable": true
+          },
+          "profile_property_value": {
+            "description": "Value written to the location profile property on profiles associated with this location. Defaults to the location name when omitted. Maximum 500 characters.",
+            "type": "string",
+            "example": "Klaviyo Boston",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "LocationCreateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/LocationResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LocationCreateRequestRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "LocationResourceName": {
+        "type": "string",
+        "enum": [
+          "location"
+        ]
+      },
+      "MarketingChannel": {
+        "description": "A channel imported locations' proximity segments target.",
+        "type": "string",
+        "enum": [
+          "email",
+          "sms",
+          "push",
+          "whatsapp"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "RelationshipLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "related": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self",
+          "related"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}

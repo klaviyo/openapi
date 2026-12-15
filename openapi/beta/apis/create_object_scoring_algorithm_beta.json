@@ -1,0 +1,758 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/object-scoring-algorithms": {
+      "post": {
+        "operationId": "create_object_scoring_algorithm_beta",
+        "summary": "Create Object Scoring Algorithm",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nCreate an object scoring algorithm.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`custom-objects:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_object_scoring_algorithm_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[object-scoring-algorithm]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "aggregation",
+                  "created_at",
+                  "decay_config",
+                  "decay_config.decay_half_life_days",
+                  "decay_config.lookback_window_days",
+                  "decay_config.type",
+                  "description",
+                  "id",
+                  "metric_sources",
+                  "name",
+                  "updated_at"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request to create an object scoring algorithm.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjectScoringAlgorithmCreateRequestRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectScoringAlgorithmResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Object Scoring Algorithms",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "60/m"
+        },
+        "x-klaviyo-scopes": [
+          "custom-objects:write"
+        ],
+        "x-klaviyo-subtag": "Custom Objects"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ExponentialDecayConfig": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of decay. `exponential` halves an event's weight every half-life.",
+            "example": "exponential",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExponentialEnum"
+              }
+            ]
+          },
+          "lookback_window_days": {
+            "description": "Lookback window in days, from 1 to 90.",
+            "type": "integer",
+            "example": 30
+          },
+          "decay_half_life_days": {
+            "description": "Score halves every decay_half_life_days.",
+            "type": "number",
+            "example": 7
+          }
+        },
+        "required": [
+          "type",
+          "lookback_window_days",
+          "decay_half_life_days"
+        ]
+      },
+      "ExponentialDecayConfigRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of decay. `exponential` halves an event's weight every half-life.",
+            "example": "exponential",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExponentialEnum"
+              }
+            ]
+          },
+          "lookback_window_days": {
+            "description": "Lookback window in days, from 1 to 90.",
+            "type": "integer",
+            "example": 30
+          },
+          "decay_half_life_days": {
+            "description": "Score halves every decay_half_life_days.",
+            "type": "number",
+            "example": 7
+          }
+        },
+        "required": [
+          "type",
+          "lookback_window_days",
+          "decay_half_life_days"
+        ]
+      },
+      "ExponentialEnum": {
+        "type": "string",
+        "enum": [
+          "exponential"
+        ]
+      },
+      "LinearDecayConfig": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of decay. `linear` lowers an event's weight steadily as it ages.",
+            "example": "linear",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LinearEnum"
+              }
+            ]
+          },
+          "lookback_window_days": {
+            "description": "Lookback window in days, from 1 to 90.",
+            "type": "integer",
+            "example": 30
+          }
+        },
+        "required": [
+          "type",
+          "lookback_window_days"
+        ]
+      },
+      "LinearDecayConfigRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of decay. `linear` lowers an event's weight steadily as it ages.",
+            "example": "linear",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LinearEnum"
+              }
+            ]
+          },
+          "lookback_window_days": {
+            "description": "Lookback window in days, from 1 to 90.",
+            "type": "integer",
+            "example": 30
+          }
+        },
+        "required": [
+          "type",
+          "lookback_window_days"
+        ]
+      },
+      "LinearEnum": {
+        "type": "string",
+        "enum": [
+          "linear"
+        ]
+      },
+      "MetricSource": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "description": "The metric to aggregate.",
+            "type": "string",
+            "example": "WdViEw"
+          },
+          "event_property_path": {
+            "description": "Path to the property in the event that holds the ID of the object record, such as `$extra.ProductID`.",
+            "type": "string",
+            "example": "$extra.ProductID"
+          }
+        },
+        "required": [
+          "metric",
+          "event_property_path"
+        ]
+      },
+      "MetricSourceRequest": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "description": "The metric to aggregate.",
+            "type": "string",
+            "example": "WdViEw"
+          },
+          "event_property_path": {
+            "description": "Path to the property in the event that holds the ID of the object record, such as `$extra.ProductID`.",
+            "type": "string",
+            "example": "$extra.ProductID"
+          }
+        },
+        "required": [
+          "metric",
+          "event_property_path"
+        ]
+      },
+      "NoDecayConfig": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of decay. `no_decay` weights every event in the window equally.",
+            "example": "no_decay",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NoDecayEnum"
+              }
+            ]
+          },
+          "lookback_window_days": {
+            "description": "Lookback window in days, from 1 to 90.",
+            "type": "integer",
+            "example": 30
+          }
+        },
+        "required": [
+          "type",
+          "lookback_window_days"
+        ]
+      },
+      "NoDecayConfigRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of decay. `no_decay` weights every event in the window equally.",
+            "example": "no_decay",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NoDecayEnum"
+              }
+            ]
+          },
+          "lookback_window_days": {
+            "description": "Lookback window in days, from 1 to 90.",
+            "type": "integer",
+            "example": 30
+          }
+        },
+        "required": [
+          "type",
+          "lookback_window_days"
+        ]
+      },
+      "NoDecayEnum": {
+        "type": "string",
+        "enum": [
+          "no_decay"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "ObjectScoringAlgorithmCreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "metric_sources": {
+            "description": "The event metric to score by. Only one metric source is supported.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricSourceRequest"
+            },
+            "example": [
+              {
+                "metric": "WdViEw",
+                "event_property_path": "$extra.ProductID"
+              }
+            ]
+          },
+          "aggregation": {
+            "description": "How events are turned into a score for each record. `count` adds 1 for each matching event. `sum` adds the `value` of each matching event.",
+            "type": "string",
+            "example": "count",
+            "enum": [
+              "count",
+              "sum"
+            ]
+          },
+          "decay_config": {
+            "description": "Decay shape and lookback window.",
+            "example": {
+              "type": "exponential",
+              "lookback_window_days": 30,
+              "decay_half_life_days": 7
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NoDecayConfigRequest"
+              },
+              {
+                "$ref": "#/components/schemas/LinearDecayConfigRequest"
+              },
+              {
+                "$ref": "#/components/schemas/ExponentialDecayConfigRequest"
+              }
+            ]
+          },
+          "name": {
+            "description": "Algorithm name.",
+            "type": "string",
+            "example": "Trending views"
+          },
+          "description": {
+            "description": "Optional description.",
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "metric_sources",
+          "aggregation",
+          "decay_config",
+          "name"
+        ]
+      },
+      "ObjectScoringAlgorithmCreateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ObjectScoringAlgorithmResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObjectScoringAlgorithmCreateRequestRequest"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "object-type": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ObjectTypeResourceName"
+                      },
+                      "id": {
+                        "description": "The object type this algorithm scores.",
+                        "type": "string",
+                        "example": "01HY42QVZMDP0ZP8HYSXS5P240"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            },
+            "required": [
+              "object-type"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "attributes",
+          "relationships"
+        ]
+      },
+      "ObjectScoringAlgorithmCreateRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ObjectScoringAlgorithmCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ObjectScoringAlgorithmResourceName": {
+        "type": "string",
+        "enum": [
+          "object-scoring-algorithm"
+        ]
+      },
+      "ObjectScoringAlgorithmResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Algorithm name.",
+            "type": "string",
+            "example": "Trending views"
+          },
+          "metric_sources": {
+            "description": "The event metric used to score.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricSource"
+            },
+            "example": [
+              {
+                "metric": "WdViEw",
+                "event_property_path": "$extra.ProductID"
+              }
+            ]
+          },
+          "aggregation": {
+            "description": "How events are turned into a score for each record. `count` adds 1 for each matching event. `sum` adds the `value` of each matching event.",
+            "type": "string",
+            "example": "count",
+            "enum": [
+              "count",
+              "sum"
+            ]
+          },
+          "decay_config": {
+            "description": "Decay configuration.",
+            "example": {
+              "type": "exponential",
+              "lookback_window_days": 30,
+              "decay_half_life_days": 7
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NoDecayConfig"
+              },
+              {
+                "$ref": "#/components/schemas/LinearDecayConfig"
+              },
+              {
+                "$ref": "#/components/schemas/ExponentialDecayConfig"
+              }
+            ]
+          },
+          "created_at": {
+            "description": "When the algorithm was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "updated_at": {
+            "description": "When the algorithm was last updated.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "description": {
+            "description": "Algorithm description.",
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "name",
+          "metric_sources",
+          "aggregation",
+          "decay_config",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ObjectScoringAlgorithmResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ObjectScoringAlgorithmResourceName"
+          },
+          "id": {
+            "description": "Algorithm identifier (ULID).",
+            "type": "string",
+            "example": "01HY42RB9C4XKD2M6NZ8QVT3PF"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObjectScoringAlgorithmResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "object-type": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ObjectTypeResourceName"
+                      },
+                      "id": {
+                        "description": "The object type this algorithm scores.",
+                        "type": "string",
+                        "example": "01HY42QVZMDP0ZP8HYSXS5P240"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ObjectScoringAlgorithmResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ObjectScoringAlgorithmResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ObjectTypeResourceName": {
+        "type": "string",
+        "enum": [
+          "object-type"
+        ]
+      },
+      "RelationshipLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "related": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self",
+          "related"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}

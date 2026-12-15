@@ -425,7 +425,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationInstallResponseDataListWrapper"
+                  "$ref": "#/components/schemas/ApplicationInstallResponseDataListCompoundDocument"
                 }
               }
             }
@@ -559,7 +559,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationInstallResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationInstallResponseDataCompoundDocument"
                 }
               }
             }
@@ -811,7 +811,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationInstallResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationInstallResponseDataCompoundDocument"
                 }
               }
             }
@@ -1055,7 +1055,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationInstallResponseDataListWrapper"
+                  "$ref": "#/components/schemas/ApplicationInstallResponseDataListCompoundDocument"
                 }
               }
             }
@@ -1215,7 +1215,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationResponseDataListWrapper"
+                  "$ref": "#/components/schemas/ApplicationResponseDataListCompoundDocument"
                 }
               }
             }
@@ -1498,7 +1498,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationResponseDataCompoundDocument"
                 }
               }
             }
@@ -1846,7 +1846,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApplicationResponseDataCompoundDocument"
                 }
               }
             }
@@ -2211,17 +2211,14 @@
           "links"
         ]
       },
-      "ApplicationInstallResponseDataListWrapper": {
+      "ApplicationInstallResponseDataCompoundDocument": {
         "type": "object",
         "properties": {
           "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ApplicationInstallResponseData"
-            }
+            "$ref": "#/components/schemas/ApplicationInstallResponseData"
           },
           "links": {
-            "$ref": "#/components/schemas/CollectionLinks"
+            "$ref": "#/components/schemas/ObjectLinks"
           },
           "included": {
             "type": "array",
@@ -2234,14 +2231,17 @@
           "data"
         ]
       },
-      "ApplicationInstallResponseDataWrapper": {
+      "ApplicationInstallResponseDataListCompoundDocument": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ApplicationInstallResponseData"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationInstallResponseData"
+            }
           },
           "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
+            "$ref": "#/components/schemas/CollectionLinks"
           },
           "included": {
             "type": "array",
@@ -2671,7 +2671,27 @@
           "links"
         ]
       },
-      "ApplicationResponseDataListWrapper": {
+      "ApplicationResponseDataCompoundDocument": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApplicationResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationInstallResponseData"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ApplicationResponseDataListCompoundDocument": {
         "type": "object",
         "properties": {
           "data": {
@@ -2694,6 +2714,23 @@
           "data"
         ]
       },
+      "ApplicationResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "ApplicationResponseDataWrapper": {
         "type": "object",
         "properties": {
@@ -2702,12 +2739,6 @@
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
-          },
-          "included": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ApplicationInstallResponseData"
-            }
           }
         },
         "required": [
