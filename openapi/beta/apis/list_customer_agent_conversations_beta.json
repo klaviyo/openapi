@@ -31,7 +31,7 @@
       "get": {
         "operationId": "list_customer_agent_conversations_beta",
         "summary": "List Conversations",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns all Customer Agent conversations.\n\nResults are ordered by newest conversations first. Supports filters by ``status``, ``mode``, ``channel``, ``profile.id``, and ``created_at`` and ``updated_at`` time windows, plus cursor pagination for large conversations. ``updated_at`` changes when the conversation's own fields change, such as its status.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/list_customer_agent_conversations_beta.json)",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns all Customer Agent conversations.\n\nResults are ordered by newest conversations first. Supports filters by ``status``, ``mode``, ``channel``, ``profile.id``, and ``created`` and ``updated`` time windows, plus cursor pagination for large conversations. ``updated`` changes when the conversation's own fields change, such as its status.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/list_customer_agent_conversations_beta.json)",
         "parameters": [
           {
             "name": "fields[customer-agent-conversation]",
@@ -44,7 +44,7 @@
                 "type": "string",
                 "enum": [
                   "channel",
-                  "created_at",
+                  "created",
                   "customer",
                   "customer.email",
                   "customer.first_name",
@@ -53,7 +53,7 @@
                   "id",
                   "mode",
                   "status",
-                  "updated_at"
+                  "updated"
                 ]
               }
             },
@@ -62,11 +62,11 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`created_at`: `greater-or-equal`, `less-than` (date-time)<br>`updated_at`: `greater-or-equal`, `less-than` (date-time)<br>`channel`: `any`, `equals` (allowed values: `'web-chat'`, `'sms'`, `'email'`, `'whatsapp'`, `'instagram'`, `'voice'`, `'personal-agent'`)<br>`profile.id`: `equals` (string)<br>`status`: `any`, `equals` (allowed values: `'open'`, `'routed-to-team'`, `'resolved-by-ai'`, `'closed'`)<br>`mode`: `any`, `equals` (allowed values: `'preview'`, `'live'`)",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`updated`: `greater-or-equal`, `less-than` (date-time)<br>`channel`: `any`, `equals` (allowed values: `'web-chat'`, `'sms'`, `'email'`, `'whatsapp'`, `'instagram'`, `'voice'`, `'personal-agent'`)<br>`profile.id`: `equals` (string)<br>`status`: `any`, `equals` (allowed values: `'open'`, `'routed-to-team'`, `'resolved-by-ai'`, `'closed'`)<br>`mode`: `any`, `equals` (allowed values: `'preview'`, `'live'`)",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "less-than(created_at,2024-01-01T00:00:00+00:00)"
+              "example": "less-than(created,2024-01-01T00:00:00+00:00)"
             }
           },
           {
@@ -125,7 +125,7 @@
         "x-klaviyo-beta-revision": "2026-10-15.pre",
         "x-klaviyo-beta-subtag": "Conversations and Reports",
         "x-klaviyo-filters": {
-          "created_at": {
+          "created": {
             "operators": {
               "single": [
                 "greater-or-equal",
@@ -137,7 +137,7 @@
               "format": "date-time"
             }
           },
-          "updated_at": {
+          "updated": {
             "operators": {
               "single": [
                 "greater-or-equal",
@@ -369,6 +369,7 @@
           "mode": {
             "description": "Whether the conversation is for testing or a real shopper interaction.",
             "type": "string",
+            "example": "live",
             "enum": [
               "preview",
               "live"
@@ -397,13 +398,13 @@
             ],
             "nullable": true
           },
-          "created_at": {
+          "created": {
             "description": "Date and time when the conversation was created.",
             "type": "string",
             "format": "date-time",
             "example": "2026-05-13T12:00:00+00:00"
           },
-          "updated_at": {
+          "updated": {
             "description": "Date and time when the conversation was last updated.",
             "type": "string",
             "format": "date-time",
@@ -413,8 +414,8 @@
         "required": [
           "status",
           "mode",
-          "created_at",
-          "updated_at"
+          "created",
+          "updated"
         ]
       },
       "ConversationResponseData": {
@@ -520,19 +521,27 @@
         "type": "object",
         "properties": {
           "email": {
+            "description": "Customer's email address.",
             "type": "string",
+            "example": "jane@example.com",
             "nullable": true
           },
           "first_name": {
+            "description": "Customer's first name.",
             "type": "string",
+            "example": "Jane",
             "nullable": true
           },
           "last_name": {
+            "description": "Customer's last name.",
             "type": "string",
+            "example": "Doe",
             "nullable": true
           },
           "phone_number": {
+            "description": "Customer's phone number in E.164 format.",
             "type": "string",
+            "example": "+15555550123",
             "nullable": true
           }
         }

@@ -339,6 +339,9 @@
                   "$ref": "#/components/schemas/CustomerAgentResponseRequireAuthenticationEvent"
                 },
                 {
+                  "$ref": "#/components/schemas/CustomerAgentResponseRequestCsatEvent"
+                },
+                {
                   "$ref": "#/components/schemas/CustomerAgentResponseErrorEvent"
                 },
                 {
@@ -406,6 +409,27 @@
                     ]
                   }
                 }
+              },
+              "service-ticket": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ServiceTicketResourceName"
+                      },
+                      "id": {
+                        "description": "The conversation's ticket, when it has one.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
               }
             },
             "required": [
@@ -442,7 +466,12 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/DiscountsCouponsEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscountsCouponsEnum"
+              }
+            ]
           },
           "discounts_coupons": {
             "description": "Available discount codes.",
@@ -461,7 +490,12 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/EditOrderEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EditOrderEnum"
+              }
+            ]
           },
           "orders": {
             "description": "Orders that can still be changed.",
@@ -480,12 +514,19 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/ErrorEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorEnum"
+              }
+            ]
           },
           "code": {
+            "description": "Error code.",
             "type": "integer"
           },
           "message": {
+            "description": "Human-readable error message.",
             "type": "string"
           }
         },
@@ -499,13 +540,24 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/HandoffEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HandoffEnum"
+              }
+            ]
           },
           "mode": {
-            "$ref": "#/components/schemas/CustomerAgentResponseHandoffMode"
+            "description": "How the conversation is handed to a human.",
+            "type": "string",
+            "enum": [
+              "hard",
+              "soft",
+              "silent"
+            ]
           },
           "category": {
-            "description": "Public handoff category.",
+            "description": "Why the agent handed off. Omitted when there is no specific reason.",
             "type": "string",
             "enum": [
               "explicit-ask",
@@ -521,20 +573,16 @@
           "mode"
         ]
       },
-      "CustomerAgentResponseHandoffMode": {
-        "description": "Public handoff mode.",
-        "type": "string",
-        "enum": [
-          "hard",
-          "soft",
-          "silent"
-        ]
-      },
       "CustomerAgentResponseLoyaltyCardEvent": {
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/LoyaltyCardEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LoyaltyCardEnum"
+              }
+            ]
           },
           "loyalty_card": {
             "description": "Points balance and rewards.",
@@ -554,12 +602,23 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/MessageEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageEnum"
+              }
+            ]
           },
           "role": {
-            "$ref": "#/components/schemas/AgentEnum"
+            "description": "Author of the message.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentEnum"
+              }
+            ]
           },
           "content": {
+            "description": "Message text.",
             "type": "string"
           }
         },
@@ -573,7 +632,12 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/OrderReturnEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderReturnEnum"
+              }
+            ]
           },
           "orders": {
             "description": "Orders eligible for return.",
@@ -592,7 +656,12 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/OrderTrackingEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderTrackingEnum"
+              }
+            ]
           },
           "orders": {
             "description": "Orders being tracked.",
@@ -611,7 +680,12 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/ProductEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductEnum"
+              }
+            ]
           },
           "product": {
             "description": "The recommended product.",
@@ -627,11 +701,32 @@
           "product"
         ]
       },
+      "CustomerAgentResponseRequestCsatEvent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RequestCsatEnum"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "CustomerAgentResponseRequireAuthenticationEvent": {
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/RequireAuthenticationEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RequireAuthenticationEnum"
+              }
+            ]
           }
         },
         "required": [
@@ -648,7 +743,12 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/SubscriptionsEnum"
+            "description": "Event type.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionsEnum"
+              }
+            ]
           },
           "subscriptions": {
             "description": "Subscriptions.",
@@ -716,11 +816,15 @@
           "start_time": {
             "description": "Start of the validity period.",
             "type": "string",
+            "format": "date-time",
+            "example": "2026-08-01T00:00:00+00:00",
             "nullable": true
           },
-          "expires_at": {
+          "expires": {
             "description": "Expiration time.",
             "type": "string",
+            "format": "date-time",
+            "example": "2026-12-31T00:00:00+00:00",
             "nullable": true
           }
         },
@@ -867,11 +971,13 @@
         "properties": {
           "content": {
             "description": "Message text.",
+            "example": "Where is my order?",
             "type": "string"
           },
           "role": {
             "description": "Author of a message in a Customer Agent conversation.",
             "type": "string",
+            "example": "user",
             "enum": [
               "user",
               "agent"
@@ -1007,10 +1113,22 @@
           "product"
         ]
       },
+      "RequestCsatEnum": {
+        "type": "string",
+        "enum": [
+          "request-csat"
+        ]
+      },
       "RequireAuthenticationEnum": {
         "type": "string",
         "enum": [
           "require-authentication"
+        ]
+      },
+      "ServiceTicketResourceName": {
+        "type": "string",
+        "enum": [
+          "service-ticket"
         ]
       },
       "Subscription": {
@@ -1030,6 +1148,8 @@
           "next_billing_date": {
             "description": "Date of the next charge and shipment.",
             "type": "string",
+            "format": "date-time",
+            "example": "2026-10-01T00:00:00+00:00",
             "nullable": true
           },
           "billing_policy_interval": {

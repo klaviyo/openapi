@@ -1,0 +1,934 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/social-auto-replies/{id}": {
+      "get": {
+        "operationId": "get_social_auto_reply_beta",
+        "summary": "Get Social Auto Reply",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nRetrieve saved configuration, including incomplete legacy drafts.\n\nRequest include=social-auto-reply-prompts for prompt settings and their list linkage.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`social:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_social_auto_reply_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[social-auto-reply]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "abandonment_timeout",
+                  "channel_filters",
+                  "description",
+                  "fallback_message",
+                  "id",
+                  "max_reprompt_count",
+                  "name",
+                  "reprompt_message",
+                  "status",
+                  "termination",
+                  "termination.config",
+                  "termination.id",
+                  "termination.message_content_type",
+                  "termination.termination_type",
+                  "trigger_keywords"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "fields[social-auto-reply-prompt]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "config",
+                  "config.click_to_text_channel",
+                  "config.country_code",
+                  "config.date_format",
+                  "config.invalid_response_message",
+                  "config.keyword",
+                  "config.max_response_length",
+                  "config.message",
+                  "config.sending_number",
+                  "config.subscription_types",
+                  "config.template_message",
+                  "config.text_message_body",
+                  "id",
+                  "is_archived",
+                  "message_content_type",
+                  "name",
+                  "options",
+                  "profile_property",
+                  "prompt",
+                  "prompt_type"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#relationships",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "social-auto-reply-prompts"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutoReplyDataCompoundDocument"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "social:read"
+        ],
+        "x-klaviyo-subtag": "Social"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "AutoReply": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "example": "draft",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DraftActiveEnum"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "reprompt_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "fallback_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "abandonment_timeout": {
+            "type": "integer",
+            "nullable": true
+          },
+          "max_reprompt_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "trigger_keywords": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutoReplyKeyword"
+            },
+            "default": []
+          },
+          "termination": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyTermination"
+              }
+            ],
+            "nullable": true
+          },
+          "channel_filters": {
+            "description": "Known value: instagram. Newer values may be returned.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "status",
+          "name"
+        ]
+      },
+      "AutoReplyData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SocialAutoReplyResourceName"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/AutoReply"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "social-auto-reply-prompts": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/SocialAutoReplyPromptResourceName"
+                        },
+                        "id": {
+                          "description": "Prompt identifiers in conversation order. Include the prompts to read them.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "social-auto-reply-prompts"
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "relationships",
+          "links"
+        ]
+      },
+      "AutoReplyDataCompoundDocument": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AutoReplyData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutoReplyPromptData"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AutoReplyFollowerCountFilter": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "$ref": "#/components/schemas/EqualsNotEqualsContainsGreaterThanLessThanEnum"
+          },
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "operator",
+          "value"
+        ]
+      },
+      "AutoReplyFollowsFilter": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "$ref": "#/components/schemas/EqualsNotEqualsContainsGreaterThanLessThanEnum"
+          },
+          "value": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operator",
+          "value"
+        ]
+      },
+      "AutoReplyKeyword": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "settings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyKeywordSettings"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "keyword"
+        ]
+      },
+      "AutoReplyKeywordFilters": {
+        "type": "object",
+        "properties": {
+          "inbound_message_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyMessageFilter"
+              }
+            ],
+            "nullable": true
+          },
+          "social_follower_count": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyFollowerCountFilter"
+              }
+            ],
+            "nullable": true
+          },
+          "social_profile_follows_company": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyFollowsFilter"
+              }
+            ],
+            "nullable": true
+          },
+          "social_company_follows_profile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyFollowsFilter"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplyKeywordSettings": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "example": "INSTAGRAM",
+            "default": "INSTAGRAM",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstagramEnum"
+              }
+            ]
+          },
+          "filters": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplyKeywordFilters"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplyMessageFilter": {
+        "type": "object",
+        "properties": {
+          "operator": {
+            "$ref": "#/components/schemas/EqualsNotEqualsContainsGreaterThanLessThanEnum"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "operator",
+          "value"
+        ]
+      },
+      "AutoReplyOption": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "description": "One-based answer position in conversation order, not a prompt ID.",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "profile_property_value": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "prompt_id": {
+            "type": "string"
+          },
+          "is_archived": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "prompt",
+          "description",
+          "id",
+          "prompt_id"
+        ]
+      },
+      "AutoReplyPrompt": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "prompt_type": {
+            "$ref": "#/components/schemas/EmailPhoneNumberTapToTextOptionsFreeTextDateEnum"
+          },
+          "message_content_type": {
+            "example": "PLAIN_TEXT",
+            "default": "PLAIN_TEXT",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlainTextTemplateEnum"
+              }
+            ]
+          },
+          "profile_property": {
+            "type": "string",
+            "nullable": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutoReplyOption"
+            },
+            "default": []
+          },
+          "config": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplySavedConfig"
+              }
+            ],
+            "nullable": true
+          },
+          "is_archived": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "name",
+          "prompt",
+          "prompt_type"
+        ]
+      },
+      "AutoReplyPromptData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SocialAutoReplyPromptResourceName"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/AutoReplyPrompt"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ListResourceName"
+                      },
+                      "id": {
+                        "description": "Destination list for this EMAIL or PHONE_NUMBER prompt.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "AutoReplySavedButton": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Known values: web_url, tap_to_text. Newer values may be returned.",
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplySavedConfig": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "country_code": {
+            "type": "string",
+            "nullable": true
+          },
+          "text_message_body": {
+            "type": "string",
+            "nullable": true
+          },
+          "sending_number": {
+            "type": "string",
+            "nullable": true
+          },
+          "max_response_length": {
+            "type": "integer",
+            "nullable": true
+          },
+          "invalid_response_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "template_message": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplySavedTemplateMessage"
+              }
+            ],
+            "nullable": true
+          },
+          "subscription_types": {
+            "description": "Known values: EMAIL_MARKETING, SMS_MARKETING, SMS_TRANSACTIONAL, WHATSAPP_MARKETING, WHATSAPP_TRANSACTIONAL. Unknown saved consent IDs are numeric strings.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "keyword": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplySavedTapToTextKeyword"
+              }
+            ],
+            "nullable": true
+          },
+          "click_to_text_channel": {
+            "description": "Known values: sms, whatsapp. Newer values may be returned.",
+            "type": "string",
+            "nullable": true
+          },
+          "date_format": {
+            "description": "Known values: %m/%d, %d/%m, %m/%d/%Y, %d/%m/%Y, %Y/%m/%d. Newer values may be returned.",
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplySavedTapToTextKeyword": {
+        "type": "object",
+        "properties": {
+          "keyword_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "keyword_text": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplySavedTemplateMessage": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "image_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "button_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutoReplySavedButton"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplySavedTerminationConfig": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "template_message": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplySavedTemplateMessage"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "AutoReplyTermination": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message_content_type": {
+            "$ref": "#/components/schemas/PlainTextTemplateEnum"
+          },
+          "config": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoReplySavedTerminationConfig"
+              }
+            ],
+            "nullable": true
+          },
+          "termination_type": {
+            "description": "Final node types supported by the public auto-reply API.",
+            "type": "string",
+            "example": "MESSAGE",
+            "default": "MESSAGE",
+            "enum": [
+              "MESSAGE"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "message_content_type"
+        ]
+      },
+      "DraftActiveEnum": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "active"
+        ]
+      },
+      "EmailPhoneNumberTapToTextOptionsFreeTextDateEnum": {
+        "type": "string",
+        "enum": [
+          "EMAIL",
+          "PHONE_NUMBER",
+          "TAP_TO_TEXT",
+          "OPTIONS",
+          "FREE_TEXT",
+          "DATE"
+        ]
+      },
+      "EqualsNotEqualsContainsGreaterThanLessThanEnum": {
+        "type": "string",
+        "enum": [
+          "equals",
+          "not_equals",
+          "contains",
+          "greater_than",
+          "less_than"
+        ]
+      },
+      "InstagramEnum": {
+        "type": "string",
+        "enum": [
+          "INSTAGRAM"
+        ]
+      },
+      "ListResourceName": {
+        "type": "string",
+        "enum": [
+          "list"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "PlainTextTemplateEnum": {
+        "type": "string",
+        "enum": [
+          "PLAIN_TEXT",
+          "TEMPLATE"
+        ]
+      },
+      "SocialAutoReplyPromptResourceName": {
+        "type": "string",
+        "enum": [
+          "social-auto-reply-prompt"
+        ]
+      },
+      "SocialAutoReplyResourceName": {
+        "type": "string",
+        "enum": [
+          "social-auto-reply"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}

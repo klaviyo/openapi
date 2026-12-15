@@ -1,0 +1,617 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/object-filters": {
+      "get": {
+        "operationId": "get_object_filters_beta",
+        "summary": "Get Object Filters",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nList the object filters for an object type.\n\nA `filter` on `object_type_id` is required.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`custom-objects:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_object_filters_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[object-filter]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "condition_groups",
+                  "condition_groups_operator",
+                  "created_at",
+                  "description",
+                  "id",
+                  "last_used",
+                  "name",
+                  "recipient_parameters",
+                  "updated_at"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`object_type_id`: `equals` (string)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "equals(object_type_id,'01HY42QVZMDP0ZP8HYSXS5P240')"
+            }
+          },
+          {
+            "name": "page[cursor]",
+            "in": "query",
+            "description": "Page cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Page size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectFilterResponseDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Object Filters",
+        "x-klaviyo-filters": {
+          "object_type_id": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "60/m"
+        },
+        "x-klaviyo-scopes": [
+          "custom-objects:read"
+        ],
+        "x-klaviyo-subtag": "Custom Objects"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "FilterConditionGroup": {
+        "type": "object",
+        "properties": {
+          "conditions": {
+            "description": "Conditions in this group.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PropertyFilterCondition"
+            },
+            "example": [
+              {
+                "type": "property",
+                "property_filters": [
+                  {
+                    "property_type": "numeric",
+                    "property_id": 7,
+                    "operator": "lte",
+                    "value": 20
+                  }
+                ]
+              }
+            ]
+          },
+          "operator": {
+            "description": "How conditions in this group combine.",
+            "type": "string",
+            "example": "OR",
+            "default": "OR",
+            "enum": [
+              "AND",
+              "OR"
+            ]
+          }
+        },
+        "required": [
+          "conditions"
+        ]
+      },
+      "ObjectFilterResourceName": {
+        "type": "string",
+        "enum": [
+          "object-filter"
+        ]
+      },
+      "ObjectFilterResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Filter name.",
+            "type": "string",
+            "example": "Cheap skincare"
+          },
+          "created_at": {
+            "description": "When the filter was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "updated_at": {
+            "description": "When the filter was last updated.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "description": {
+            "description": "Filter description.",
+            "type": "string",
+            "default": ""
+          },
+          "condition_groups": {
+            "description": "Grouped filter conditions.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FilterConditionGroup"
+            },
+            "nullable": true
+          },
+          "condition_groups_operator": {
+            "description": "How condition groups combine.",
+            "type": "string",
+            "example": "AND",
+            "default": "AND",
+            "enum": [
+              "AND",
+              "OR"
+            ]
+          },
+          "recipient_parameters": {
+            "description": "Per-recipient parameters.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipientParameter"
+            },
+            "nullable": true
+          },
+          "last_used": {
+            "description": "Last time this filter was used to execute a query.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ObjectFilterResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ObjectFilterResourceName"
+          },
+          "id": {
+            "description": "Filter identifier (ULID).",
+            "type": "string",
+            "example": "01HY42R3K8VN5M0PQ2T7XW9B1C"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObjectFilterResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "object-type": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ObjectTypeResourceName"
+                      },
+                      "id": {
+                        "description": "The object type this filter is for.",
+                        "type": "string",
+                        "example": "01HY42QVZMDP0ZP8HYSXS5P240"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ObjectFilterResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjectFilterResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "ObjectTypeResourceName": {
+        "type": "string",
+        "enum": [
+          "object-type"
+        ]
+      },
+      "PropertyEnum": {
+        "type": "string",
+        "enum": [
+          "property"
+        ]
+      },
+      "PropertyFilter": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "property",
+          "value"
+        ]
+      },
+      "PropertyFilterCondition": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of condition. `property` filters on object property values.",
+            "example": "property",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PropertyEnum"
+              }
+            ]
+          },
+          "property_filters": {
+            "description": "Property predicates, AND-ed.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PropertyFilter"
+            },
+            "example": [
+              {
+                "property_type": "numeric",
+                "property_id": 7,
+                "operator": "lte",
+                "value": 20
+              }
+            ]
+          },
+          "object_type_relationship_ids": {
+            "description": "Ordered relationship ids to traverse before applying the filters.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "required": [
+          "type",
+          "property_filters"
+        ]
+      },
+      "RecipientParameter": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Parameter name.",
+            "type": "string",
+            "example": "locale"
+          },
+          "property_id": {
+            "description": "Object-side property id the parameter matches against.",
+            "type": "integer",
+            "example": 7
+          },
+          "operator": {
+            "description": "Match operator.",
+            "type": "string",
+            "example": "equals",
+            "default": "equals",
+            "enum": [
+              "equals"
+            ]
+          },
+          "default_value": {
+            "description": "Fallback when the parameter cannot be resolved for a recipient.",
+            "nullable": true,
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "property_id"
+        ]
+      },
+      "RelationshipLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "related": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self",
+          "related"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}

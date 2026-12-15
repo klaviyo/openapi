@@ -1,0 +1,649 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/object-sorts": {
+      "get": {
+        "operationId": "get_object_sorts_beta",
+        "summary": "Get Object Sorts",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nList the object sorts for an object type.\n\nA `filter` on `object_type_id` is required.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`custom-objects:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_object_sorts_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[object-sort]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "created_at",
+                  "description",
+                  "id",
+                  "name",
+                  "ranking_cascade",
+                  "updated_at"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`object_type_id`: `equals` (string)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "equals(object_type_id,'01HY42QVZMDP0ZP8HYSXS5P240')"
+            }
+          },
+          {
+            "name": "page[cursor]",
+            "in": "query",
+            "description": "Page cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Page size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectSortResponseDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Object Sorts",
+        "x-klaviyo-filters": {
+          "object_type_id": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "60/m"
+        },
+        "x-klaviyo-scopes": [
+          "custom-objects:read"
+        ],
+        "x-klaviyo-subtag": "Custom Objects"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "AlgorithmEnum": {
+        "type": "string",
+        "enum": [
+          "algorithm"
+        ]
+      },
+      "AlgorithmRanking": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of ranking stage. `algorithm` ranks by a scoring algorithm's score.",
+            "example": "algorithm",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AlgorithmEnum"
+              }
+            ]
+          },
+          "algorithm_id": {
+            "description": "ID of the object-scoring-algorithm to rank by. Also surfaced in the object-scoring-algorithms relationship.",
+            "type": "string",
+            "example": "01HY42QVZMDP0ZP8HYSXS5P240"
+          },
+          "sort_order": {
+            "description": "Direction to sort the algorithm score.",
+            "type": "string",
+            "example": "descending",
+            "enum": [
+              "ascending",
+              "descending"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "algorithm_id",
+          "sort_order"
+        ]
+      },
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "CreatedAtEnum": {
+        "type": "string",
+        "enum": [
+          "created_at"
+        ]
+      },
+      "CreatedAtRanking": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of ranking stage. `created_at` ranks by when a record was created.",
+            "example": "created_at",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatedAtEnum"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "ObjectScoringAlgorithmResourceName": {
+        "type": "string",
+        "enum": [
+          "object-scoring-algorithm"
+        ]
+      },
+      "ObjectSortResourceName": {
+        "type": "string",
+        "enum": [
+          "object-sort"
+        ]
+      },
+      "ObjectSortResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Human-readable sort name.",
+            "type": "string",
+            "example": "Best Selling"
+          },
+          "ranking_cascade": {
+            "description": "Ordered ranking stages.",
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/AlgorithmRanking"
+                },
+                {
+                  "$ref": "#/components/schemas/PropertyRanking"
+                },
+                {
+                  "$ref": "#/components/schemas/RandomRanking"
+                },
+                {
+                  "$ref": "#/components/schemas/UpdatedAtRanking"
+                },
+                {
+                  "$ref": "#/components/schemas/CreatedAtRanking"
+                }
+              ]
+            },
+            "example": [
+              {
+                "type": "algorithm",
+                "algorithm_id": "01HY42RB9C4XKD2M6NZ8QVT3PF",
+                "sort_order": "descending"
+              }
+            ]
+          },
+          "created_at": {
+            "description": "When the sort was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "updated_at": {
+            "description": "When the sort was last updated.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "description": {
+            "description": "Sort description.",
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "name",
+          "ranking_cascade",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ObjectSortResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ObjectSortResourceName"
+          },
+          "id": {
+            "description": "Sort identifier (ULID).",
+            "type": "string",
+            "example": "01HY42QVZMDP0ZP8HYSXS5P240"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ObjectSortResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "object-type": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ObjectTypeResourceName"
+                      },
+                      "id": {
+                        "description": "The object type this sort is scoped to.",
+                        "type": "string",
+                        "example": "01HY42QVZMDP0ZP8HYSXS5P240"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              },
+              "object-scoring-algorithms": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/ObjectScoringAlgorithmResourceName"
+                        },
+                        "id": {
+                          "description": "Algorithms referenced by ranking_cascade. Read-only.",
+                          "type": "string",
+                          "example": [
+                            "01HY42RB9C4XKD2M6NZ8QVT3PF"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ObjectSortResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjectSortResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ObjectTypeResourceName": {
+        "type": "string",
+        "enum": [
+          "object-type"
+        ]
+      },
+      "PropertyEnum": {
+        "type": "string",
+        "enum": [
+          "property"
+        ]
+      },
+      "PropertyRanking": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of ranking stage. `property` ranks by an object property value.",
+            "example": "property",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PropertyEnum"
+              }
+            ]
+          },
+          "property_id": {
+            "description": "Schema property id to rank by.",
+            "type": "integer",
+            "example": 42
+          },
+          "sort_order": {
+            "description": "Direction to sort the property value.",
+            "type": "string",
+            "example": "ascending",
+            "enum": [
+              "ascending",
+              "descending"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "property_id",
+          "sort_order"
+        ]
+      },
+      "RandomEnum": {
+        "type": "string",
+        "enum": [
+          "random"
+        ]
+      },
+      "RandomRanking": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of ranking stage. `random` puts records in a random order.",
+            "example": "random",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RandomEnum"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "RelationshipLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "related": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self",
+          "related"
+        ]
+      },
+      "UpdatedAtEnum": {
+        "type": "string",
+        "enum": [
+          "updated_at"
+        ]
+      },
+      "UpdatedAtRanking": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "The kind of ranking stage. `updated_at` ranks by when a record was last updated.",
+            "example": "updated_at",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UpdatedAtEnum"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}

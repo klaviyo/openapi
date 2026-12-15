@@ -236,7 +236,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LiveEventResponseDataWrapper"
+                  "$ref": "#/components/schemas/LiveEventResponseDataCompoundDocument"
                 }
               }
             }
@@ -346,7 +346,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LiveEventResponseDataWrapper"
+                  "$ref": "#/components/schemas/LiveEventResponseDataCompoundDocument"
                 }
               }
             }
@@ -465,7 +465,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LiveEventResponseDataWrapper"
+                  "$ref": "#/components/schemas/LiveEventResponseDataCompoundDocument"
                 }
               }
             }
@@ -1073,7 +1073,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationResponseDataWrapper"
+                  "$ref": "#/components/schemas/LocationResponseDataCompoundDocument"
                 }
               }
             }
@@ -1185,7 +1185,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationResponseDataWrapper"
+                  "$ref": "#/components/schemas/LocationResponseDataCompoundDocument"
                 }
               }
             }
@@ -1306,7 +1306,7 @@
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationResponseDataWrapper"
+                  "$ref": "#/components/schemas/LocationResponseDataCompoundDocument"
                 }
               }
             }
@@ -1541,6 +1541,587 @@
         },
         "x-klaviyo-scopes": [
           "locations:write"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    },
+    "/api/location-bulk-create-jobs": {
+      "get": {
+        "operationId": "get_location_bulk_create_jobs_beta",
+        "summary": "Get Location Bulk Create Jobs",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet API bulk location creation jobs, newest first.\n\nDefaults to jobs created in the last 7 days. Filter on `created_at` to look back up to 90 days.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`locations:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_location_bulk_create_jobs_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[location-bulk-create-job]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "completed_at",
+                  "completed_count",
+                  "created_at",
+                  "failed_count",
+                  "id",
+                  "started_at",
+                  "status",
+                  "total_count"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`created_at`: `greater-or-equal` (date-time)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "greater-or-equal(created_at,2026-10-01T00:00:00+00:00)"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Default: 100. Min: 1. Max: 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationBulkCreateJobResponseDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-filters": {
+          "created_at": {
+            "operators": {
+              "single": [
+                "greater-or-equal"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:read"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      },
+      "post": {
+        "operationId": "create_location_bulk_create_job_beta",
+        "summary": "Create Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nCreate locations and proximity segments in the background.\n\nSend 1 to 500 embedded `location` resources. Poll the returned job, then follow its `locations` and `import-errors` relationships for the result.<br><br>*Rate limits*:<br>Burst: `1/s`<br>Steady: `15/m`\n\n**Scopes:**\n`locations:write`\n`segments:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[location-bulk-create-job]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "completed_at",
+                  "completed_count",
+                  "created_at",
+                  "failed_count",
+                  "id",
+                  "started_at",
+                  "status",
+                  "total_count"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request to create locations and their proximity segments in bulk.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationBulkCreateJobCreateRequestRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationBulkCreateJobResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "1/s",
+          "steady": "15/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:write",
+          "segments:write"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    },
+    "/api/location-bulk-create-jobs/{id}": {
+      "get": {
+        "operationId": "get_location_bulk_create_job_beta",
+        "summary": "Get Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet a bulk create job and its progress.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`locations:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[location-bulk-create-job]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "completed_at",
+                  "completed_count",
+                  "created_at",
+                  "failed_count",
+                  "id",
+                  "started_at",
+                  "status",
+                  "total_count"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationBulkCreateJobResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:read"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    },
+    "/api/location-bulk-create-jobs/{id}/relationships/locations": {
+      "get": {
+        "operationId": "get_location_ids_for_location_bulk_create_job_beta",
+        "summary": "Get Location IDs for Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet the locations successfully created by a job.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`locations:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_location_ids_for_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationResponseIdOnlyDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-operation-aliases": [
+          "get_location_bulk_create_job_relationships_locations"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:read"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    },
+    "/api/location-bulk-create-jobs/{id}/locations": {
+      "get": {
+        "operationId": "get_locations_for_location_bulk_create_job_beta",
+        "summary": "Get Locations for Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet the locations successfully created by a job.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`locations:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_locations_for_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[location]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "address1",
+                  "address2",
+                  "city",
+                  "country",
+                  "description",
+                  "email",
+                  "features",
+                  "geocode_status",
+                  "id",
+                  "latitude",
+                  "longitude",
+                  "manager_email",
+                  "manager_name",
+                  "name",
+                  "phone_number",
+                  "profile_count",
+                  "profile_property_value",
+                  "region",
+                  "segment_count",
+                  "type_label",
+                  "url",
+                  "zip"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationResponseDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-operation-aliases": [
+          "get_location_bulk_create_job_locations"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:read"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    },
+    "/api/location-bulk-create-jobs/{id}/relationships/import-errors": {
+      "get": {
+        "operationId": "get_import_error_ids_for_location_bulk_create_job_beta",
+        "summary": "Get Import Error IDs for Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet row-level errors for a completed bulk create job.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`locations:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_import_error_ids_for_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationImportErrorResponseIdOnlyDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-operation-aliases": [
+          "get_location_bulk_create_job_relationships_import_errors"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:read"
+        ],
+        "x-klaviyo-subtag": "Location Hub"
+      }
+    },
+    "/api/location-bulk-create-jobs/{id}/import-errors": {
+      "get": {
+        "operationId": "get_import_errors_for_location_bulk_create_job_beta",
+        "summary": "Get Import Errors for Location Bulk Create Job",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet row-level errors for a completed bulk create job.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`locations:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_import_errors_for_location_bulk_create_job_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[import-error]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "code",
+                  "detail",
+                  "id",
+                  "original_payload",
+                  "source",
+                  "title"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationImportErrorResponseDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "Locations",
+        "x-klaviyo-operation-aliases": [
+          "get_location_bulk_create_job_import_errors"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "locations:read"
         ],
         "x-klaviyo-subtag": "Location Hub"
       }
@@ -2077,6 +2658,12 @@
           "self"
         ]
       },
+      "ImportErrorResourceName": {
+        "type": "string",
+        "enum": [
+          "import-error"
+        ]
+      },
       "IncludedSegmentResponseData": {
         "type": "object",
         "properties": {
@@ -2457,24 +3044,7 @@
           "links"
         ]
       },
-      "LiveEventResponseDataListWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LiveEventResponseData"
-            }
-          },
-          "links": {
-            "$ref": "#/components/schemas/CollectionLinks"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "LiveEventResponseDataWrapper": {
+      "LiveEventResponseDataCompoundDocument": {
         "type": "object",
         "properties": {
           "data": {
@@ -2488,6 +3058,23 @@
             "items": {
               "$ref": "#/components/schemas/IncludedSegmentResponseData"
             }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LiveEventResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiveEventResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -2646,6 +3233,267 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/LiveEventUpdateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationBulkCreateJobCreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "locations": {
+            "description": "Locations to create, using the same `location` resource as Create Location. Send 1 to 500. Each must include `type_label`, `address1`, `city`, `zip`, and `country`; `latitude`, `longitude`, `features`, and `profile_property_value` are not supported yet.",
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LocationCreateRequestRequestData"
+                }
+              }
+            },
+            "required": [
+              "data"
+            ]
+          },
+          "marketing_channels": {
+            "description": "Channels each created location's proximity segment targets.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketingChannel"
+            },
+            "example": [
+              "email",
+              "sms"
+            ]
+          },
+          "proximity_radius": {
+            "description": "Proximity radius applied to every created location. Must be positive.",
+            "type": "number",
+            "example": 10
+          },
+          "proximity_unit": {
+            "description": "Unit of `proximity_radius`.",
+            "type": "string",
+            "example": "miles",
+            "enum": [
+              "miles",
+              "kilometers"
+            ]
+          }
+        },
+        "required": [
+          "locations",
+          "marketing_channels",
+          "proximity_radius",
+          "proximity_unit"
+        ]
+      },
+      "LocationBulkCreateJobCreateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobCreateRequestRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "LocationBulkCreateJobCreateRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationBulkCreateJobResourceName": {
+        "type": "string",
+        "enum": [
+          "location-bulk-create-job"
+        ]
+      },
+      "LocationBulkCreateJobResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Whether the job is queued, processing, complete, or failed.",
+            "type": "string",
+            "example": "processing",
+            "enum": [
+              "queued",
+              "processing",
+              "complete",
+              "failed"
+            ]
+          },
+          "created_at": {
+            "description": "Date and time the job was created.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-15T12:00:00+00:00"
+          },
+          "total_count": {
+            "description": "Locations in the request. Null until processing starts.",
+            "type": "integer",
+            "example": 100,
+            "nullable": true
+          },
+          "completed_count": {
+            "description": "Locations whose processing has finished, successfully or not.",
+            "type": "integer",
+            "example": 90,
+            "default": 0
+          },
+          "failed_count": {
+            "description": "Locations that could not be created.",
+            "type": "integer",
+            "example": 2,
+            "default": 0
+          },
+          "started_at": {
+            "description": "Date and time processing started.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-15T12:00:05+00:00",
+            "nullable": true
+          },
+          "completed_at": {
+            "description": "Date and time processing finished.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-15T12:03:00+00:00",
+            "nullable": true
+          }
+        },
+        "required": [
+          "status",
+          "created_at"
+        ]
+      },
+      "LocationBulkCreateJobResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResourceName"
+          },
+          "id": {
+            "description": "Primary key that uniquely identifies this job.",
+            "type": "string",
+            "example": "9d3c2b1a-7e6f-4d5c-8b9a-0e1f2a3b4c5d"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "locations": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/LocationResourceName"
+                        },
+                        "id": {
+                          "description": "Locations created successfully by this job.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              },
+              "import-errors": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/components/schemas/ImportErrorResourceName"
+                        },
+                        "id": {
+                          "description": "Row-level failures from this job.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ]
+                    }
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            },
+            "required": [
+              "locations",
+              "import-errors"
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "relationships",
+          "links"
+        ]
+      },
+      "LocationBulkCreateJobResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocationBulkCreateJobResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationBulkCreateJobResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationBulkCreateJobResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
           }
         },
         "required": [
@@ -2900,6 +3748,134 @@
           "data"
         ]
       },
+      "LocationImportErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "description": "Stable category for the error.",
+            "type": "string",
+            "example": "location_import_error"
+          },
+          "title": {
+            "description": "Short error summary.",
+            "type": "string",
+            "example": "Location import error"
+          },
+          "detail": {
+            "description": "Why this location could not be created.",
+            "type": "string",
+            "example": "country is required"
+          },
+          "source": {
+            "description": "Pointer to the location in the original request.",
+            "type": "object",
+            "example": {
+              "pointer": "/data/attributes/locations/data/0"
+            }
+          },
+          "original_payload": {
+            "description": "The original embedded location resource.",
+            "type": "object",
+            "example": {
+              "type": "location",
+              "attributes": {
+                "name": "Boston Flagship",
+                "address1": "",
+                "city": "Boston",
+                "zip": "02110",
+                "country": "US"
+              }
+            }
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "detail",
+          "source",
+          "original_payload"
+        ]
+      },
+      "LocationImportErrorResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ImportErrorResourceName"
+          },
+          "id": {
+            "description": "Identifier unique within the bulk create job.",
+            "type": "string",
+            "example": "9d3c2b1a-7e6f-4d5c-8b9a-0e1f2a3b4c5d:0"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/LocationImportErrorResponse"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "LocationImportErrorResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocationImportErrorResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "LocationImportErrorResponseIdOnlyData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ImportErrorResourceName"
+          },
+          "id": {
+            "description": "Identifier unique within the bulk create job.",
+            "type": "string",
+            "example": "9d3c2b1a-7e6f-4d5c-8b9a-0e1f2a3b4c5d:0"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "links"
+        ]
+      },
+      "LocationImportErrorResponseIdOnlyDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LocationImportErrorResponseIdOnlyData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "LocationLiveEventResourceName": {
         "type": "string",
         "enum": [
@@ -3117,6 +4093,26 @@
           "links"
         ]
       },
+      "LocationResponseDataCompoundDocument": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LocationResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "LocationResponseDataListWrapper": {
         "type": "object",
         "properties": {
@@ -3134,20 +4130,38 @@
           "data"
         ]
       },
-      "LocationResponseDataWrapper": {
+      "LocationResponseIdOnlyData": {
         "type": "object",
         "properties": {
-          "data": {
-            "$ref": "#/components/schemas/LocationResponseData"
+          "type": {
+            "$ref": "#/components/schemas/LocationResourceName"
+          },
+          "id": {
+            "description": "Primary key that uniquely identifies this location.",
+            "type": "string",
+            "example": "01HQ8V5X9K2M4N6P8R0T2W4Y6A"
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
-          },
-          "included": {
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "links"
+        ]
+      },
+      "LocationResponseIdOnlyDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/IncludedSegmentResponseData"
+              "$ref": "#/components/schemas/LocationResponseIdOnlyData"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
           }
         },
         "required": [
@@ -3303,6 +4317,16 @@
         },
         "required": [
           "data"
+        ]
+      },
+      "MarketingChannel": {
+        "description": "A channel imported locations' proximity segments target.",
+        "type": "string",
+        "enum": [
+          "email",
+          "sms",
+          "push",
+          "whatsapp"
         ]
       },
       "ObjectLinks": {

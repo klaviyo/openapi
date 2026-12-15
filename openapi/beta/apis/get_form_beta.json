@@ -132,6 +132,7 @@
         "tags": [
           "Beta APIs"
         ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
         "x-klaviyo-pre-release": "BETA",
         "x-klaviyo-ratelimit": {
           "burst": "3/s",
@@ -358,6 +359,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "label": {
@@ -775,6 +780,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "label": {
             "type": "string",
             "nullable": true
@@ -1040,6 +1049,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -1097,6 +1109,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "label": {
@@ -1455,6 +1471,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "property_name": {
             "type": "string"
           },
@@ -1738,6 +1758,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "layout": {
             "description": "Shop login button layouts.",
             "type": "string",
@@ -1854,6 +1878,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "clock_face": {
@@ -1995,6 +2023,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "coupon": {
             "oneOf": [
               {
@@ -2036,6 +2068,60 @@
             "example": "#EEEEEE",
             "default": "#EEEEEE",
             "nullable": true
+          }
+        }
+      },
+      "CreateTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Not allowed on create.",
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "create_ticket"
+            ]
+          },
+          "submit": {
+            "type": "boolean",
+            "default": false,
+            "enum": [
+              false
+            ]
+          },
+          "properties": {
+            "$ref": "#/components/schemas/CreateTicketProperties",
+            "nullable": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "CreateTicketProperties": {
+        "type": "object",
+        "properties": {
+          "after_submit": {
+            "description": "What the form does once the ticket exists.",
+            "type": "string",
+            "example": "next_step",
+            "default": "next_step",
+            "enum": [
+              "close",
+              "next_step",
+              "redirect"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "default": ""
+          },
+          "new_window": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -2098,6 +2184,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "content": {
@@ -2179,6 +2269,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "property_name": {
@@ -2301,6 +2395,32 @@
           }
         }
       },
+      "DisplayConditionStanza": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VisitorCountryCriterion"
+            }
+          }
+        },
+        "required": [
+          "criteria"
+        ]
+      },
+      "DisplayConditions": {
+        "type": "object",
+        "properties": {
+          "stanzas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DisplayConditionStanza"
+            },
+            "nullable": true
+          }
+        }
+      },
       "DropShadow": {
         "type": "object",
         "properties": {
@@ -2368,6 +2488,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "property_name": {
@@ -2493,6 +2617,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "label": {
@@ -3385,6 +3513,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "content": {
             "default": "",
             "type": "string"
@@ -3581,6 +3713,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -3612,6 +3747,27 @@
           "asset_id": {
             "type": "integer",
             "nullable": true
+          }
+        }
+      },
+      "ImageBorderRadius": {
+        "type": "object",
+        "properties": {
+          "top_left": {
+            "type": "integer",
+            "default": 0
+          },
+          "top_right": {
+            "type": "integer",
+            "default": 0
+          },
+          "bottom_right": {
+            "type": "integer",
+            "default": 0
+          },
+          "bottom_left": {
+            "type": "integer",
+            "default": 0
           }
         }
       },
@@ -3665,6 +3821,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "image": {
             "$ref": "#/components/schemas/ImageAssetProperties",
             "nullable": true
@@ -3708,6 +3868,9 @@
           },
           "drop_shadow": {
             "$ref": "#/components/schemas/ImageDropShadowStyles"
+          },
+          "border_radius": {
+            "$ref": "#/components/schemas/ImageBorderRadius"
           }
         }
       },
@@ -5280,6 +5443,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "label": {
             "type": "string",
             "nullable": true
@@ -5522,6 +5689,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "label": {
             "type": "string",
             "nullable": true
@@ -5699,6 +5870,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "label": {
@@ -6065,6 +6240,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "property_name": {
             "type": "string"
           },
@@ -6332,6 +6511,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "author": {
@@ -6667,6 +6850,9 @@
                   "$ref": "#/components/schemas/Text"
                 },
                 {
+                  "$ref": "#/components/schemas/TextArea"
+                },
+                {
                   "$ref": "#/components/schemas/Checkboxes"
                 },
                 {
@@ -6763,6 +6949,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "label": {
@@ -7022,6 +7212,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "content": {
             "oneOf": [
               {
@@ -7197,6 +7391,9 @@
               },
               {
                 "$ref": "#/components/schemas/IafOpenUrl"
+              },
+              {
+                "$ref": "#/components/schemas/CreateTicket"
               }
             ]
           }
@@ -7226,6 +7423,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "revealed_content": {
@@ -7425,6 +7626,10 @@
             "$ref": "#/components/schemas/Animation",
             "nullable": true
           },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
           "timeframe": {
             "description": "Timeframes for the signup counter lookback.",
             "type": "string",
@@ -7541,6 +7746,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "duplicate_slices": {
@@ -8191,6 +8400,104 @@
           "properties"
         ]
       },
+      "TextArea": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Not allowed on create.",
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text_area"
+            ]
+          },
+          "styles": {
+            "$ref": "#/components/schemas/TextAreaStyles"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/TextAreaProperties"
+          }
+        },
+        "required": [
+          "type",
+          "properties"
+        ]
+      },
+      "TextAreaProperties": {
+        "type": "object",
+        "properties": {
+          "display_device": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "both",
+                "desktop",
+                "mobile"
+              ],
+              "description": "Enumeration for mobile and desktop."
+            }
+          },
+          "classname": {
+            "type": "string",
+            "nullable": true
+          },
+          "block_animation": {
+            "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
+            "nullable": true
+          },
+          "property_name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "show_label": {
+            "type": "boolean",
+            "default": false
+          },
+          "placeholder": {
+            "type": "string",
+            "nullable": true
+          },
+          "required": {
+            "type": "boolean",
+            "default": false,
+            "nullable": true
+          },
+          "error_messages": {
+            "$ref": "#/components/schemas/ErrorMessages",
+            "nullable": true
+          }
+        },
+        "required": [
+          "property_name"
+        ]
+      },
+      "TextAreaStyles": {
+        "type": "object",
+        "properties": {
+          "padding": {
+            "$ref": "#/components/schemas/Padding"
+          },
+          "background_color": {
+            "type": "string",
+            "nullable": true
+          },
+          "input_styles": {
+            "$ref": "#/components/schemas/InputStyleOverrides",
+            "nullable": true
+          }
+        }
+      },
       "TextProperties": {
         "type": "object",
         "properties": {
@@ -8212,6 +8519,10 @@
           },
           "block_animation": {
             "$ref": "#/components/schemas/Animation",
+            "nullable": true
+          },
+          "display_conditions": {
+            "$ref": "#/components/schemas/DisplayConditions",
             "nullable": true
           },
           "property_name": {
@@ -8862,6 +9173,300 @@
             "$ref": "#/components/schemas/CustomCss"
           }
         }
+      },
+      "VisitorCountryCriterion": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "visitor-country"
+            ]
+          },
+          "operator": {
+            "description": "Whether the visitor's country or region must be in the listed codes.",
+            "type": "string",
+            "enum": [
+              "in",
+              "nin"
+            ]
+          },
+          "codes": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "con_AF",
+                    "con_AS",
+                    "con_EU",
+                    "con_EUP",
+                    "con_NA",
+                    "con_OC",
+                    "con_SA"
+                  ],
+                  "description": "Geographic Regions."
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "AD",
+                    "AE",
+                    "AF",
+                    "AG",
+                    "AI",
+                    "AL",
+                    "AM",
+                    "AN",
+                    "AO",
+                    "AQ",
+                    "AR",
+                    "AS",
+                    "AT",
+                    "AU",
+                    "AW",
+                    "AX",
+                    "AZ",
+                    "BA",
+                    "BB",
+                    "BD",
+                    "BE",
+                    "BF",
+                    "BG",
+                    "BH",
+                    "BI",
+                    "BJ",
+                    "BM",
+                    "BN",
+                    "BO",
+                    "BR",
+                    "BS",
+                    "BT",
+                    "BV",
+                    "BW",
+                    "BY",
+                    "BZ",
+                    "CA",
+                    "CC",
+                    "CD",
+                    "CF",
+                    "CG",
+                    "CH",
+                    "CI",
+                    "CK",
+                    "CL",
+                    "CM",
+                    "CN",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "CV",
+                    "CX",
+                    "CY",
+                    "CZ",
+                    "DE",
+                    "DJ",
+                    "DK",
+                    "DM",
+                    "DO",
+                    "DZ",
+                    "EC",
+                    "EE",
+                    "EG",
+                    "EH",
+                    "ER",
+                    "ES",
+                    "ET",
+                    "FI",
+                    "FJ",
+                    "FK",
+                    "FM",
+                    "FO",
+                    "FR",
+                    "GA",
+                    "GB",
+                    "GD",
+                    "GE",
+                    "GF",
+                    "GG",
+                    "GH",
+                    "GI",
+                    "GL",
+                    "GM",
+                    "GN",
+                    "GP",
+                    "GQ",
+                    "GR",
+                    "GS",
+                    "GT",
+                    "GU",
+                    "GW",
+                    "GY",
+                    "HK",
+                    "HM",
+                    "HN",
+                    "HR",
+                    "HT",
+                    "HU",
+                    "ID",
+                    "IE",
+                    "IL",
+                    "IM",
+                    "IN",
+                    "IO",
+                    "IQ",
+                    "IR",
+                    "IS",
+                    "IT",
+                    "JE",
+                    "JM",
+                    "JO",
+                    "JP",
+                    "KE",
+                    "KG",
+                    "KH",
+                    "KI",
+                    "KM",
+                    "KN",
+                    "KP",
+                    "KR",
+                    "KW",
+                    "KY",
+                    "KZ",
+                    "LA",
+                    "LB",
+                    "LC",
+                    "LI",
+                    "LK",
+                    "LR",
+                    "LS",
+                    "LT",
+                    "LU",
+                    "LV",
+                    "LY",
+                    "MA",
+                    "MC",
+                    "MD",
+                    "ME",
+                    "MG",
+                    "MH",
+                    "MK",
+                    "ML",
+                    "MM",
+                    "MN",
+                    "MO",
+                    "MP",
+                    "MQ",
+                    "MR",
+                    "MS",
+                    "MT",
+                    "MU",
+                    "MV",
+                    "MW",
+                    "MX",
+                    "MY",
+                    "MZ",
+                    "NA",
+                    "NC",
+                    "NE",
+                    "NF",
+                    "NG",
+                    "NI",
+                    "NL",
+                    "NO",
+                    "NP",
+                    "NR",
+                    "NU",
+                    "NZ",
+                    "OM",
+                    "PA",
+                    "PE",
+                    "PF",
+                    "PG",
+                    "PH",
+                    "PK",
+                    "PL",
+                    "PM",
+                    "PN",
+                    "PR",
+                    "PS",
+                    "PT",
+                    "PW",
+                    "PY",
+                    "QA",
+                    "RE",
+                    "RO",
+                    "RS",
+                    "RU",
+                    "RW",
+                    "SA",
+                    "SB",
+                    "SC",
+                    "SD",
+                    "SE",
+                    "SG",
+                    "SH",
+                    "SI",
+                    "SJ",
+                    "SK",
+                    "SL",
+                    "SM",
+                    "SN",
+                    "SO",
+                    "SR",
+                    "ST",
+                    "SV",
+                    "SY",
+                    "SZ",
+                    "TC",
+                    "TD",
+                    "TF",
+                    "TG",
+                    "TH",
+                    "TJ",
+                    "TK",
+                    "TL",
+                    "TM",
+                    "TN",
+                    "TO",
+                    "TR",
+                    "TT",
+                    "TV",
+                    "TW",
+                    "TZ",
+                    "UA",
+                    "UG",
+                    "UM",
+                    "US",
+                    "UY",
+                    "UZ",
+                    "VA",
+                    "VC",
+                    "VE",
+                    "VG",
+                    "VI",
+                    "VN",
+                    "VU",
+                    "WF",
+                    "WS",
+                    "YE",
+                    "YT",
+                    "ZA",
+                    "ZM",
+                    "ZW"
+                  ],
+                  "description": "Geographic Country - ISO 3166-1 alpha-2 country codes."
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "type",
+          "operator",
+          "codes"
+        ]
       },
       "WebFormDefinition": {
         "type": "object",
