@@ -27,6 +27,477 @@
     }
   ],
   "paths": {
+    "/api/applications/{id}/relationships/api-logs": {
+      "get": {
+        "operationId": "get_api_log_ids_for_application_beta",
+        "summary": "Get API Log IDs for Application",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nList the API request logs of an application you own, from every account it is installed in, newest first by default.\n\nA private key needs ``applications:read``. An OAuth app can list only its own logs, with a token from the account that owns it.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Required Scopes:**\n`activity-logs:read`\n\n**Optional Scopes:**\n`applications:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_api_log_ids_for_application_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`status_code`: `any`, `equals` (integer)<br>`method`: `any`, `equals` (string)<br>`revisions.request`: `any`, `equals` (string)<br>`revisions.release`: `any`, `equals` (string)<br>`route`: `equals` (string)<br>`path`: `contains` (string)<br>`account.id`: `any`, `equals` (string)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "less-than(created,2022-11-08T00:00:00+00:00)"
+            }
+          },
+          {
+            "name": "page[cursor]",
+            "in": "query",
+            "description": "Page cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Default: 20. Min: 1. Max: 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "-created",
+              "enum": [
+                "created",
+                "-created"
+              ]
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiLogResponseIdOnlyDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "App Management",
+        "x-klaviyo-filters": {
+          "created": {
+            "operators": {
+              "single": [
+                "greater-or-equal",
+                "less-than"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "status_code": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "method": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "revisions.request": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "revisions.release": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "route": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "path": {
+            "operators": {
+              "single": [
+                "contains"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "account.id": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        "x-klaviyo-operation-aliases": [
+          "get_application_relationships_api_logs"
+        ],
+        "x-klaviyo-optional-scopes": [
+          "applications:read"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "activity-logs:read",
+          "applications:read"
+        ],
+        "x-klaviyo-subtag": "Applications"
+      }
+    },
+    "/api/applications/{id}/api-logs": {
+      "get": {
+        "operationId": "get_api_logs_for_application_beta",
+        "summary": "Get API Logs for Application",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nList the API request logs of an application you own, from every account it is installed in, newest first by default.\n\nA private key needs ``applications:read``. An OAuth app can list only its own logs, with a token from the account that owns it.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Required Scopes:**\n`activity-logs:read`\n\n**Optional Scopes:**\n`applications:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_api_logs_for_application_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[application]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "articles",
+                  "banner_image_url",
+                  "categories",
+                  "client_id",
+                  "created_at",
+                  "description",
+                  "developed_by",
+                  "features",
+                  "gallery_items",
+                  "icon_url",
+                  "id",
+                  "install_url",
+                  "name",
+                  "oauth_callback_urls",
+                  "preferences_link",
+                  "pricing_information_link",
+                  "privacy_policy_link",
+                  "scopes",
+                  "short_description",
+                  "status",
+                  "support_link",
+                  "video",
+                  "video.video_id",
+                  "website_link"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "fields[api-log]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "auth_type",
+                  "client",
+                  "client.ip",
+                  "client.user_agent",
+                  "created",
+                  "id",
+                  "method",
+                  "path",
+                  "revisions",
+                  "revisions.release",
+                  "revisions.request",
+                  "route",
+                  "status_code"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`status_code`: `any`, `equals` (integer)<br>`method`: `any`, `equals` (string)<br>`revisions.request`: `any`, `equals` (string)<br>`revisions.release`: `any`, `equals` (string)<br>`route`: `equals` (string)<br>`path`: `contains` (string)<br>`account.id`: `any`, `equals` (string)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "less-than(created,2022-11-08T00:00:00+00:00)"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#relationships",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "application"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "page[cursor]",
+            "in": "query",
+            "description": "Page cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Default: 20. Min: 1. Max: 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "-created",
+              "enum": [
+                "created",
+                "-created"
+              ]
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiLogResponseDataListCompoundDocument"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-beta-subtag": "App Management",
+        "x-klaviyo-filters": {
+          "created": {
+            "operators": {
+              "single": [
+                "greater-or-equal",
+                "less-than"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "status_code": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "method": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "revisions.request": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "revisions.release": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "route": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "path": {
+            "operators": {
+              "single": [
+                "contains"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "account.id": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        "x-klaviyo-operation-aliases": [
+          "get_application_api_logs"
+        ],
+        "x-klaviyo-optional-scopes": [
+          "applications:read"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "activity-logs:read",
+          "applications:read"
+        ],
+        "x-klaviyo-subtag": "Applications"
+      }
+    },
     "/client/applications": {
       "get": {
         "operationId": "get_client_applications_beta",
@@ -1994,6 +2465,272 @@
         "enum": [
           "account"
         ]
+      },
+      "ApiKeyResourceName": {
+        "type": "string",
+        "enum": [
+          "api-key"
+        ]
+      },
+      "ApiLogClient": {
+        "type": "object",
+        "properties": {
+          "ip": {
+            "description": "IP address the request came from",
+            "type": "string",
+            "example": "203.0.113.7",
+            "nullable": true
+          },
+          "user_agent": {
+            "description": "User agent the client sent",
+            "type": "string",
+            "example": "klaviyo-api-node/8.0.0",
+            "nullable": true
+          }
+        }
+      },
+      "ApiLogResourceName": {
+        "type": "string",
+        "enum": [
+          "api-log"
+        ]
+      },
+      "ApiLogResponse": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "description": "When the request was received",
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-11-08T00:00:00+00:00"
+          },
+          "method": {
+            "description": "HTTP method",
+            "type": "string",
+            "example": "POST"
+          },
+          "route": {
+            "description": "Route of the request, with path parameters replaced by `{}`",
+            "type": "string",
+            "example": "/api/profiles/{}",
+            "nullable": true
+          },
+          "path": {
+            "description": "Path of the request, without its query string",
+            "type": "string",
+            "example": "/api/profiles/01GDDKASAP8TKDDA2GRZDSVP4H",
+            "nullable": true
+          },
+          "status_code": {
+            "description": "HTTP status code returned",
+            "type": "integer",
+            "example": 429
+          },
+          "revisions": {
+            "description": "The API revisions of the request",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiLogRevisions"
+              }
+            ],
+            "nullable": true
+          },
+          "client": {
+            "description": "Where the request came from",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiLogClient"
+              }
+            ],
+            "nullable": true
+          },
+          "auth_type": {
+            "description": "Kind of credential used: private-key, oauth, or public-key for client APIs",
+            "type": "string",
+            "example": "private-key",
+            "enum": [
+              "private-key",
+              "oauth",
+              "public-key"
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "created",
+          "method",
+          "status_code"
+        ]
+      },
+      "ApiLogResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ApiLogResourceName"
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ApiLogResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "application": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ApplicationResourceName"
+                      },
+                      "id": {
+                        "description": "The application whose OAuth token made the request, if there was one.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  },
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              },
+              "api-key": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ApiKeyResourceName"
+                      },
+                      "id": {
+                        "description": "The private API key that made the request, if there was one and it still exists.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              },
+              "account": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/AccountResourceName"
+                      },
+                      "id": {
+                        "description": "The account the request was made to, when listing an application's logs.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ApiLogResponseDataListCompoundDocument": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiLogResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationResponseData"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ApiLogResponseIdOnlyData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ApiLogResourceName"
+          },
+          "id": {
+            "type": "string"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "links"
+        ]
+      },
+      "ApiLogResponseIdOnlyDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiLogResponseIdOnlyData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ApiLogRevisions": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "description": "API revision the caller asked for. Empty if the revision header was missing or not a date",
+            "type": "string",
+            "example": "2026-07-15",
+            "nullable": true
+          },
+          "release": {
+            "description": "API revision that served the request. Empty if the request failed before a revision was chosen",
+            "type": "string",
+            "example": "2026-10-15",
+            "nullable": true
+          }
+        }
       },
       "ApplicationCategoryEnum": {
         "description": "The marketplace category an application is listed under.\n\nEach member pairs its public value with the value the applications\n    backend stores for that category, so the two cannot drift apart.",
