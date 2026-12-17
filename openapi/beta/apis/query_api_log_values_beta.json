@@ -27,14 +27,14 @@
     }
   ],
   "paths": {
-    "/api/customer-agent-training-runs": {
+    "/api/api-log-values-reports": {
       "post": {
-        "operationId": "start_customer_agent_training_run_beta",
-        "summary": "Start Customer Agent Training Run",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nStart training for the specified Customer Agent and return its current status.\n\nReturns `409 Conflict` if training is already pending or running. Poll Get Customer Agent Training Runs to monitor progress. You can start another run after the current run succeeds or fails.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/start_customer_agent_training_run_beta.json)",
+        "operationId": "query_api_log_values_beta",
+        "summary": "Query API Log Values",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nCount the account's API requests over a window, optionally grouped.\n\nA preset window ends at the end of the current hour. OAuth apps can only count their own API calls.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`activity-logs:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/query_api_log_values_beta.json)",
         "parameters": [
           {
-            "name": "fields[customer-agent-training-run]",
+            "name": "fields[api-log-values-report]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
             "required": false,
@@ -43,12 +43,8 @@
               "items": {
                 "type": "string",
                 "enum": [
-                  "error",
                   "id",
-                  "source",
-                  "stage",
-                  "started",
-                  "status"
+                  "results"
                 ]
               }
             },
@@ -66,23 +62,23 @@
           }
         ],
         "requestBody": {
-          "description": "Start training for a Customer Agent belonging to the authenticated account.",
+          "description": "Request body for the values report.",
           "required": true,
           "content": {
             "application/vnd.api+json": {
               "schema": {
-                "$ref": "#/components/schemas/CustomerAgentTrainingRunCreateRequestRequestDataWrapper"
+                "$ref": "#/components/schemas/ApiLogValuesReportQueryRequestDataWrapper"
               }
             }
           }
         },
         "responses": {
-          "202": {
+          "201": {
             "description": "Success",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CustomerAgentTrainingRunResponseDataWrapper"
+                  "$ref": "#/components/schemas/ApiLogValuesReportResponseDataWrapper"
                 }
               }
             }
@@ -98,9 +94,8 @@
           "Beta APIs"
         ],
         "x-klaviyo-beta-revision": "2026-10-15.pre",
-        "x-klaviyo-beta-subtag": "Customer Agents",
         "x-klaviyo-operation-aliases": [
-          "create_customer_agent_training_run"
+          "create_api_log_values_report"
         ],
         "x-klaviyo-pre-release": "BETA",
         "x-klaviyo-ratelimit": {
@@ -108,9 +103,9 @@
           "steady": "60/m"
         },
         "x-klaviyo-scopes": [
-          "agents:write"
+          "activity-logs:read"
         ],
-        "x-klaviyo-subtag": "Customer Agent"
+        "x-klaviyo-subtag": "Activity Logs"
       }
     }
   },
@@ -222,141 +217,146 @@
       }
     },
     "schemas": {
-      "CustomerAgentResourceName": {
-        "type": "string",
-        "enum": [
-          "customer-agent"
+      "ApiLogReportTimeframeRequest": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Named preset window.",
+            "type": "string",
+            "enum": [
+              "last_24_hours",
+              "last_7_days",
+              "last_14_days",
+              "last_30_days",
+              "last_90_days",
+              "last_365_days"
+            ],
+            "nullable": true
+          },
+          "start": {
+            "description": "Inclusive lower bound of the window. A time without an offset is UTC.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-01-01T00:00:00+00:00",
+            "nullable": true
+          },
+          "end": {
+            "description": "Exclusive upper bound of the window. A time without an offset is UTC.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-01-08T00:00:00+00:00",
+            "nullable": true
+          }
+        }
+      },
+      "ApiLogValuesData": {
+        "type": "object",
+        "properties": {
+          "groupings": {
+            "description": "Value of each requested grouping for this bucket. Empty without groupings.",
+            "type": "object"
+          },
+          "statistics": {
+            "description": "The requested statistics for this bucket. `count` is a number, and `last_usage` is the time of the bucket's latest request.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "groupings",
+          "statistics"
         ]
       },
-      "CustomerAgentTrainingRunCreateRequestRequestData": {
+      "ApiLogValuesReportQueryRequest": {
+        "type": "object",
+        "properties": {
+          "statistics": {
+            "description": "Statistics to compute for each bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiLogValuesStatistic"
+            }
+          },
+          "timeframe": {
+            "description": "Time window for the report, within the last year. An explicit window must start and end on a whole hour in UTC.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiLogReportTimeframeRequest"
+              }
+            ]
+          },
+          "groupings": {
+            "description": "At most one dimension to break the result down by. `application_id` is empty for requests not made with an OAuth token, or whose application no longer exists. `api_key_id` is empty for requests not made with a private key, or whose key no longer exists. `auth_type` is `private-key`, `oauth` or `public-key`. `status_code_family` is the first digit of the status code, such as `4`. `revisions.request` is empty if the revision header was missing or not a date.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportGrouping"
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "statistics",
+          "timeframe"
+        ]
+      },
+      "ApiLogValuesReportQueryRequestData": {
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResourceName"
+            "$ref": "#/components/schemas/ApiLogValuesReportResourceName"
           },
-          "relationships": {
-            "type": "object",
-            "properties": {
-              "customer-agent": {
-                "type": "object",
-                "properties": {
-                  "data": {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "$ref": "#/components/schemas/CustomerAgentResourceName"
-                      },
-                      "id": {
-                        "description": "Customer Agent to train. Use the ID returned by Get Customer Agents.",
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "id"
-                    ]
-                  }
-                },
-                "required": [
-                  "data"
-                ]
-              }
-            },
-            "required": [
-              "customer-agent"
-            ]
+          "attributes": {
+            "$ref": "#/components/schemas/ApiLogValuesReportQueryRequest"
           }
         },
         "required": [
           "type",
-          "relationships"
+          "attributes"
         ]
       },
-      "CustomerAgentTrainingRunCreateRequestRequestDataWrapper": {
+      "ApiLogValuesReportQueryRequestDataWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunCreateRequestRequestData"
+            "$ref": "#/components/schemas/ApiLogValuesReportQueryRequestData"
           }
         },
         "required": [
           "data"
         ]
       },
-      "CustomerAgentTrainingRunResourceName": {
+      "ApiLogValuesReportResourceName": {
         "type": "string",
         "enum": [
-          "customer-agent-training-run"
+          "api-log-values-report"
         ]
       },
-      "CustomerAgentTrainingRunResponse": {
+      "ApiLogValuesReportResponse": {
         "type": "object",
         "properties": {
-          "status": {
-            "description": "Training lifecycle status. Stop polling only when this is `succeeded` or `failed`, regardless of `stage`. Accounts that have never trained return `not_started`.",
-            "type": "string",
-            "enum": [
-              "not_started",
-              "pending",
-              "running",
-              "succeeded",
-              "failed"
-            ]
-          },
-          "stage": {
-            "description": "Current pipeline step. May be null during training; never use it to stop polling.",
-            "type": "string",
-            "enum": [
-              "selecting_source",
-              "importing_conversations",
-              "clustering_conversations",
-              "preparing_scenario_inputs",
-              "generating_scenarios",
-              "running_simulations",
-              "complete"
-            ],
-            "nullable": true
-          },
-          "source": {
-            "description": "Selected training corpus: `customer_agent`, `third_party_helpdesk`, or `canonical`. Null until selected.",
-            "type": "string",
-            "enum": [
-              "customer_agent",
-              "third_party_helpdesk",
-              "canonical"
-            ],
-            "nullable": true
-          },
-          "error": {
-            "description": "Customer-safe explanation when training did not finish, otherwise null.",
-            "type": "string",
-            "nullable": true
-          },
-          "started": {
-            "description": "When the most recent training was requested. Null before the first run.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-11-08T00:00:00+00:00",
-            "nullable": true
+          "results": {
+            "description": "One row per bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiLogValuesData"
+            }
           }
         },
         "required": [
-          "status"
+          "results"
         ]
       },
-      "CustomerAgentTrainingRunResponseData": {
+      "ApiLogValuesReportResponseData": {
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResourceName"
+            "$ref": "#/components/schemas/ApiLogValuesReportResourceName"
           },
           "id": {
-            "description": "The account's ID.",
-            "type": "string",
-            "example": "AbC123"
+            "description": "Opaque identifier for this report.",
+            "type": "string"
           },
           "attributes": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResponse"
+            "$ref": "#/components/schemas/ApiLogValuesReportResponse"
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
@@ -369,11 +369,11 @@
           "links"
         ]
       },
-      "CustomerAgentTrainingRunResponseDataWrapper": {
+      "ApiLogValuesReportResponseDataWrapper": {
         "type": "object",
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResponseData"
+            "$ref": "#/components/schemas/ApiLogValuesReportResponseData"
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
@@ -381,6 +381,14 @@
         },
         "required": [
           "data"
+        ]
+      },
+      "ApiLogValuesStatistic": {
+        "description": "A statistic to compute for each bucket.\n\n`count` is the number of requests, and `last_usage` is the time of\n    the latest one.",
+        "type": "string",
+        "enum": [
+          "count",
+          "last_usage"
         ]
       },
       "ObjectLinks": {
@@ -393,6 +401,21 @@
         },
         "required": [
           "self"
+        ]
+      },
+      "ReportGrouping": {
+        "description": "Dimensions a report can be broken down by.",
+        "type": "string",
+        "enum": [
+          "status_code",
+          "status_code_family",
+          "method",
+          "route",
+          "revisions.request",
+          "revisions.release",
+          "application_id",
+          "api_key_id",
+          "auth_type"
         ]
       }
     },

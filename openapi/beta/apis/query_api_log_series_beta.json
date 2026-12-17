@@ -1,0 +1,461 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/api-log-series-reports": {
+      "post": {
+        "operationId": "query_api_log_series_beta",
+        "summary": "Query API Log Series",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nCount the account's API requests per hour or day, optionally grouped.\n\nIntervals are in UTC. A preset window ends at the end of the current interval, so the last interval is still filling. OAuth apps can only count their own API calls.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`activity-logs:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/query_api_log_series_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[api-log-series-report]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "date_times",
+                  "id",
+                  "results"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request body for the series report.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiLogSeriesReportQueryRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiLogSeriesReportResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-operation-aliases": [
+          "create_api_log_series_report"
+        ],
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "60/m"
+        },
+        "x-klaviyo-scopes": [
+          "activity-logs:read"
+        ],
+        "x-klaviyo-subtag": "Activity Logs"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ApiLogReportTimeframeRequest": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "description": "Named preset window.",
+            "type": "string",
+            "enum": [
+              "last_24_hours",
+              "last_7_days",
+              "last_14_days",
+              "last_30_days",
+              "last_90_days",
+              "last_365_days"
+            ],
+            "nullable": true
+          },
+          "start": {
+            "description": "Inclusive lower bound of the window. A time without an offset is UTC.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-01-01T00:00:00+00:00",
+            "nullable": true
+          },
+          "end": {
+            "description": "Exclusive upper bound of the window. A time without an offset is UTC.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-01-08T00:00:00+00:00",
+            "nullable": true
+          }
+        }
+      },
+      "ApiLogSeriesReportQueryRequest": {
+        "type": "object",
+        "properties": {
+          "statistics": {
+            "description": "Statistics to compute for each interval.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeriesStatistic"
+            }
+          },
+          "timeframe": {
+            "description": "Time window for the series, within the last year. An explicit window must start and end on an interval boundary in UTC. Hourly series cover at most 31 days, and daily series at most 366 days.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiLogReportTimeframeRequest"
+              }
+            ]
+          },
+          "interval": {
+            "description": "Length of each interval, in UTC.",
+            "type": "string",
+            "enum": [
+              "hourly",
+              "daily"
+            ]
+          },
+          "groupings": {
+            "description": "At most one dimension to break the result down by. `application_id` is empty for requests not made with an OAuth token, or whose application no longer exists. `api_key_id` is empty for requests not made with a private key, or whose key no longer exists. `auth_type` is `private-key`, `oauth` or `public-key`. `status_code_family` is the first digit of the status code, such as `4`. `revisions.request` is empty if the revision header was missing or not a date.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportGrouping"
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "statistics",
+          "timeframe",
+          "interval"
+        ]
+      },
+      "ApiLogSeriesReportQueryRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ApiLogSeriesReportResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ApiLogSeriesReportQueryRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "ApiLogSeriesReportQueryRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApiLogSeriesReportQueryRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ApiLogSeriesReportResourceName": {
+        "type": "string",
+        "enum": [
+          "api-log-series-report"
+        ]
+      },
+      "ApiLogSeriesReportResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "description": "One row per group.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeriesData"
+            }
+          },
+          "date_times": {
+            "description": "Start of each interval. Each statistic's values are in this order.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2022-11-08T00:00:00+00:00"
+            },
+            "example": [
+              "2027-01-05T00:00:00+00:00",
+              "2027-01-05T01:00:00+00:00"
+            ]
+          }
+        },
+        "required": [
+          "results",
+          "date_times"
+        ]
+      },
+      "ApiLogSeriesReportResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ApiLogSeriesReportResourceName"
+          },
+          "id": {
+            "description": "Opaque identifier for this report.",
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ApiLogSeriesReportResponse"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ApiLogSeriesReportResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApiLogSeriesReportResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "ReportGrouping": {
+        "description": "Dimensions a report can be broken down by.",
+        "type": "string",
+        "enum": [
+          "status_code",
+          "status_code_family",
+          "method",
+          "route",
+          "revisions.request",
+          "revisions.release",
+          "application_id",
+          "api_key_id",
+          "auth_type"
+        ]
+      },
+      "SeriesData": {
+        "type": "object",
+        "properties": {
+          "groupings": {
+            "description": "Value of each requested grouping for this group. Empty without groupings.",
+            "type": "object"
+          },
+          "statistics": {
+            "description": "The requested statistics for each interval, in the order of `date_times`.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "groupings",
+          "statistics"
+        ]
+      },
+      "SeriesStatistic": {
+        "description": "A statistic to compute for each interval.\n\n`count` is the number of requests.",
+        "type": "string",
+        "enum": [
+          "count"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}

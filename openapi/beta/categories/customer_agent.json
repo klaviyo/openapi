@@ -31,7 +31,7 @@
       "get": {
         "operationId": "list_agent_knowledge_beta",
         "summary": "List Agent Knowledge",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns every Agent Knowledge item for the calling company, including items that are pending, indexing, indexed, failed, or rejected.\n\nReturns only top-level items by default. Filter by ``folder_id`` to instead list one folder's immediate contents (one level deep, not recursive). Also filters by ``source_type`` and by ``created`` and ``updated`` time windows.\n\nTo add a snippet, webpage, or Q&A pair, POST to this endpoint with the appropriate nested ``source.source_type``; upload files with the file upload endpoint.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/list_agent_knowledge_beta.json)",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns every Agent Knowledge item for the calling company, including items that are pending, indexing, indexed, failed, or rejected.\n\nReturns only top-level items by default. Filter by ``parent.id`` to instead list one folder's immediate contents (one level deep, not recursive). Also filters by ``source_type`` and by ``created`` and ``updated`` time windows.\n\nTo add a snippet, webpage, or Q&A pair, POST to this endpoint with the appropriate nested ``source.source_type``; upload files with the file upload endpoint.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/list_agent_knowledge_beta.json)",
         "parameters": [
           {
             "name": "fields[agent-knowledge]",
@@ -71,11 +71,11 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`folder_id`: `equals` (string)<br>`source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`)<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`updated`: `greater-or-equal`, `less-than` (date-time)",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`parent.id`: `equals` (string)<br>`source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`)<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`updated`: `greater-or-equal`, `less-than` (date-time)",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "equals(folder_id,'123')"
+              "example": "equals(parent.id,'123')"
             }
           },
           {
@@ -147,7 +147,7 @@
         "x-klaviyo-beta-revision": "2026-10-15.pre",
         "x-klaviyo-beta-subtag": "Knowledge and Skills",
         "x-klaviyo-filters": {
-          "folder_id": {
+          "parent.id": {
             "operators": {
               "single": [
                 "equals"
@@ -215,7 +215,7 @@
       "post": {
         "operationId": "create_agent_knowledge_beta",
         "summary": "Create Agent Knowledge",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nAdds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set ``parent_id`` to create the item inside a folder.\n\nTitles are unique across every knowledge type; a webpage's title is its normalized URL and a Q&A item's title is its question. Returns ``409 Conflict`` if the title is already in use, if an ``entire-site`` webpage overlaps an existing one, or if the company has reached its knowledge item limit. The resource is fetchable immediately; clients can poll its ``status`` until indexing completes. For files, use ``POST /agent-knowledge-files``.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_agent_knowledge_beta.json)",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nAdds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set the ``parent`` relationship to create the item inside a folder.\n\nTitles are unique across every knowledge type; a webpage's title is its normalized URL and a Q&A item's title is its question. Returns ``409 Conflict`` if the title is already in use, if an ``entire-site`` webpage overlaps an existing one, or if the company has reached its knowledge item limit. The resource is fetchable immediately; clients can poll its ``status`` until indexing completes. For files, use ``POST /agent-knowledge-files``.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_agent_knowledge_beta.json)",
         "parameters": [
           {
             "name": "fields[agent-knowledge]",
@@ -1962,162 +1962,6 @@
         "x-klaviyo-ratelimit": {
           "burst": "10/s",
           "steady": "150/m"
-        },
-        "x-klaviyo-scopes": [
-          "agents:write"
-        ],
-        "x-klaviyo-subtag": "Customer Agent"
-      }
-    },
-    "/api/customer-agent-training-runs": {
-      "get": {
-        "operationId": "get_customer_agent_training_runs_beta",
-        "summary": "Get Customer Agent Training Runs",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet the current training status for your Customer Agent.\n\nIf training has never started, the response contains one item with `status: not_started`. After starting training, poll this endpoint until `status` is `succeeded` or `failed`. Use `status`, rather than `stage`, to determine when training has finished.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_customer_agent_training_runs_beta.json)",
-        "parameters": [
-          {
-            "name": "fields[customer-agent-training-run]",
-            "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "error",
-                  "id",
-                  "source",
-                  "stage",
-                  "started",
-                  "status"
-                ]
-              }
-            },
-            "explode": false
-          },
-          {
-            "name": "revision",
-            "in": "header",
-            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "2026-10-15.pre"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/vnd.api+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CustomerAgentTrainingRunResponseDataListWrapper"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "$ref": "#/components/responses/ClientError"
-          },
-          "5XX": {
-            "$ref": "#/components/responses/ServerError"
-          }
-        },
-        "tags": [
-          "Beta APIs"
-        ],
-        "x-klaviyo-beta-revision": "2026-10-15.pre",
-        "x-klaviyo-beta-subtag": "Customer Agents",
-        "x-klaviyo-pre-release": "BETA",
-        "x-klaviyo-ratelimit": {
-          "burst": "10/s",
-          "steady": "150/m"
-        },
-        "x-klaviyo-scopes": [
-          "agents:read"
-        ],
-        "x-klaviyo-subtag": "Customer Agent"
-      },
-      "post": {
-        "operationId": "start_customer_agent_training_run_beta",
-        "summary": "Start Customer Agent Training Run",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nStart training for the specified Customer Agent and return its current status.\n\nReturns `409 Conflict` if training is already pending or running. Poll Get Customer Agent Training Runs to monitor progress. You can start another run after the current run succeeds or fails.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/start_customer_agent_training_run_beta.json)",
-        "parameters": [
-          {
-            "name": "fields[customer-agent-training-run]",
-            "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "error",
-                  "id",
-                  "source",
-                  "stage",
-                  "started",
-                  "status"
-                ]
-              }
-            },
-            "explode": false
-          },
-          {
-            "name": "revision",
-            "in": "header",
-            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "default": "2026-10-15.pre"
-            }
-          }
-        ],
-        "requestBody": {
-          "description": "Start training for a Customer Agent belonging to the authenticated account.",
-          "required": true,
-          "content": {
-            "application/vnd.api+json": {
-              "schema": {
-                "$ref": "#/components/schemas/CustomerAgentTrainingRunCreateRequestRequestDataWrapper"
-              }
-            }
-          }
-        },
-        "responses": {
-          "202": {
-            "description": "Success",
-            "content": {
-              "application/vnd.api+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CustomerAgentTrainingRunResponseDataWrapper"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "$ref": "#/components/responses/ClientError"
-          },
-          "5XX": {
-            "$ref": "#/components/responses/ServerError"
-          }
-        },
-        "tags": [
-          "Beta APIs"
-        ],
-        "x-klaviyo-beta-revision": "2026-10-15.pre",
-        "x-klaviyo-beta-subtag": "Customer Agents",
-        "x-klaviyo-operation-aliases": [
-          "create_customer_agent_training_run"
-        ],
-        "x-klaviyo-pre-release": "BETA",
-        "x-klaviyo-ratelimit": {
-          "burst": "3/s",
-          "steady": "60/m"
         },
         "x-klaviyo-scopes": [
           "agents:write"
@@ -4456,11 +4300,6 @@
                 "$ref": "#/components/schemas/AgentKnowledgeFolderCreateSourceRequest"
               }
             ]
-          },
-          "parent_id": {
-            "description": "Folder to create the item in. Omit to create it at the top level.",
-            "type": "string",
-            "nullable": true
           }
         },
         "required": [
@@ -4475,6 +4314,35 @@
           },
           "attributes": {
             "$ref": "#/components/schemas/AgentKnowledgeCreateRequestRequest"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+                      },
+                      "id": {
+                        "description": "Folder to create the item in. Omit to create it at the top level.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            }
           }
         },
         "required": [
@@ -4710,6 +4578,32 @@
           },
           "attributes": {
             "$ref": "#/components/schemas/AgentKnowledgeResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+                      },
+                      "id": {
+                        "description": "Folder the item is in. Omitted for top-level items.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"
@@ -8562,178 +8456,6 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/CustomerAgentToolValuesReportResponseData"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "CustomerAgentTrainingRunCreateRequestRequestData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResourceName"
-          },
-          "relationships": {
-            "type": "object",
-            "properties": {
-              "customer-agent": {
-                "type": "object",
-                "properties": {
-                  "data": {
-                    "type": "object",
-                    "properties": {
-                      "type": {
-                        "$ref": "#/components/schemas/CustomerAgentResourceName"
-                      },
-                      "id": {
-                        "description": "Customer Agent to train. Use the ID returned by Get Customer Agents.",
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "type",
-                      "id"
-                    ]
-                  }
-                },
-                "required": [
-                  "data"
-                ]
-              }
-            },
-            "required": [
-              "customer-agent"
-            ]
-          }
-        },
-        "required": [
-          "type",
-          "relationships"
-        ]
-      },
-      "CustomerAgentTrainingRunCreateRequestRequestDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunCreateRequestRequestData"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "CustomerAgentTrainingRunResourceName": {
-        "type": "string",
-        "enum": [
-          "customer-agent-training-run"
-        ]
-      },
-      "CustomerAgentTrainingRunResponse": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "description": "Training lifecycle status. Stop polling only when this is `succeeded` or `failed`, regardless of `stage`. Accounts that have never trained return `not_started`.",
-            "type": "string",
-            "enum": [
-              "not_started",
-              "pending",
-              "running",
-              "succeeded",
-              "failed"
-            ]
-          },
-          "stage": {
-            "description": "Current pipeline step. May be null during training; never use it to stop polling.",
-            "type": "string",
-            "enum": [
-              "selecting_source",
-              "importing_conversations",
-              "clustering_conversations",
-              "preparing_scenario_inputs",
-              "generating_scenarios",
-              "running_simulations",
-              "complete"
-            ],
-            "nullable": true
-          },
-          "source": {
-            "description": "Selected training corpus: `customer_agent`, `third_party_helpdesk`, or `canonical`. Null until selected.",
-            "type": "string",
-            "enum": [
-              "customer_agent",
-              "third_party_helpdesk",
-              "canonical"
-            ],
-            "nullable": true
-          },
-          "error": {
-            "description": "Customer-safe explanation when training did not finish, otherwise null.",
-            "type": "string",
-            "nullable": true
-          },
-          "started": {
-            "description": "When the most recent training was requested. Null before the first run.",
-            "type": "string",
-            "format": "date-time",
-            "example": "2022-11-08T00:00:00+00:00",
-            "nullable": true
-          }
-        },
-        "required": [
-          "status"
-        ]
-      },
-      "CustomerAgentTrainingRunResponseData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResourceName"
-          },
-          "id": {
-            "description": "The account's ID.",
-            "type": "string",
-            "example": "AbC123"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResponse"
-          },
-          "links": {
-            "$ref": "#/components/schemas/ObjectLinks"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "attributes",
-          "links"
-        ]
-      },
-      "CustomerAgentTrainingRunResponseDataListWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CustomerAgentTrainingRunResponseData"
-            }
-          },
-          "links": {
-            "$ref": "#/components/schemas/CollectionLinks"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "CustomerAgentTrainingRunResponseDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/CustomerAgentTrainingRunResponseData"
           },
           "links": {
             "$ref": "#/components/schemas/ObjectLinks"

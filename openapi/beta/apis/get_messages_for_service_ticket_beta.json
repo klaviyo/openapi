@@ -51,11 +51,13 @@
               "items": {
                 "type": "string",
                 "enum": [
+                  "attachments",
                   "author_type",
                   "channel",
                   "content",
                   "created",
-                  "id"
+                  "id",
+                  "text"
                 ]
               }
             },
@@ -277,6 +279,37 @@
           "profile"
         ]
       },
+      "ServiceMessageAttachmentResponse": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "description": "URL to download the file. Expires 10 minutes after it is returned.",
+            "type": "string",
+            "example": "https://www.example.com/attachments/01J.../receipt.pdf"
+          },
+          "file_name": {
+            "description": "Name of the file.",
+            "type": "string",
+            "example": "receipt.pdf"
+          },
+          "content_type": {
+            "description": "MIME type of the file.",
+            "type": "string",
+            "example": "application/pdf"
+          },
+          "file_size": {
+            "description": "Size of the file in bytes, if known.",
+            "type": "integer",
+            "example": 48213,
+            "nullable": true
+          }
+        },
+        "required": [
+          "url",
+          "file_name",
+          "content_type"
+        ]
+      },
       "ServiceMessageResourceName": {
         "type": "string",
         "enum": [
@@ -307,6 +340,19 @@
             "example": "Your order shipped today.",
             "type": "string"
           },
+          "text": {
+            "description": "Message content as plain text, with any HTML or markdown removed.",
+            "type": "string",
+            "example": "Your order shipped today."
+          },
+          "attachments": {
+            "description": "Files attached to the message.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceMessageAttachmentResponse"
+            },
+            "default": []
+          },
           "created": {
             "description": "Date and time when the message was sent.",
             "type": "string",
@@ -318,6 +364,7 @@
           "author_type",
           "channel",
           "content",
+          "text",
           "created"
         ]
       },

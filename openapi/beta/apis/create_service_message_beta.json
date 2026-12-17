@@ -31,7 +31,7 @@
       "post": {
         "operationId": "create_service_message_beta",
         "summary": "Create Service Message",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nSends a support rep's reply on a Helpdesk ticket.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_service_message_beta.json)",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nSends a support rep's reply, or adds the customer's message, on a Helpdesk ticket.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_service_message_beta.json)",
         "parameters": [
           {
             "name": "fields[service-message]",
@@ -43,11 +43,13 @@
               "items": {
                 "type": "string",
                 "enum": [
+                  "attachments",
                   "author_type",
                   "channel",
                   "content",
                   "created",
-                  "id"
+                  "id",
+                  "text"
                 ]
               }
             },
@@ -65,7 +67,7 @@
           }
         ],
         "requestBody": {
-          "description": "JSON:API request to send a support rep's reply on a Helpdesk ticket.",
+          "description": "JSON:API request to send a support rep's reply, or add the customer's message, on a Helpdesk ticket.",
           "required": true,
           "content": {
             "application/vnd.api+json": {
@@ -236,13 +238,65 @@
           "profile"
         ]
       },
+      "ServiceMessageAttachmentRequestRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "description": "An `https://` URL to fetch the file from. Alternatively, a base64-encoded data URI (`data:<type>;base64,...`).",
+            "type": "string",
+            "example": "https://www.example.com/receipt.pdf"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "ServiceMessageAttachmentResponse": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "description": "URL to download the file. Expires 10 minutes after it is returned.",
+            "type": "string",
+            "example": "https://www.example.com/attachments/01J.../receipt.pdf"
+          },
+          "file_name": {
+            "description": "Name of the file.",
+            "type": "string",
+            "example": "receipt.pdf"
+          },
+          "content_type": {
+            "description": "MIME type of the file.",
+            "type": "string",
+            "example": "application/pdf"
+          },
+          "file_size": {
+            "description": "Size of the file in bytes, if known.",
+            "type": "integer",
+            "example": 48213,
+            "nullable": true
+          }
+        },
+        "required": [
+          "url",
+          "file_name",
+          "content_type"
+        ]
+      },
       "ServiceMessageCreateRequestRequest": {
         "type": "object",
         "properties": {
           "content": {
-            "description": "The reply.",
+            "description": "The message.",
             "example": "Your order shipped today.",
             "type": "string"
+          },
+          "attachments": {
+            "description": "Files to attach, up to 10. A rep's reply can only carry files the ticket's channel can send.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceMessageAttachmentRequestRequest"
+            },
+            "nullable": true
           }
         },
         "required": [
@@ -271,7 +325,7 @@
                         "$ref": "#/components/schemas/ServiceTicketResourceName"
                       },
                       "id": {
-                        "description": "Ticket to reply on.",
+                        "description": "Ticket to add the message to.",
                         "type": "string"
                       }
                     },
@@ -295,7 +349,31 @@
                         "$ref": "#/components/schemas/UserResourceName"
                       },
                       "id": {
-                        "description": "Klaviyo user sending the reply.",
+                        "description": "Klaviyo user sending a support rep's reply. Send this or `profile`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "profile": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/ProfileResourceName"
+                      },
+                      "id": {
+                        "description": "The ticket's customer, to add their message without an AI reply. Only for tickets created through the API. Send this or `user`.",
                         "type": "string"
                       }
                     },
@@ -311,8 +389,7 @@
               }
             },
             "required": [
-              "service-ticket",
-              "user"
+              "service-ticket"
             ]
           }
         },
@@ -363,6 +440,19 @@
             "example": "Your order shipped today.",
             "type": "string"
           },
+          "text": {
+            "description": "Message content as plain text, with any HTML or markdown removed.",
+            "type": "string",
+            "example": "Your order shipped today."
+          },
+          "attachments": {
+            "description": "Files attached to the message.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceMessageAttachmentResponse"
+            },
+            "default": []
+          },
           "created": {
             "description": "Date and time when the message was sent.",
             "type": "string",
@@ -374,6 +464,7 @@
           "author_type",
           "channel",
           "content",
+          "text",
           "created"
         ]
       },
