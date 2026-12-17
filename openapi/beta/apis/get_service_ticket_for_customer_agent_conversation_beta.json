@@ -54,6 +54,7 @@
                   "channel",
                   "created",
                   "id",
+                  "skip_outbound_delivery",
                   "status",
                   "updated"
                 ]
@@ -526,11 +527,13 @@
         "type": "object",
         "properties": {
           "status": {
-            "description": "Current status of the ticket.",
+            "description": "Current status of the ticket. A snoozed ticket is out of the inbox until its snooze ends. A blocked ticket was blocked in Helpdesk and can't be replied to.",
             "type": "string",
             "example": "open",
             "enum": [
               "open",
+              "snoozed",
+              "blocked",
               "closed"
             ]
           },
@@ -552,6 +555,11 @@
             "format": "date-time",
             "example": "2026-10-02T12:00:00+00:00",
             "nullable": true
+          },
+          "skip_outbound_delivery": {
+            "description": "Whether Klaviyo skips sending the ticket's messages to the customer.",
+            "type": "boolean",
+            "default": false
           }
         },
         "required": [
