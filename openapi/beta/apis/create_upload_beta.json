@@ -1,0 +1,405 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/uploads": {
+      "post": {
+        "operationId": "create_upload_beta",
+        "summary": "Create Upload",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nCreate an upload.\n\nReturns an upload key and a presigned URL. Send the file to the URL with an HTTP PUT and the headers in `upload_headers`, then pass the upload key to an API that accepts files.\n\nNo scope is needed. The API that uses the upload key checks its own scopes.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `100/m`<br>Daily: `500/d`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_upload_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[upload]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "claim_expires_at",
+                  "content_type",
+                  "id",
+                  "size",
+                  "status",
+                  "upload_headers",
+                  "upload_url",
+                  "upload_url_expires_at"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request to create an upload.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadCreateRequestRequestDataWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "3/s",
+          "steady": "100/m",
+          "daily": "500/d"
+        },
+        "x-klaviyo-scopes": [],
+        "x-klaviyo-subtag": "Uploads"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "UploadCreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "description": "Media type of the file: `image/png`, `image/jpeg` or `image/gif`. Parameters such as `charset` are ignored.",
+            "type": "string",
+            "example": "image/png"
+          },
+          "size": {
+            "description": "Exact size of the file in bytes, up to 5,000,000.",
+            "type": "integer",
+            "example": 204800
+          }
+        },
+        "required": [
+          "content_type",
+          "size"
+        ]
+      },
+      "UploadCreateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UploadResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/UploadCreateRequestRequest"
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "UploadCreateRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UploadCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "UploadResourceName": {
+        "type": "string",
+        "enum": [
+          "upload"
+        ]
+      },
+      "UploadResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Where the upload is in its life. A newly created upload is `minted`.",
+            "type": "string",
+            "example": "minted",
+            "enum": [
+              "minted",
+              "uploaded",
+              "verified",
+              "claimed",
+              "consumed",
+              "rejected",
+              "scan_failed"
+            ]
+          },
+          "content_type": {
+            "description": "Media type the upload must be sent as.",
+            "type": "string",
+            "example": "image/png"
+          },
+          "size": {
+            "description": "Size in bytes the upload must have.",
+            "type": "integer",
+            "example": 204800
+          },
+          "upload_url": {
+            "description": "Presigned S3 URL. Send the file to it with an HTTP PUT and the headers in `upload_headers`. Treat it as a secret: anyone who has it can upload one file.",
+            "type": "string",
+            "example": "https://klaviyo-upload-prod-us.s3.us-east-1.amazonaws.com/AbC123/01J9ZQ3M6R8T4V2W5X7Y9A1B3C?X-Amz-Signature=..."
+          },
+          "upload_headers": {
+            "description": "The exact headers the PUT must send. They are signed into `upload_url`.",
+            "type": "object",
+            "example": {
+              "Content-Type": "image/png",
+              "Content-Length": "204800",
+              "If-None-Match": "*"
+            }
+          },
+          "upload_url_expires_at": {
+            "description": "When `upload_url` stops working.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-01-15T12:30:00Z"
+          },
+          "claim_expires_at": {
+            "description": "When the upload key can no longer be used.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2027-01-15T13:00:00Z"
+          }
+        },
+        "required": [
+          "status",
+          "content_type",
+          "size",
+          "upload_url",
+          "upload_headers",
+          "upload_url_expires_at",
+          "claim_expires_at"
+        ]
+      },
+      "UploadResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/UploadResourceName"
+          },
+          "id": {
+            "description": "The upload key. Pass it to an API that accepts files, such as the Images API.",
+            "type": "string",
+            "example": "01J9ZQ3M6R8T4V2W5X7Y9A1B3C"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/UploadResponse"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "UploadResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UploadResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}
