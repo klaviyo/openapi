@@ -96,6 +96,7 @@
                   "definition.data.main_action.data.message.body",
                   "definition.data.main_action.data.message.carousel_cards",
                   "definition.data.main_action.data.message.cc_email",
+                  "definition.data.main_action.data.message.content_available",
                   "definition.data.main_action.data.message.conversion_metric_id",
                   "definition.data.main_action.data.message.custom_tracking_params",
                   "definition.data.main_action.data.message.dynamic_image",
@@ -106,15 +107,20 @@
                   "definition.data.main_action.data.message.from_label",
                   "definition.data.main_action.data.message.id",
                   "definition.data.main_action.data.message.image_id",
+                  "definition.data.main_action.data.message.inbox_ttl_seconds",
                   "definition.data.main_action.data.message.include_contact_card",
                   "definition.data.main_action.data.message.ios_link",
                   "definition.data.main_action.data.message.kv_pairs",
                   "definition.data.main_action.data.message.message_hierarchy",
+                  "definition.data.main_action.data.message.mutable_content",
                   "definition.data.main_action.data.message.name",
                   "definition.data.main_action.data.message.on_open",
                   "definition.data.main_action.data.message.preview_text",
+                  "definition.data.main_action.data.message.push_platform_target",
                   "definition.data.main_action.data.message.push_type",
                   "definition.data.main_action.data.message.reply_to_email",
+                  "definition.data.main_action.data.message.send_to_inbox",
+                  "definition.data.main_action.data.message.send_to_primary",
                   "definition.data.main_action.data.message.shorten_links",
                   "definition.data.main_action.data.message.smart_sending_enabled",
                   "definition.data.main_action.data.message.sms_quiet_hours_enabled",
@@ -151,6 +157,7 @@
                   "definition.data.message.body",
                   "definition.data.message.carousel_cards",
                   "definition.data.message.cc_email",
+                  "definition.data.message.content_available",
                   "definition.data.message.conversion_metric_id",
                   "definition.data.message.custom_tracking_params",
                   "definition.data.message.dynamic_image",
@@ -162,15 +169,20 @@
                   "definition.data.message.headers",
                   "definition.data.message.id",
                   "definition.data.message.image_id",
+                  "definition.data.message.inbox_ttl_seconds",
                   "definition.data.message.include_contact_card",
                   "definition.data.message.ios_link",
                   "definition.data.message.kv_pairs",
                   "definition.data.message.message_hierarchy",
+                  "definition.data.message.mutable_content",
                   "definition.data.message.name",
                   "definition.data.message.on_open",
                   "definition.data.message.preview_text",
+                  "definition.data.message.push_platform_target",
                   "definition.data.message.push_type",
                   "definition.data.message.reply_to_email",
+                  "definition.data.message.send_to_inbox",
+                  "definition.data.message.send_to_primary",
                   "definition.data.message.shorten_links",
                   "definition.data.message.smart_sending_enabled",
                   "definition.data.message.sms_quiet_hours_enabled",
@@ -2803,6 +2815,43 @@
             ],
             "nullable": true
           },
+          "content_available": {
+            "description": "If true, the notification is sent with the iOS content-available flag so the app can wake in the background.",
+            "type": "boolean",
+            "default": false
+          },
+          "send_to_inbox": {
+            "description": "If true, the push notification is also delivered to the in-app Mobile Inbox.",
+            "type": "boolean",
+            "example": true,
+            "default": false
+          },
+          "inbox_ttl_seconds": {
+            "description": "How long, in seconds, the message stays in the Mobile Inbox. Must be between 1 and 7776000 (90 days). If not set, the account's default Mobile Inbox expiration is used.",
+            "type": "integer",
+            "example": 86400,
+            "nullable": true
+          },
+          "mutable_content": {
+            "description": "If true, the notification is sent with the iOS mutable-content flag so a notification service extension can modify it.",
+            "type": "boolean",
+            "default": false
+          },
+          "push_platform_target": {
+            "description": "Which device platform to send to: 0 for all, 1 for iOS, 2 for Android.",
+            "type": "integer",
+            "default": 0
+          },
+          "send_to_primary": {
+            "description": "If true, the notification is sent only to the profile's primary device.",
+            "type": "boolean",
+            "default": false
+          },
+          "add_tracking_params": {
+            "description": "If true, tracking parameters are added to links in the notification.",
+            "type": "boolean",
+            "default": false
+          },
           "kv_pairs": {
             "type": "object",
             "nullable": true
@@ -3098,6 +3147,14 @@
             "required": [
               "condition_groups"
             ]
+          },
+          "automation_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "expiry_hours": {
+            "type": "integer",
+            "nullable": true
           },
           "name": {
             "type": "string",
