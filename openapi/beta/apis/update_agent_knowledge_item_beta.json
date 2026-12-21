@@ -27,11 +27,11 @@
     }
   ],
   "paths": {
-    "/api/agent-knowledge/{id}": {
-      "get": {
-        "operationId": "get_agent_knowledge_beta",
-        "summary": "Get Agent Knowledge",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns one Agent Knowledge resource by id.\n\nResources are fetchable immediately after creation, including while pending, indexing, failed, or rejected.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_agent_knowledge_beta.json)",
+    "/api/agent-knowledge-items/{id}": {
+      "patch": {
+        "operationId": "update_agent_knowledge_item_beta",
+        "summary": "Update Agent Knowledge Item",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nPatches editable fields on an Agent Knowledge item.\n\nFor snippets, update ``title`` and/or ``content``. For Q&A pairs, update ``question`` and/or ``answer``. Re-indexing on content or answer change is automatic.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/update_agent_knowledge_item_beta.json)",
         "parameters": [
           {
             "name": "id",
@@ -42,7 +42,7 @@
             }
           },
           {
-            "name": "fields[agent-knowledge]",
+            "name": "fields[agent-knowledge-item]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
             "required": false,
@@ -87,6 +87,17 @@
             }
           }
         ],
+        "requestBody": {
+          "description": "Request to update snippet- or Q&A-backed Agent Knowledge.",
+          "required": true,
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentKnowledgeUpdateRequestRequestDataWrapper"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Success",
@@ -112,11 +123,11 @@
         "x-klaviyo-beta-subtag": "Knowledge and Skills",
         "x-klaviyo-pre-release": "BETA",
         "x-klaviyo-ratelimit": {
-          "burst": "10/s",
-          "steady": "150/m"
+          "burst": "3/s",
+          "steady": "60/m"
         },
         "x-klaviyo-scopes": [
-          "agents:read"
+          "agents:write"
         ],
         "x-klaviyo-subtag": "Customer Agent"
       }
@@ -268,13 +279,19 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}.",
+            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}.",
             "type": "integer",
             "nullable": true
           }
         },
         "required": [
           "source_type"
+        ]
+      },
+      "AgentKnowledgeItemResourceName": {
+        "type": "string",
+        "enum": [
+          "agent-knowledge-item"
         ]
       },
       "AgentKnowledgeQaResponseSource": {
@@ -301,12 +318,6 @@
         },
         "required": [
           "source_type"
-        ]
-      },
-      "AgentKnowledgeResourceName": {
-        "type": "string",
-        "enum": [
-          "agent-knowledge"
         ]
       },
       "AgentKnowledgeResponse": {
@@ -388,7 +399,7 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+            "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
           },
           "id": {
             "description": "Unique Agent Knowledge identifier.",
@@ -408,7 +419,7 @@
                     "type": "object",
                     "properties": {
                       "type": {
-                        "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+                        "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
                       },
                       "id": {
                         "description": "Folder the item is in. Omitted for top-level items.",
@@ -475,6 +486,63 @@
           "source_type"
         ]
       },
+      "AgentKnowledgeUpdateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Human-readable title for the snippet.",
+            "type": "string",
+            "nullable": true
+          },
+          "content": {
+            "description": "Text body for the snippet. Re-indexing is automatic when changed.",
+            "nullable": true,
+            "type": "string"
+          },
+          "question": {
+            "description": "Question text for a Q&A knowledge item.",
+            "type": "string",
+            "nullable": true
+          },
+          "answer": {
+            "description": "Answer text for a Q&A knowledge item. Re-indexing is automatic when changed.",
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AgentKnowledgeUpdateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
+          },
+          "id": {
+            "description": "Agent Knowledge identifier. This must match the `agent_knowledge_id` path parameter.",
+            "type": "string",
+            "example": "123"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/AgentKnowledgeUpdateRequestRequest"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes"
+        ]
+      },
+      "AgentKnowledgeUpdateRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentKnowledgeUpdateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "AgentKnowledgeWebpageResponseSource": {
         "type": "object",
         "properties": {
@@ -520,7 +588,7 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
+            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
             "type": "integer",
             "nullable": true
           },

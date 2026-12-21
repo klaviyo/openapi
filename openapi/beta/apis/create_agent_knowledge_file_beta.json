@@ -34,7 +34,7 @@
         "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nUploads a file (PDF, DOCX, TXT, etc.) and indexes its contents as Agent Knowledge with ``source_type: file``.\n\nReturns the new Agent Knowledge resource immediately; clients can poll its ``status`` until indexing completes.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_agent_knowledge_file_beta.json)",
         "parameters": [
           {
-            "name": "fields[agent-knowledge]",
+            "name": "fields[agent-knowledge-item]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
             "required": false,
@@ -271,13 +271,19 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}.",
+            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}.",
             "type": "integer",
             "nullable": true
           }
         },
         "required": [
           "source_type"
+        ]
+      },
+      "AgentKnowledgeItemResourceName": {
+        "type": "string",
+        "enum": [
+          "agent-knowledge-item"
         ]
       },
       "AgentKnowledgeQaResponseSource": {
@@ -304,12 +310,6 @@
         },
         "required": [
           "source_type"
-        ]
-      },
-      "AgentKnowledgeResourceName": {
-        "type": "string",
-        "enum": [
-          "agent-knowledge"
         ]
       },
       "AgentKnowledgeResponse": {
@@ -391,7 +391,7 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+            "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
           },
           "id": {
             "description": "Unique Agent Knowledge identifier.",
@@ -411,7 +411,7 @@
                     "type": "object",
                     "properties": {
                       "type": {
-                        "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+                        "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
                       },
                       "id": {
                         "description": "Folder the item is in. Omitted for top-level items.",
@@ -547,7 +547,7 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
+            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
             "type": "integer",
             "nullable": true
           },
