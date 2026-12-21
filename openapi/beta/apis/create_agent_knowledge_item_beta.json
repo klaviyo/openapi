@@ -27,22 +27,14 @@
     }
   ],
   "paths": {
-    "/api/agent-knowledge/{id}": {
-      "patch": {
-        "operationId": "update_agent_knowledge_beta",
-        "summary": "Update Agent Knowledge",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nPatches editable fields on an Agent Knowledge item.\n\nFor snippets, update ``title`` and/or ``content``. For Q&A pairs, update ``question`` and/or ``answer``. Re-indexing on content or answer change is automatic.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/update_agent_knowledge_beta.json)",
+    "/api/agent-knowledge-items": {
+      "post": {
+        "operationId": "create_agent_knowledge_item_beta",
+        "summary": "Create Agent Knowledge Item",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nAdds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set the ``parent`` relationship to create the item inside a folder.\n\nTitles are unique across every knowledge type; a webpage's title is its normalized URL and a Q&A item's title is its question. Returns ``409 Conflict`` if the title is already in use, if an ``entire-site`` webpage overlaps an existing one, or if the company has reached its knowledge item limit. The resource is fetchable immediately; clients can poll its ``status`` until indexing completes. For files, use ``POST /agent-knowledge-files``.<br><br>*Rate limits*:<br>Burst: `3/s`<br>Steady: `60/m`\n\n**Scopes:**\n`agents:write`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/create_agent_knowledge_item_beta.json)",
         "parameters": [
           {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fields[agent-knowledge]",
+            "name": "fields[agent-knowledge-item]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
             "required": false,
@@ -88,18 +80,18 @@
           }
         ],
         "requestBody": {
-          "description": "Request to update snippet- or Q&A-backed Agent Knowledge.",
+          "description": "Request to create snippet-, webpage-, Q&A-, or folder-backed Agent Knowledge.",
           "required": true,
           "content": {
             "application/vnd.api+json": {
               "schema": {
-                "$ref": "#/components/schemas/AgentKnowledgeUpdateRequestRequestDataWrapper"
+                "$ref": "#/components/schemas/AgentKnowledgeCreateRequestRequestDataWrapper"
               }
             }
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "Success",
             "content": {
               "application/vnd.api+json": {
@@ -241,6 +233,86 @@
       }
     },
     "schemas": {
+      "AgentKnowledgeCreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "description": "Source payload for the new item. `snippet` requires `title` and `content`; `webpage` requires `url` and does not accept caller-provided content; `qa` requires `question` and `answer`; `folder` requires `title`. To upload a file, use `POST /agent-knowledge-files`.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AgentKnowledgeSnippetCreateSourceRequest"
+              },
+              {
+                "$ref": "#/components/schemas/AgentKnowledgeWebpageCreateSourceRequest"
+              },
+              {
+                "$ref": "#/components/schemas/AgentKnowledgeQaCreateSourceRequest"
+              },
+              {
+                "$ref": "#/components/schemas/AgentKnowledgeFolderCreateSourceRequest"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "AgentKnowledgeCreateRequestRequestData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/AgentKnowledgeCreateRequestRequest"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
+                      },
+                      "id": {
+                        "description": "Folder to create the item in. Omit to create it at the top level.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "type",
+          "attributes"
+        ]
+      },
+      "AgentKnowledgeCreateRequestRequestDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AgentKnowledgeCreateRequestRequestData"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "AgentKnowledgeFileResponseSource": {
         "type": "object",
         "properties": {
@@ -262,6 +334,28 @@
           "source_type"
         ]
       },
+      "AgentKnowledgeFolderCreateSourceRequest": {
+        "type": "object",
+        "properties": {
+          "source_type": {
+            "description": "Create a folder to organize other knowledge items.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FolderEnum"
+              }
+            ]
+          },
+          "title": {
+            "description": "Human-readable title for the folder.",
+            "type": "string",
+            "example": "Shipping"
+          }
+        },
+        "required": [
+          "source_type",
+          "title"
+        ]
+      },
       "AgentKnowledgeFolderResponseSource": {
         "type": "object",
         "properties": {
@@ -279,13 +373,47 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}.",
+            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}.",
             "type": "integer",
             "nullable": true
           }
         },
         "required": [
           "source_type"
+        ]
+      },
+      "AgentKnowledgeItemResourceName": {
+        "type": "string",
+        "enum": [
+          "agent-knowledge-item"
+        ]
+      },
+      "AgentKnowledgeQaCreateSourceRequest": {
+        "type": "object",
+        "properties": {
+          "source_type": {
+            "description": "Create a question-and-answer knowledge pair.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QaEnum"
+              }
+            ]
+          },
+          "question": {
+            "description": "Question text for the Q&A pair.",
+            "type": "string",
+            "example": "Do you ship internationally?"
+          },
+          "answer": {
+            "description": "Answer text for the Q&A pair.",
+            "type": "string",
+            "example": "Yes, we ship to over 40 countries."
+          }
+        },
+        "required": [
+          "source_type",
+          "question",
+          "answer"
         ]
       },
       "AgentKnowledgeQaResponseSource": {
@@ -312,12 +440,6 @@
         },
         "required": [
           "source_type"
-        ]
-      },
-      "AgentKnowledgeResourceName": {
-        "type": "string",
-        "enum": [
-          "agent-knowledge"
         ]
       },
       "AgentKnowledgeResponse": {
@@ -399,7 +521,7 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+            "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
           },
           "id": {
             "description": "Unique Agent Knowledge identifier.",
@@ -419,7 +541,7 @@
                     "type": "object",
                     "properties": {
                       "type": {
-                        "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+                        "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
                       },
                       "id": {
                         "description": "Folder the item is in. Omitted for top-level items.",
@@ -460,6 +582,34 @@
           "data"
         ]
       },
+      "AgentKnowledgeSnippetCreateSourceRequest": {
+        "type": "object",
+        "properties": {
+          "source_type": {
+            "description": "Create a text snippet from caller-provided content.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SnippetEnum"
+              }
+            ]
+          },
+          "title": {
+            "description": "Human-readable title for the snippet.",
+            "type": "string",
+            "example": "Return policy"
+          },
+          "content": {
+            "description": "Text body for the snippet.",
+            "example": "Returns are accepted within 30 days.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_type",
+          "title",
+          "content"
+        ]
+      },
       "AgentKnowledgeSnippetResponseSource": {
         "type": "object",
         "properties": {
@@ -486,61 +636,50 @@
           "source_type"
         ]
       },
-      "AgentKnowledgeUpdateRequestRequest": {
+      "AgentKnowledgeWebpageCreateSourceRequest": {
         "type": "object",
         "properties": {
-          "title": {
-            "description": "Human-readable title for the snippet.",
+          "source_type": {
+            "description": "Create a webpage-backed knowledge source from a URL.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebpageEnum"
+              }
+            ]
+          },
+          "url": {
+            "description": "URL to scrape and index.",
             "type": "string",
+            "example": "https://example.com/pages/shipping"
+          },
+          "scope": {
+            "description": "Crawl scope for the webpage. `single-page` indexes only the given URL; `entire-site` crawls URLs listed in the site's root sitemap; `selected-pages` crawls those URLs across every English locale, except those under `exclude_prefixes`.",
+            "type": "string",
+            "example": "single-page",
+            "default": "single-page",
+            "enum": [
+              "single-page",
+              "entire-site",
+              "selected-pages"
+            ]
+          },
+          "auto_reindex": {
+            "description": "Whether to periodically re-index the webpage.",
+            "type": "boolean",
             "nullable": true
           },
-          "content": {
-            "description": "Text body for the snippet. Re-indexing is automatic when changed.",
-            "nullable": true,
-            "type": "string"
-          },
-          "question": {
-            "description": "Question text for a Q&A knowledge item.",
-            "type": "string",
+          "exclude_prefixes": {
+            "description": "URL paths to skip when crawling, each starting with `/`, such as `/blog/archive`. Up to 500 paths of up to 2048 characters each. Only accepted with `selected-pages` scope.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
             "nullable": true
-          },
-          "answer": {
-            "description": "Answer text for a Q&A knowledge item. Re-indexing is automatic when changed.",
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
-      "AgentKnowledgeUpdateRequestRequestData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/AgentKnowledgeResourceName"
-          },
-          "id": {
-            "description": "Agent Knowledge identifier. This must match the `agent_knowledge_id` path parameter.",
-            "type": "string",
-            "example": "123"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/AgentKnowledgeUpdateRequestRequest"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "attributes"
-        ]
-      },
-      "AgentKnowledgeUpdateRequestRequestDataWrapper": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/AgentKnowledgeUpdateRequestRequestData"
           }
         },
         "required": [
-          "data"
+          "source_type",
+          "url"
         ]
       },
       "AgentKnowledgeWebpageResponseSource": {
@@ -588,7 +727,7 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
+            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
             "type": "integer",
             "nullable": true
           },

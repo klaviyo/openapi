@@ -27,14 +27,14 @@
     }
   ],
   "paths": {
-    "/api/agent-knowledge": {
+    "/api/agent-knowledge-items": {
       "get": {
         "operationId": "list_agent_knowledge_beta",
         "summary": "List Agent Knowledge",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns every Agent Knowledge item for the calling company, including items that are pending, indexing, indexed, failed, or rejected.\n\nReturns only top-level items by default. Filter by ``parent.id`` to instead list one folder's immediate contents (one level deep, not recursive). Also filters by ``source_type`` and by ``created`` and ``updated`` time windows.\n\nTo add a snippet, webpage, or Q&A pair, POST to this endpoint with the appropriate nested ``source.source_type``; upload files with the file upload endpoint.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/list_agent_knowledge_beta.json)",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns every Agent Knowledge item for the calling company, including items that are pending, indexing, indexed, failed, or rejected.\n\nReturns only top-level items by default. Filter by ``parent.id`` to instead list one folder's immediate contents (one level deep, not recursive). Also filters by ``source.source_type`` and by ``created`` and ``updated`` time windows.\n\nTo add a snippet, webpage, or Q&A pair, POST to this endpoint with the appropriate nested ``source.source_type``; upload files with the file upload endpoint.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/list_agent_knowledge_beta.json)",
         "parameters": [
           {
-            "name": "fields[agent-knowledge]",
+            "name": "fields[agent-knowledge-item]",
             "in": "query",
             "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
             "required": false,
@@ -71,7 +71,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`parent.id`: `equals` (string)<br>`source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`)<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`updated`: `greater-or-equal`, `less-than` (date-time)",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`parent.id`: `equals` (string)<br>`source.source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`)<br>`created`: `greater-or-equal`, `less-than` (date-time)<br>`updated`: `greater-or-equal`, `less-than` (date-time)",
             "required": false,
             "schema": {
               "type": "string",
@@ -157,7 +157,7 @@
               "type": "string"
             }
           },
-          "source_type": {
+          "source.source_type": {
             "operators": {
               "single": [
                 "equals"
@@ -200,7 +200,7 @@
           }
         },
         "x-klaviyo-operation-aliases": [
-          "get_agent_knowledge"
+          "get_agent_knowledge_items"
         ],
         "x-klaviyo-pre-release": "BETA",
         "x-klaviyo-ratelimit": {
@@ -360,13 +360,19 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}.",
+            "description": "Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}.",
             "type": "integer",
             "nullable": true
           }
         },
         "required": [
           "source_type"
+        ]
+      },
+      "AgentKnowledgeItemResourceName": {
+        "type": "string",
+        "enum": [
+          "agent-knowledge-item"
         ]
       },
       "AgentKnowledgeQaResponseSource": {
@@ -393,12 +399,6 @@
         },
         "required": [
           "source_type"
-        ]
-      },
-      "AgentKnowledgeResourceName": {
-        "type": "string",
-        "enum": [
-          "agent-knowledge"
         ]
       },
       "AgentKnowledgeResponse": {
@@ -480,7 +480,7 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+            "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
           },
           "id": {
             "description": "Unique Agent Knowledge identifier.",
@@ -500,7 +500,7 @@
                     "type": "object",
                     "properties": {
                       "type": {
-                        "$ref": "#/components/schemas/AgentKnowledgeResourceName"
+                        "$ref": "#/components/schemas/AgentKnowledgeItemResourceName"
                       },
                       "id": {
                         "description": "Folder the item is in. Omitted for top-level items.",
@@ -615,7 +615,7 @@
             "nullable": true
           },
           "child_count": {
-            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
+            "description": "Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet.",
             "type": "integer",
             "nullable": true
           },
