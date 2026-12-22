@@ -119,6 +119,14 @@
                   "predictive_analytics.total_clv",
                   "properties",
                   "subscriptions",
+                  "subscriptions.data_sharing_and_selling",
+                  "subscriptions.data_sharing_and_selling.can_receive",
+                  "subscriptions.data_sharing_and_selling.consent",
+                  "subscriptions.data_sharing_and_selling.consent_timestamp",
+                  "subscriptions.data_sharing_and_selling.created_timestamp",
+                  "subscriptions.data_sharing_and_selling.last_updated",
+                  "subscriptions.data_sharing_and_selling.metadata",
+                  "subscriptions.data_sharing_and_selling.valid_until",
                   "subscriptions.email",
                   "subscriptions.email.click_tracking",
                   "subscriptions.email.click_tracking.can_receive",
@@ -760,6 +768,57 @@
           "id",
           "attributes",
           "links"
+        ]
+      },
+      "DataSharingAndSellingConsent": {
+        "type": "object",
+        "properties": {
+          "consent": {
+            "description": "The consent status for the channel.",
+            "type": "string",
+            "example": "SUBSCRIBED"
+          },
+          "consent_timestamp": {
+            "description": "The timestamp when consent was recorded or updated for the channel, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-02-21T20:07:38+00:00",
+            "nullable": true
+          },
+          "last_updated": {
+            "description": "The timestamp when the channel was last modified, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-02-21T20:07:38+00:00",
+            "nullable": true
+          },
+          "created_timestamp": {
+            "description": "The timestamp when the channel was created, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-02-21T20:07:38+00:00",
+            "nullable": true
+          },
+          "metadata": {
+            "description": "Channel-specific metadata containing additional information about the permission.",
+            "type": "object",
+            "nullable": true
+          },
+          "can_receive": {
+            "description": "Whether the profile can receive messages on this channel.",
+            "type": "boolean"
+          },
+          "valid_until": {
+            "description": "Optional expiration date for the permission, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-02-21T20:07:38+00:00",
+            "nullable": true
+          }
+        },
+        "required": [
+          "consent",
+          "can_receive"
         ]
       },
       "DeviceMetadata": {
@@ -1864,6 +1923,11 @@
           "whatsapp": {
             "description": "The whatsapp channel subscription.",
             "$ref": "#/components/schemas/WhatsappChannel",
+            "nullable": true
+          },
+          "data_sharing_and_selling": {
+            "description": "The profile's data sharing and selling consent.",
+            "$ref": "#/components/schemas/DataSharingAndSellingConsent",
             "nullable": true
           }
         }

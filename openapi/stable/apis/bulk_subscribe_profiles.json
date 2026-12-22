@@ -211,6 +211,28 @@
           "consent"
         ]
       },
+      "DataSharingAndSellingSubscriptionParameters": {
+        "type": "object",
+        "properties": {
+          "consent": {
+            "description": "The consent to grant. Currently supports \"SUBSCRIBED\".",
+            "type": "string",
+            "example": "SUBSCRIBED",
+            "enum": [
+              "SUBSCRIBED"
+            ]
+          },
+          "consented_at": {
+            "description": "The timestamp of when the consent was gathered. This should only be used when syncing over historical consent info; providing any value requires the `historical_import` flag.",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "consent"
+        ]
+      },
       "EmailSubscriptionParameters": {
         "type": "object",
         "properties": {
@@ -530,6 +552,11 @@
           "push": {
             "description": "The subscription parameters to subscribe to on the \"Push\" Channel.",
             "$ref": "#/components/schemas/PushSubscriptionParameters",
+            "nullable": true
+          },
+          "data_sharing_and_selling": {
+            "description": "The profile's consent to sharing and selling its data.",
+            "$ref": "#/components/schemas/DataSharingAndSellingSubscriptionParameters",
             "nullable": true
           }
         }
