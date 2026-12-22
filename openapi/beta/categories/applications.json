@@ -2854,6 +2854,25 @@
           "short_description"
         ]
       },
+      "ApplicationFeatureRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Feature title.",
+            "type": "string",
+            "example": "Recover Abandoned Carts"
+          },
+          "short_description": {
+            "description": "Feature description.",
+            "type": "string",
+            "example": "Trigger custom abandoned cart email flows to recover lost sales."
+          }
+        },
+        "required": [
+          "title",
+          "short_description"
+        ]
+      },
       "ApplicationInstallResourceName": {
         "type": "string",
         "enum": [
@@ -3570,6 +3589,78 @@
               "unpublished"
             ],
             "nullable": true
+          },
+          "short_description": {
+            "description": "One-line description of the application. Null clears it.",
+            "type": "string",
+            "example": "DTC ecommerce platform designed for performance-obsessed brands.",
+            "nullable": true
+          },
+          "developed_by": {
+            "description": "Display name of the developer that built the application. It cannot be null or empty.",
+            "type": "string",
+            "example": "29 Next",
+            "nullable": true
+          },
+          "features": {
+            "description": "Highlighted features of the application. The list replaces every feature the application has. An empty list or null removes them all.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApplicationFeatureRequest"
+            },
+            "example": [
+              {
+                "title": "Grow Your Email and SMS Lists",
+                "short_description": "Automatically sync customers and their purchases to Klaviyo."
+              }
+            ],
+            "nullable": true
+          },
+          "support_link": {
+            "description": "How to contact the application's support team. Either an `https://` URL or a `mailto:` address. Null clears it.",
+            "type": "string",
+            "example": "https://example.com/support",
+            "nullable": true
+          },
+          "website_link": {
+            "description": "URL of the developer's website. Null clears it.",
+            "type": "string",
+            "example": "https://example.com",
+            "nullable": true
+          },
+          "preferences_link": {
+            "description": "URL where end users manage the installed application. Null clears it.",
+            "type": "string",
+            "example": "https://example.com/manage",
+            "nullable": true
+          },
+          "installation_link": {
+            "description": "URL that begins the install flow for this application. It is returned as `install_url` when you read the application. Null clears it.",
+            "type": "string",
+            "example": "https://accounts.example.com/oauth/marketing/klaviyo",
+            "nullable": true
+          },
+          "privacy_policy_link": {
+            "description": "URL of the application's privacy policy. Null clears it.",
+            "type": "string",
+            "example": "https://example.com/privacy",
+            "nullable": true
+          },
+          "articles": {
+            "description": "User guides and case studies attached to the application. The list replaces every article the application has. An empty list or null removes them all. A user guide needs `description`. A case study needs `image_url`: the URL that reading the application returns for it, or the image's key.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleRequest"
+            },
+            "example": [
+              {
+                "type": "user_guide",
+                "title": "Getting started",
+                "link": "https://example.com/docs/getting-started",
+                "description": "Step-by-step setup walkthrough."
+              }
+            ],
+            "nullable": true
           }
         }
       },
@@ -3604,6 +3695,47 @@
         ]
       },
       "Article": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Article type.",
+            "type": "string",
+            "example": "user_guide",
+            "enum": [
+              "user_guide",
+              "case_study"
+            ]
+          },
+          "title": {
+            "description": "Article title.",
+            "type": "string",
+            "example": "Getting started with 29 Next"
+          },
+          "link": {
+            "description": "URL of the article.",
+            "type": "string",
+            "example": "https://example.com/docs/getting-started"
+          },
+          "description": {
+            "description": "Article description. Set on user-guide articles.",
+            "type": "string",
+            "example": "Step-by-step setup walkthrough.",
+            "nullable": true
+          },
+          "image_url": {
+            "description": "URL of the article's cover image. Set on case-study articles.",
+            "type": "string",
+            "example": "https://static.klaviyo.com/applications/01HQXYZ/article1.png",
+            "nullable": true
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "link"
+        ]
+      },
+      "ArticleRequest": {
         "type": "object",
         "properties": {
           "type": {
