@@ -1680,7 +1680,7 @@
       "get": {
         "operationId": "get_bulk_import_service_tickets_job_beta",
         "summary": "Get Bulk Import Service Tickets Job",
-        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns a ticket import job by ``id``.\n\nPoll until ``status`` is ``complete``, then check ``skipped_tickets`` for tickets that weren't imported.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_bulk_import_service_tickets_job_beta.json)",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nReturns a ticket import job by ``id``.\n\nPoll until ``status`` is ``complete``, then check ``skipped_tickets`` for tickets that weren't imported. Files can take longer: ``failed_attachments`` is final once ``pending_attachment_count`` is 0.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`agents:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_bulk_import_service_tickets_job_beta.json)",
         "parameters": [
           {
             "name": "id",
@@ -1703,8 +1703,10 @@
                   "completed_at",
                   "completed_count",
                   "created_at",
+                  "failed_attachments",
                   "failed_count",
                   "id",
+                  "pending_attachment_count",
                   "skipped_tickets",
                   "status",
                   "total_count",
@@ -1781,8 +1783,10 @@
                   "completed_at",
                   "completed_count",
                   "created_at",
+                  "failed_attachments",
                   "failed_count",
                   "id",
+                  "pending_attachment_count",
                   "skipped_tickets",
                   "status",
                   "total_count",
@@ -3806,6 +3810,19 @@
               "type": "string"
             },
             "default": []
+          },
+          "pending_attachment_count": {
+            "description": "Number of files still being downloaded or scanned. This can be above zero after `status` is `complete`.",
+            "type": "integer",
+            "default": 0
+          },
+          "failed_attachments": {
+            "description": "Files that weren't stored, and why. Their tickets are kept.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTicketImportFailedAttachment"
+            },
+            "default": []
           }
         },
         "required": [
@@ -4277,6 +4294,56 @@
           "service-ticket-csat-survey"
         ]
       },
+      "ServiceTicketImportAttachmentRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "description": "An `https://` URL to download the file from. It must work without signing in, and stay valid until the job has downloaded it.",
+            "type": "string",
+            "example": "https://www.example.com/receipt.pdf"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "ServiceTicketImportFailedAttachment": {
+        "type": "object",
+        "properties": {
+          "ticket_external_id": {
+            "description": "The ticket's `external_id`.",
+            "type": "string",
+            "example": "48213"
+          },
+          "message_external_id": {
+            "description": "The message's `external_id`.",
+            "type": "string",
+            "example": "48213-1"
+          },
+          "url": {
+            "description": "The file's URL.",
+            "type": "string",
+            "example": "https://www.example.com/receipt.pdf"
+          },
+          "reason": {
+            "description": "`download-failed` when the URL couldn't be downloaded, `too-large`, `unsupported-type`, or `error`.",
+            "type": "string",
+            "example": "download-failed",
+            "enum": [
+              "download-failed",
+              "too-large",
+              "unsupported-type",
+              "error"
+            ]
+          }
+        },
+        "required": [
+          "ticket_external_id",
+          "message_external_id",
+          "url",
+          "reason"
+        ]
+      },
       "ServiceTicketImportMessageRequest": {
         "type": "object",
         "properties": {
@@ -4316,6 +4383,14 @@
             "type": "string",
             "example": "Order #1004",
             "nullable": true
+          },
+          "attachments": {
+            "description": "Files on the message, up to 10. A file that can't be stored doesn't stop its ticket from being imported. Importing the ticket again retries files that couldn't be downloaded.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTicketImportAttachmentRequest"
+            },
+            "default": []
           }
         },
         "required": [

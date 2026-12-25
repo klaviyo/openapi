@@ -46,8 +46,10 @@
                   "completed_at",
                   "completed_count",
                   "created_at",
+                  "failed_attachments",
                   "failed_count",
                   "id",
+                  "pending_attachment_count",
                   "skipped_tickets",
                   "status",
                   "total_count",
@@ -369,6 +371,19 @@
               "type": "string"
             },
             "default": []
+          },
+          "pending_attachment_count": {
+            "description": "Number of files still being downloaded or scanned. This can be above zero after `status` is `complete`.",
+            "type": "integer",
+            "default": 0
+          },
+          "failed_attachments": {
+            "description": "Files that weren't stored, and why. Their tickets are kept.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTicketImportFailedAttachment"
+            },
+            "default": []
           }
         },
         "required": [
@@ -418,6 +433,56 @@
           "data"
         ]
       },
+      "ServiceTicketImportAttachmentRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "description": "An `https://` URL to download the file from. It must work without signing in, and stay valid until the job has downloaded it.",
+            "type": "string",
+            "example": "https://www.example.com/receipt.pdf"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "ServiceTicketImportFailedAttachment": {
+        "type": "object",
+        "properties": {
+          "ticket_external_id": {
+            "description": "The ticket's `external_id`.",
+            "type": "string",
+            "example": "48213"
+          },
+          "message_external_id": {
+            "description": "The message's `external_id`.",
+            "type": "string",
+            "example": "48213-1"
+          },
+          "url": {
+            "description": "The file's URL.",
+            "type": "string",
+            "example": "https://www.example.com/receipt.pdf"
+          },
+          "reason": {
+            "description": "`download-failed` when the URL couldn't be downloaded, `too-large`, `unsupported-type`, or `error`.",
+            "type": "string",
+            "example": "download-failed",
+            "enum": [
+              "download-failed",
+              "too-large",
+              "unsupported-type",
+              "error"
+            ]
+          }
+        },
+        "required": [
+          "ticket_external_id",
+          "message_external_id",
+          "url",
+          "reason"
+        ]
+      },
       "ServiceTicketImportMessageRequest": {
         "type": "object",
         "properties": {
@@ -457,6 +522,14 @@
             "type": "string",
             "example": "Order #1004",
             "nullable": true
+          },
+          "attachments": {
+            "description": "Files on the message, up to 10. A file that can't be stored doesn't stop its ticket from being imported. Importing the ticket again retries files that couldn't be downloaded.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceTicketImportAttachmentRequest"
+            },
+            "default": []
           }
         },
         "required": [
