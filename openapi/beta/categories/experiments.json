@@ -1,0 +1,847 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Klaviyo API (Beta)",
+    "version": "2026-10-15.pre",
+    "description": "The Klaviyo REST API. Please visit https://developers.klaviyo.com for more details.",
+    "contact": {
+      "name": "Klaviyo Developer Experience Team",
+      "email": "developers@klaviyo.com",
+      "url": "https://developers.klaviyo.com"
+    },
+    "termsOfService": "https://www.klaviyo.com/legal/api-terms",
+    "license": {
+      "name": "License",
+      "url": "https://www.klaviyo.com/legal"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://a.klaviyo.com",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "Klaviyo-API-Key": []
+    }
+  ],
+  "paths": {
+    "/api/experiments": {
+      "get": {
+        "operationId": "get_experiments_beta",
+        "summary": "Get Experiments",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nList A/B tests for flows and campaigns, including drafts and canceled tests. Use each experiment's `id` to get its variations and results.\n\nUse `any` to match multiple values for `status` or `experiment_type`. Combine filters with `and`, for example `and(has(flow-action),any(status,[\"live\",\"completed\"]))`. Follow `links.next` to get the next page.\n\nThis beta includes push and WhatsApp tests in flows. Where enabled, it also includes push campaign tests created in the Klaviyo UI. Email and SMS tests and push tests created through the Campaigns API are not yet fully available. Form A/B tests are not included. An empty page does not mean the account has no A/B tests.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`experiments:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_experiments_beta.json)",
+        "parameters": [
+          {
+            "name": "fields[experiment]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ended_at",
+                  "experiment_type",
+                  "id",
+                  "name",
+                  "started_at",
+                  "status",
+                  "winning_metric"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#filtering<br>Allowed field(s)/operator(s):<br>`name`: `contains` (string)<br>`status`: `any`, `equals` (allowed values: `'draft'`, `'live'`, `'completed'`, `'canceled'`)<br>`experiment_type`: `any`, `equals` (allowed values: `'email_content'`, `'email_send_time'`, `'sms_content'`, `'sms_send_time'`, `'push_content'`, `'push_send_time'`, `'whatsapp_content'`)<br>`flow-action`: `has`<br>`campaign-message`: `has`",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "contains(name,'Back in stock')"
+            }
+          },
+          {
+            "name": "page[cursor]",
+            "in": "query",
+            "description": "Page cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "description": "Default: 20. Min: 1. Max: 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "-id",
+              "enum": [
+                "id",
+                "-id",
+                "started_at",
+                "-started_at",
+                "ended_at",
+                "-ended_at"
+              ]
+            }
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentResponseDataListWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-filters": {
+          "name": {
+            "operators": {
+              "single": [
+                "contains"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "live",
+                "completed",
+                "canceled"
+              ]
+            }
+          },
+          "experiment_type": {
+            "operators": {
+              "single": [
+                "equals"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "email_content",
+                "email_send_time",
+                "sms_content",
+                "sms_send_time",
+                "push_content",
+                "push_send_time",
+                "whatsapp_content"
+              ]
+            }
+          },
+          "flow-action": {
+            "operators": {
+              "none": [
+                "has"
+              ]
+            }
+          },
+          "campaign-message": {
+            "operators": {
+              "none": [
+                "has"
+              ]
+            }
+          }
+        },
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "experiments:read"
+        ],
+        "x-klaviyo-subtag": "Experiments"
+      }
+    },
+    "/api/experiments/{id}": {
+      "get": {
+        "operationId": "get_experiment_beta",
+        "summary": "Get Experiment",
+        "description": "\n            > \ud83d\udea7 This endpoint is in beta and subject to change.\n            >\n            > A beta revision header (2026-10-15.pre) is required to use our beta APIs. Klaviyo APIs in beta are not intended for use in production. See our [versioning and deprecation policy](https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy) for more information.\n\nGet an experiment by ID, including its variations and any results. Use the experiment `id` returned by Get Experiments.\n\nThis beta includes push and WhatsApp tests in flows. Where enabled, it also includes push campaign tests created in the Klaviyo UI. Email and SMS tests and push tests created through the Campaigns API are not yet fully available. Form A/B tests are not included.<br><br>*Rate limits*:<br>Burst: `10/s`<br>Steady: `150/m`\n\n**Scopes:**\n`experiments:read`\n\n[OpenAPI Spec](https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/beta/apis/get_experiment_beta.json)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[experiment]",
+            "in": "query",
+            "description": "For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#sparse-fieldsets",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ended_at",
+                  "experiment_type",
+                  "id",
+                  "name",
+                  "results",
+                  "results.end_reason",
+                  "results.winning_variation",
+                  "started_at",
+                  "status",
+                  "variations",
+                  "winning_metric"
+                ]
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "revision",
+            "in": "header",
+            "description": "API endpoint revision (format: YYYY-MM-DD[.suffix])",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-10-15.pre"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentDetailResponseDataWrapper"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        },
+        "tags": [
+          "Beta APIs"
+        ],
+        "x-klaviyo-beta-revision": "2026-10-15.pre",
+        "x-klaviyo-pre-release": "BETA",
+        "x-klaviyo-ratelimit": {
+          "burst": "10/s",
+          "steady": "150/m"
+        },
+        "x-klaviyo-scopes": [
+          "experiments:read"
+        ],
+        "x-klaviyo-subtag": "Experiments"
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "ClientError": {
+        "description": "Client Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Server Error",
+        "content": {
+          "application/vnd.api+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "code",
+                      "title",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "pointer": {
+                            "type": "string"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "errors"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "CampaignMessageResourceName": {
+        "type": "string",
+        "enum": [
+          "campaign-message"
+        ]
+      },
+      "CollectionLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          },
+          "prev": {
+            "type": "string",
+            "format": "uri"
+          },
+          "next": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      },
+      "ExperimentDetailResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The name of the experiment.",
+            "type": "string",
+            "example": "Back in stock push title"
+          },
+          "status": {
+            "description": "The current lifecycle status of the experiment.",
+            "type": "string",
+            "example": "completed",
+            "enum": [
+              "draft",
+              "live",
+              "completed",
+              "canceled"
+            ]
+          },
+          "experiment_type": {
+            "description": "The messaging channel and whether the experiment tests content or send time.",
+            "type": "string",
+            "example": "push_content",
+            "enum": [
+              "email_content",
+              "email_send_time",
+              "sms_content",
+              "sms_send_time",
+              "push_content",
+              "push_send_time",
+              "whatsapp_content"
+            ]
+          },
+          "started_at": {
+            "description": "Timestamp when the experiment started (ISO-8601 UTC), or null for drafts.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-05T12:00:00+00:00",
+            "nullable": true
+          },
+          "ended_at": {
+            "description": "Timestamp when the experiment ended (ISO-8601 UTC), or null if it has not ended.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-08T18:30:00+00:00",
+            "nullable": true
+          },
+          "winning_metric": {
+            "description": "The metric used to select the winning variation.",
+            "type": "string",
+            "example": "open_rate",
+            "enum": [
+              "open_rate",
+              "click_rate",
+              "conversion_rate"
+            ],
+            "nullable": true
+          },
+          "variations": {
+            "description": "The variations in this experiment. A draft can have no variations.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperimentVariationResponse"
+            },
+            "default": []
+          },
+          "results": {
+            "description": "The outcome of a completed or canceled experiment, or null while draft or live.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExperimentResultsResponse"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "experiment_type"
+        ]
+      },
+      "ExperimentDetailResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ExperimentResourceName"
+          },
+          "id": {
+            "description": "The unique identifier of the experiment.",
+            "type": "string",
+            "example": "01M6A6N9S0A81C0PYA3D6XNNZY"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ExperimentDetailResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "flow-action": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/FlowActionResourceName"
+                      },
+                      "id": {
+                        "description": "The flow action this experiment runs on. Present only for flow experiments.",
+                        "type": "string",
+                        "example": "12345678"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              },
+              "campaign-message": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/CampaignMessageResourceName"
+                      },
+                      "id": {
+                        "description": "The campaign message this experiment runs on. Present only for campaign experiments.",
+                        "type": "string",
+                        "example": "01M6A6N9S0A81C0PYA3D6XNNZZ"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ExperimentDetailResponseDataWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExperimentDetailResponseData"
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ExperimentResourceName": {
+        "type": "string",
+        "enum": [
+          "experiment"
+        ]
+      },
+      "ExperimentResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The name of the experiment.",
+            "type": "string",
+            "example": "Back in stock push title"
+          },
+          "status": {
+            "description": "The current lifecycle status of the experiment.",
+            "type": "string",
+            "example": "completed",
+            "enum": [
+              "draft",
+              "live",
+              "completed",
+              "canceled"
+            ]
+          },
+          "experiment_type": {
+            "description": "The messaging channel and whether the experiment tests content or send time.",
+            "type": "string",
+            "example": "push_content",
+            "enum": [
+              "email_content",
+              "email_send_time",
+              "sms_content",
+              "sms_send_time",
+              "push_content",
+              "push_send_time",
+              "whatsapp_content"
+            ]
+          },
+          "started_at": {
+            "description": "Timestamp when the experiment started (ISO-8601 UTC), or null for drafts.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-05T12:00:00+00:00",
+            "nullable": true
+          },
+          "ended_at": {
+            "description": "Timestamp when the experiment ended (ISO-8601 UTC), or null if it has not ended.",
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-08T18:30:00+00:00",
+            "nullable": true
+          },
+          "winning_metric": {
+            "description": "The metric used to select the winning variation.",
+            "type": "string",
+            "example": "open_rate",
+            "enum": [
+              "open_rate",
+              "click_rate",
+              "conversion_rate"
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "experiment_type"
+        ]
+      },
+      "ExperimentResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ExperimentResourceName"
+          },
+          "id": {
+            "description": "The unique identifier of the experiment.",
+            "type": "string",
+            "example": "01M6A6N9S0A81C0PYA3D6XNNZY"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ExperimentResponse"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "flow-action": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/FlowActionResourceName"
+                      },
+                      "id": {
+                        "description": "The flow action this experiment runs on. Present only for flow experiments.",
+                        "type": "string",
+                        "example": "12345678"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              },
+              "campaign-message": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/components/schemas/CampaignMessageResourceName"
+                      },
+                      "id": {
+                        "description": "The campaign message this experiment runs on. Present only for campaign experiments.",
+                        "type": "string",
+                        "example": "01M6A6N9S0A81C0PYA3D6XNNZZ"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ObjectLinks"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "attributes",
+          "links"
+        ]
+      },
+      "ExperimentResponseDataListWrapper": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperimentResponseData"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/CollectionLinks"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ExperimentResultsResponse": {
+        "type": "object",
+        "properties": {
+          "winning_variation": {
+            "description": "The winning variation's `id` in `variations`, or null if canceled.",
+            "type": "string",
+            "example": "01M6A6N9S0A81C0PYA3D6XNNZ1",
+            "nullable": true
+          },
+          "end_reason": {
+            "description": "Why the experiment ended.",
+            "type": "string",
+            "example": "statistical_significance",
+            "enum": [
+              "statistical_significance",
+              "end_on_date",
+              "manual",
+              "canceled"
+            ]
+          }
+        },
+        "required": [
+          "end_reason"
+        ]
+      },
+      "ExperimentVariationResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The unique identifier of the variation.",
+            "type": "string",
+            "example": "01M6A6N9S0A81C0PYA3D6XNNZ1"
+          },
+          "object_id": {
+            "description": "The identifier of the flow action or campaign message variation.",
+            "type": "string",
+            "example": "98765432"
+          },
+          "weight": {
+            "description": "The fraction of traffic assigned to this variation, from 0 to 1.",
+            "type": "number",
+            "example": 0.5
+          }
+        },
+        "required": [
+          "id",
+          "object_id",
+          "weight"
+        ]
+      },
+      "FlowActionResourceName": {
+        "type": "string",
+        "enum": [
+          "flow-action"
+        ]
+      },
+      "ObjectLinks": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "self"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Klaviyo-API-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Private key authentication for /api/ endpoints is performed by setting the `Authorization` header to `Klaviyo-API-Key your-private-api-key`<br>For more information please visit https://developers.klaviyo.com/en/v2026-10-15.pre/reference/api-overview#authentication",
+        "x-default": "Klaviyo-API-Key your-private-api-key"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Beta APIs",
+      "description": "beta apis"
+    }
+  ]
+}
